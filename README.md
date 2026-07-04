@@ -1,0 +1,107 @@
+<p align="center">
+  <img src="assets/logo.svg" width="96" alt="CoolLearn logo" />
+</p>
+
+<h1 align="center">酷学 CoolLearn</h1>
+
+<p align="center">
+  为小学到高中学生打造的互动课件学习乐园<br/>
+  An interactive courseware playground for K12 students
+</p>
+
+<p align="center">
+  <a href="https://jamiesun.github.io/coollearn/"><b>🚀 在线访问 Live Site</b></a>
+</p>
+
+---
+
+## ✨ 特性
+
+- **纯静态网站** — 无后端、无框架运行时,GitHub Pages 直接托管
+- **左右分栏主界面** — 学段选择(小学 / 初中 / 高中)+ 学科分类(数学 / 物理 / 化学 / 编程 / 科学 / 逻辑,小学自动隐藏物理化学)
+- **课件完全独立** — 每个课件一个目录,自带 HTML/CSS/JS,互不依赖
+- **中英双语** — 主站与全部课件共享语言偏好(`localStorage: coollearn.lang`)
+- **深浅主题 + 4 种强调色** — 跟随系统,可手动切换
+- **搜索过滤** — 标题 / 描述 / 标签双语实时搜索(按 `/` 聚焦)
+- **侧栏收拢** — 桌面端窄轨模式,移动端抽屉
+- **置顶课件** — Three.js 3D 欢迎页锁定第一位
+
+## 📁 项目结构
+
+```
+coollearn/
+├── index.html              # 主站入口
+├── assets/                 # 主站样式/脚本/字体/logo
+├── src/                    # 课件源码(开发目录)
+│   └── <courseware-id>/
+│       ├── course.json     # 课件元数据(必需)
+│       ├── index.html      # 课件入口(必需)
+│       └── *.css / *.js    # 课件资源
+├── courseware/             # 构建产物(minify 后) + index.json 清单
+├── scripts/
+│   ├── build.mjs           # 构建:校验 + 压缩 + 生成清单
+│   └── serve.mjs           # 本地预览服务器
+└── .github/workflows/deploy.yml   # 推送 main 自动发布 Pages
+```
+
+## 🧩 添加一个新课件
+
+1. 在 `src/` 下新建目录,如 `src/my-lesson/`
+2. 编写 `index.html` + 样式脚本(**只用相对路径**,不依赖其他课件)
+3. 添加 `course.json`:
+
+```json
+{
+  "id": "my-lesson",
+  "title":       { "zh": "我的课件", "en": "My Lesson" },
+  "description": { "zh": "一句话介绍", "en": "One-line intro" },
+  "category": "math",
+  "levels": ["primary", "junior"],
+  "tags": ["关键词", "keyword"],
+  "icon": "🎓",
+  "order": 80
+}
+```
+
+| 字段 | 说明 |
+|---|---|
+| `id` | 与目录名一致 |
+| `category` | `math` `physics` `chemistry` `programming` `science` `logic` `featured` 之一 |
+| `levels` | `primary` `junior` `senior` 的子集 |
+| `icon` | 卡片封面 emoji |
+| `order` | 排序权重(小的在前,可选) |
+| `pinned` | `true` 置顶(全站唯一,已被 welcome 使用,可选) |
+| `badge` | `"new"` 显示新品角标(可选) |
+
+4. 构建并预览:
+
+```bash
+npm ci
+npm run build     # src/ → courseware/(js/css 压缩 + 校验 + 生成 index.json)
+npm run preview   # http://localhost:8080
+```
+
+5. 提交推送,workflow 自动重新构建并发布。
+
+## 🚀 部署
+
+推送到 `main` 即触发 `.github/workflows/deploy.yml`:`npm ci` → `npm run build` → 组装 `_site/` → 发布 GitHub Pages。
+
+> 首次启用:仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
+
+## 📚 内置课件
+
+| 课件 | 分类 | 学段 |
+|---|---|---|
+| 🚀 欢迎来到酷学星云(Three.js) | 精选·置顶 | 全部 |
+| 🍕 分数披萨店 | 数学 | 小学 |
+| 📈 函数变形记 | 数学 | 初高中 |
+| 🟢 单摆实验室 | 物理 | 初高中 |
+| 🧪 酸碱魔法水 | 化学 | 初高中 |
+| 🐢 海龟画室 | 编程 | 小学·初中 |
+| 🪐 太阳系漫游 | 科学 | 小学·初中 |
+| 🗼 汉诺塔挑战 | 逻辑 | 全部 |
+
+## License
+
+[MIT](LICENSE)

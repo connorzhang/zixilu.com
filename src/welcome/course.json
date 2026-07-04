@@ -1,0 +1,14 @@
+{
+  "id": "welcome",
+  "title": { "zh": "欢迎来到酷学星云", "en": "Welcome to the CoolLearn Nebula" },
+  "description": {
+    "zh": "一段 Three.js 打造的 3D 星际之旅：知识符号环绕的能量核心，移动鼠标拨动星河。",
+    "en": "A 3D voyage built with Three.js — an energy core orbited by knowledge glyphs. Move your mouse to stir the stars."
+  },
+  "category": "featured",
+  "levels": ["primary", "junior", "senior"],
+  "tags": ["三维", "欢迎", "宇宙", "星空", "3d", "three.js", "welcome", "space", "nebula"],
+  "icon": "🚀",
+  "pinned": true,
+  "order": 0
+}

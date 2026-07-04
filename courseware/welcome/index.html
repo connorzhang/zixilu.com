@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>欢迎来到酷学星云 · CoolLearn</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="hud hud--top">
+    <a class="pill pill--ghost" id="backLink" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <button class="pill" id="langBtn" type="button" aria-label="切换语言">EN</button>
+  </header>
+
+  <main class="stage">
+    <p class="kicker" data-t="kicker">K12 · 互动课件学习乐园</p>
+    <h1 class="title" id="title">酷学</h1>
+    <p class="subtitle" data-t="subtitle">让每一次学习，都像一场冒险</p>
+    <div class="cta-row">
+      <a class="cta" href="../../index.html" data-t="cta">进入课程乐园 →</a>
+    </div>
+  </main>
+
+  <footer class="hud hud--bottom">
+    <p class="hint"><span class="hint__dot"></span><span data-t="hint">移动鼠标，拨动星河</span></p>
+    <p class="credit" data-t="credit">为 6–18 岁的好奇心而造</p>
+  </footer>
+
+  <div class="nogl" id="nogl" hidden>
+    <p data-t="nogl">你的浏览器暂不支持 WebGL，但学习的星辰依然为你闪耀 ✨</p>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

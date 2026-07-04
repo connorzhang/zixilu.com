@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>分数披萨店 · CoolLearn</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title">🍕 <span data-t="title">分数披萨店</span></h1>
+    <button class="pill" id="langBtn" type="button">EN</button>
+  </header>
+
+  <main class="wrap">
+    <section class="panel panel--controls">
+      <div class="frac-display" aria-live="polite">
+        <div class="frac">
+          <span id="numShow">3</span>
+          <span class="frac__line"></span>
+          <span id="denShow">8</span>
+        </div>
+        <div class="equals">
+          <p>= <b id="decShow">0.375</b></p>
+          <p>= <b id="pctShow">37.5%</b></p>
+        </div>
+      </div>
+
+      <div class="stepper-row">
+        <div class="stepper">
+          <p class="stepper__label" data-t="numerator">分子 · 吃掉几块</p>
+          <div class="stepper__ctl">
+            <button type="button" data-step="num" data-d="-1" aria-label="-1">−</button>
+            <output id="numOut">3</output>
+            <button type="button" data-step="num" data-d="1" aria-label="+1">＋</button>
+          </div>
+        </div>
+        <div class="stepper">
+          <p class="stepper__label" data-t="denominator">分母 · 切成几块</p>
+          <div class="stepper__ctl">
+            <button type="button" data-step="den" data-d="-1" aria-label="-1">−</button>
+            <output id="denOut">8</output>
+            <button type="button" data-step="den" data-d="1" aria-label="+1">＋</button>
+          </div>
+        </div>
+        <button class="dice" id="diceBtn" type="button" title="🎲">🎲</button>
+      </div>
+
+      <div class="fact">
+        <p id="simpleFact"></p>
+        <p id="equivFact"></p>
+      </div>
+    </section>
+
+    <section class="panel panel--pizza">
+      <h2 data-t="pizzaTitle">披萨图 · 点一块试试</h2>
+      <svg id="pizza" viewBox="-110 -110 220 220" role="img" aria-label="pizza fraction chart"></svg>
+      <p class="caption" id="pizzaCap"></p>
+    </section>
+
+    <section class="panel panel--bars">
+      <h2 data-t="barTitle">巧克力条</h2>
+      <div class="bar-chart" id="barChart"></div>
+      <h2 data-t="lineTitle">数轴上的位置</h2>
+      <div class="numline">
+        <div class="numline__track">
+          <div class="numline__fill" id="lineFill"></div>
+          <div class="numline__marker" id="lineMarker"><span id="lineLabel">3/8</span></div>
+        </div>
+        <div class="numline__ticks"><span>0</span><span>½</span><span>1</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

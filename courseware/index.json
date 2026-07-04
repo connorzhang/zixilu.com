@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-07-04T17:11:50.713Z",
+  "courses": [
+    {
+      "id": "welcome",
+      "title": {
+        "zh": "欢迎来到酷学星云",
+        "en": "Welcome to the CoolLearn Nebula"
+      },
+      "description": {
+        "zh": "一段 Three.js 打造的 3D 星际之旅：知识符号环绕的能量核心，移动鼠标拨动星河。",
+        "en": "A 3D voyage built with Three.js — an energy core orbited by knowledge glyphs. Move your mouse to stir the stars."
+      },
+      "category": "featured",
+      "levels": [
+        "primary",
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "三维",
+        "欢迎",
+        "宇宙",
+        "星空",
+        "3d",
+        "three.js",
+        "welcome",
+        "space",
+        "nebula"
+      ],
+      "icon": "🚀",
+      "pinned": true,
+      "order": 0,
+      "path": "courseware/welcome/index.html"
+    },
+    {
+      "id": "fraction-lab",
+      "title": {
+        "zh": "分数披萨店",
+        "en": "Fraction Pizzeria"
+      },
+      "description": {
+        "zh": "切一块披萨，认识分数！调整分子分母，看看小数、百分数和等值分数怎么变。",
+        "en": "Slice a pizza to meet fractions! Tweak the numerator and denominator to see decimals, percentages and equivalent fractions change."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "tags": [
+        "分数",
+        "小数",
+        "百分数",
+        "等值分数",
+        "披萨",
+        "fraction",
+        "decimal",
+        "percent",
+        "pizza"
+      ],
+      "icon": "🍕",
+      "order": 10,
+      "path": "courseware/fraction-lab/index.html"
+    },
+    {
+      "id": "function-grapher",
+      "title": {
+        "zh": "函数变形记",
+        "en": "Function Shapeshifter"
+      },
+      "description": {
+        "zh": "拖动 a、b、c 三个旋钮，亲眼看见一次函数、二次函数、反比例和正弦曲线如何变形。",
+        "en": "Drag the a, b, c knobs and watch linear, quadratic, inverse and sine curves morph in real time."
+      },
+      "category": "math",
+      "levels": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "函数",
+        "二次函数",
+        "抛物线",
+        "正弦",
+        "图像",
+        "function",
+        "quadratic",
+        "parabola",
+        "sine",
+        "graph"
+      ],
+      "icon": "📈",
+      "order": 20,
+      "path": "courseware/function-grapher/index.html"
+    },
+    {
+      "id": "pendulum-lab",
+      "title": {
+        "zh": "单摆实验室",
+        "en": "Pendulum Lab"
+      },
+      "description": {
+        "zh": "拖动摆球放手，测量真实周期，再和公式 T=2π√(L/g) 对比。去月球和木星上荡一荡试试？",
+        "en": "Drag the bob, let go, measure the real period, then compare with T=2π√(L/g). Fancy a swing on the Moon or Jupiter?"
+      },
+      "category": "physics",
+      "levels": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "单摆",
+        "周期",
+        "重力",
+        "振动",
+        "月球",
+        "pendulum",
+        "period",
+        "gravity",
+        "oscillation",
+        "moon"
+      ],
+      "icon": "🪀",
+      "order": 30,
+      "path": "courseware/pendulum-lab/index.html"
+    },
+    {
+      "id": "ph-lab",
+      "title": {
+        "zh": "酸碱魔法水",
+        "en": "Acid-Base Magic Water"
+      },
+      "description": {
+        "zh": "往烧杯里倒入柠檬汁、肥皂水……换一种指示剂，看看溶液变出什么颜色？理解 pH 的秘密。",
+        "en": "Pour lemon juice or soapy water into the beaker, switch indicators, and watch the colours change. Discover the secret of pH."
+      },
+      "category": "chemistry",
+      "levels": [
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "酸碱",
+        "指示剂",
+        "石蕊",
+        "酚酞",
+        "溶液",
+        "acid",
+        "base",
+        "ph",
+        "indicator",
+        "litmus"
+      ],
+      "icon": "🧪",
+      "order": 40,
+      "path": "courseware/ph-lab/index.html"
+    },
+    {
+      "id": "turtle-studio",
+      "title": {
+        "zh": "海龟画室",
+        "en": "Turtle Studio"
+      },
+      "description": {
+        "zh": "用「前进、右转、重复」指挥小海龟画出正方形、五角星和彩虹螺旋 —— 你的第一门编程语言！",
+        "en": "Command a turtle with “forward, right, repeat” to draw squares, stars and rainbow spirals — your first programming language!"
+      },
+      "category": "programming",
+      "levels": [
+        "primary",
+        "junior"
+      ],
+      "tags": [
+        "编程",
+        "海龟",
+        "logo",
+        "循环",
+        "图形",
+        "coding",
+        "turtle",
+        "loop",
+        "graphics"
+      ],
+      "icon": "🐢",
+      "order": 50,
+      "path": "courseware/turtle-studio/index.html"
+    },
+    {
+      "id": "solar-explorer",
+      "title": {
+        "zh": "太阳系漫游",
+        "en": "Solar System Cruise"
+      },
+      "description": {
+        "zh": "让八大行星在你眼前转起来！点一颗行星，看看它的一年有多长、藏着什么小秘密。",
+        "en": "Set the eight planets spinning! Tap any planet to see how long its year is and the secrets it keeps."
+      },
+      "category": "science",
+      "levels": [
+        "primary",
+        "junior"
+      ],
+      "tags": [
+        "太阳系",
+        "行星",
+        "天文",
+        "宇宙",
+        "轨道",
+        "solar system",
+        "planets",
+        "astronomy",
+        "space",
+        "orbit"
+      ],
+      "icon": "🪐",
+      "order": 60,
+      "path": "courseware/solar-explorer/index.html"
+    },
+    {
+      "id": "hanoi-tower",
+      "title": {
+        "zh": "汉诺塔挑战",
+        "en": "Tower of Hanoi"
+      },
+      "description": {
+        "zh": "把整座彩虹塔搬到另一根柱子上，大盘子不能压小盘子。你能用最少的步数完成吗？",
+        "en": "Move the rainbow tower to another peg — never place a big disc on a small one. Can you do it in the fewest moves?"
+      },
+      "category": "logic",
+      "levels": [
+        "primary",
+        "junior",
+        "senior"
+      ],
+      "tags": [
+        "逻辑",
+        "递归",
+        "益智",
+        "游戏",
+        "策略",
+        "logic",
+        "recursion",
+        "puzzle",
+        "game",
+        "strategy"
+      ],
+      "icon": "🗼",
+      "order": 70,
+      "path": "courseware/hanoi-tower/index.html"
+    }
+  ]
+}
