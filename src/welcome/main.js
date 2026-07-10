@@ -1,279 +1,405 @@
 /* ============================================================
-   欢迎来到酷学星云 · Welcome to the CoolLearn Nebula
-   Three.js: 能量核心 + 知识符号轨道 + 星河视差
+   欢迎来到酷学 · 从一盏灯到宇宙
+   —— 六幕宇宙拉远之旅：台灯 → 城市 → 地球 → 太阳系 → 银河 → 宇宙
+   固定相机 + 分幕指数缩放模拟推拉镜头，3.2s 交叉溶解，74s 循环。
    ============================================================ */
 import * as THREE from './vendor/three.module.min.js';
+import { createMusic } from './music.js';
+import { buildStages } from './stages.js';
 
-/* ---------- 双语 ---------- */
+/* ---------- 文案 ---------- */
+const POEM = {
+  zh: [
+    '从一盏灯出发，路过整座城市的光',
+    '地球转过身，把黎明借给我们',
+    '太阳，是银河沙滩上的一粒沙',
+    '而你的好奇心，比宇宙更辽阔',
+  ],
+  en: [
+    'Set out from a lamp, past a whole city of light',
+    'The Earth turns round, lending us the dawn',
+    'The Sun — one grain of sand on the galaxy\u2019s shore',
+    'And your curiosity is wider than the universe',
+  ],
+};
+
+const STAGE_META = [
+  { emoji: '💡', zh: ['眼前', '一盏灯'], en: ['Up close', 'one lamp'] },
+  { emoji: '🌃', zh: ['城市', '10 千米'], en: ['City', '10 km'] },
+  { emoji: '🌍', zh: ['地球', '12,742 千米'], en: ['Earth', '12,742 km'] },
+  { emoji: '☀️', zh: ['太阳系', '90 亿千米'], en: ['Solar System', '9 bn km'] },
+  { emoji: '🌌', zh: ['银河系', '10 万光年'], en: ['Milky Way', '100k light-years'] },
+  { emoji: '✨', zh: ['可观测宇宙', '930 亿光年'], en: ['Universe', '93 bn light-years'] },
+];
+
 const I18N = {
   zh: {
-    back: '返回平台', kicker: 'K12 · 互动课件学习乐园', title: '酷学',
-    subtitle: '让每一次学习，都像一场冒险', cta: '进入课程乐园 →',
-    hint: '移动鼠标，拨动星河', credit: '为 6–18 岁的好奇心而造',
+    docTitle: '欢迎来到酷学 · 从一盏灯到宇宙',
+    back: '返回平台',
+    kicker: 'K12 · 互动课件学习乐园',
+    title: '酷学',
+    cta: '进入课程乐园 →',
+    credit: '为 6–18 岁的好奇心而造',
     nogl: '你的浏览器暂不支持 WebGL，但学习的星辰依然为你闪耀 ✨',
-    doc: '欢迎来到酷学星云 · CoolLearn', langBtn: 'EN', lang: 'zh-CN',
+    hintMusic: '点一下屏幕，让音乐响起',
+    hintLook: '移动鼠标，环顾星海 · 点下方圆点跳转',
+    musicOn: '开', musicOff: '关',
+    musicAria: '背景音乐开关', langAria: '切换语言', langBtn: 'EN',
+    journeyAria: '宇宙旅程', jumpTo: '前往：',
   },
   en: {
-    back: 'Back to platform', kicker: 'K12 · Interactive Courseware Playground', title: 'CoolLearn',
-    subtitle: 'Make every lesson feel like an adventure', cta: 'Enter the playground →',
-    hint: 'Move your mouse to stir the stars', credit: 'Built for curious minds aged 6–18',
-    nogl: 'Your browser does not support WebGL, but the stars of learning still shine for you ✨',
-    doc: 'Welcome to the CoolLearn Nebula', langBtn: '中', lang: 'en',
+    docTitle: 'Welcome to CoolLearn · From a Lamp to the Cosmos',
+    back: 'Back to platform',
+    kicker: 'K12 · Interactive Courseware Playground',
+    title: 'CoolLearn',
+    cta: 'Enter the playground →',
+    credit: 'Built for curious minds aged 6–18',
+    nogl: 'Your browser lacks WebGL, but the stars of learning still shine for you ✨',
+    hintMusic: 'Tap anywhere to start the music',
+    hintLook: 'Move your mouse to look around · tap a dot below to jump',
+    musicOn: 'On', musicOff: 'Off',
+    musicAria: 'Toggle background music', langAria: 'Switch language', langBtn: '中文',
+    journeyAria: 'Cosmic journey', jumpTo: 'Jump to: ',
   },
 };
-let lang = localStorage.getItem('coollearn.lang') || (navigator.language?.startsWith('zh') ? 'zh' : 'en');
-if (!I18N[lang]) lang = 'zh';
 
-function applyLang() {
-  const d = I18N[lang];
-  document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = d[n.dataset.t]; });
-  const title = document.getElementById('title');
-  title.textContent = d.title;
-  title.classList.toggle('title--en', lang === 'en');
-  document.getElementById('langBtn').textContent = d.langBtn;
-  document.documentElement.lang = d.lang;
-  document.title = d.doc;
+const POEM_MAP = [0, 0, 1, 2, 2, 3];        // 幕 → 高亮诗行
+const MUSIC_LEVEL = [0.25, 0.4, 0.55, 0.7, 0.85, 1]; // 幕 → 音乐强度
+
+/* ---------- DOM ---------- */
+const $ = (id) => document.getElementById(id);
+const canvas = $('scene');
+const poemBox = $('poem');
+const poemLines = [...poemBox.querySelectorAll('.poem__line')];
+const capEl = $('journeyCaption');
+const dotsBox = $('journeyDots');
+const hintText = $('hintText');
+const musicBtn = $('musicBtn');
+const musicState = $('musicState');
+const langBtn = $('langBtn');
+const titleEl = $('title');
+
+/* ---------- 状态 ---------- */
+const LS_LANG = 'coollearn.lang';
+const LS_MUSIC = 'coollearn.welcome.music';
+let lang = localStorage.getItem(LS_LANG) === 'en' ? 'en' : 'zh';
+let musicStarted = false;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const music = createMusic();
+const langHooks = [];
+
+/* ---------- WebGL 引导 ---------- */
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  renderer = null;
 }
-document.getElementById('langBtn').addEventListener('click', () => {
+if (!renderer) {
+  canvas.remove();
+  $('nogl').hidden = false;
+}
+
+/* ---------- 场景与时间轴 ---------- */
+let stages = [], starts = [], TOTAL = 0;
+const CF = 3.2;                              // 交叉溶解时长
+let scene3, camera, rig;
+let dominant = -1;
+let tl = 0;                                  // 时间轴（秒）
+let speed = reduced ? 0.45 : 1;
+let running = true;
+let curIntensity = 0.25;
+const clock = new THREE.Clock();
+const parallax = { tx: 0, ty: 0 };
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+function collectFadables(st) {
+  const mats = [], lights = [];
+  st.group.traverse((o) => {
+    if (o.isLight) lights.push({ light: o, base: o.intensity });
+    const m = o.material;
+    if (!m) return;
+    for (const mat of Array.isArray(m) ? m : [m]) {
+      mats.push({
+        mat,
+        baseOpacity: mat.opacity,
+        baseTransparent: mat.transparent,
+        baseDepthWrite: mat.depthWrite,
+      });
+    }
+  });
+  st.fMats = mats;
+  st.fLights = lights;
+  st.lastAlpha = -1;
+}
+
+function setFade(st, a) {
+  if (a === st.lastAlpha) return;
+  st.lastAlpha = a;
+  if (a <= 0.001) { st.group.visible = false; return; }
+  st.group.visible = true;
+  for (const L of st.fLights) L.light.intensity = L.base * a;
+  if (a >= 0.999) {
+    for (const f of st.fMats) {
+      f.mat.opacity = f.baseOpacity;
+      f.mat.transparent = f.baseTransparent;
+      f.mat.depthWrite = f.baseDepthWrite;
+    }
+  } else {
+    for (const f of st.fMats) {
+      f.mat.opacity = f.baseOpacity * a;
+      f.mat.transparent = true;
+      if (f.baseDepthWrite) f.mat.depthWrite = false;
+    }
+  }
+  if (st.onFade) for (const fn of st.onFade) fn(a);
+}
+
+function initGL() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  scene3 = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 400);
+  camera.position.set(0, 0, 26);
+  rig = new THREE.Group();
+  rig.add(camera);
+  scene3.add(rig);
+  scene3.add(new THREE.AmbientLight(0x243a66, 0.2));
+
+  stages = buildStages(THREE, (fn) => langHooks.push(fn));
+  let acc = 0;
+  for (const st of stages) {
+    starts.push(acc);
+    acc += st.dur;
+    collectFadables(st);
+    st.group.visible = false;
+    scene3.add(st.group);
+  }
+  TOTAL = acc;
+}
+
+/* 时间轴推进：窗口 [S−CF, S+D]，首尾各 CF 溶解，组变换全窗插值 */
+function applyTimeline(t, dt) {
+  for (let i = 0; i < stages.length; i++) {
+    const st = stages[i];
+    const L = st.dur + CF;
+    const dt0 = (t - (starts[i] - CF) + TOTAL) % TOTAL;
+    if (dt0 >= L) { setFade(st, 0); continue; }
+    const a = Math.min(smooth(dt0 / CF), smooth((L - dt0) / CF));
+    setFade(st, a);
+    const p = dt0 / L;
+    const z = st.zoomFrom * Math.pow(st.zoomTo / st.zoomFrom, p);
+    st.group.scale.setScalar(z);
+    const e = easeInOut(p);
+    st.group.position.set(
+      lerp(st.posFrom[0], st.posTo[0], e) * z,
+      lerp(st.posFrom[1], st.posTo[1], e) * z,
+      lerp(st.posFrom[2], st.posTo[2], e) * z
+    );
+    st.group.rotation.set(
+      lerp(st.rotFrom[0], st.rotTo[0], e),
+      lerp(st.rotFrom[1], st.rotTo[1], e),
+      lerp(st.rotFrom[2], st.rotTo[2], e)
+    );
+    st.update(dt, t);
+  }
+  let d = stages.length - 1;
+  for (let i = 0; i < stages.length; i++) {
+    if (t >= starts[i] && t < starts[i] + stages[i].dur) { d = i; break; }
+  }
+  if (d !== dominant) setDominant(d);
+}
+
+/* ---------- 幕切换 → UI/音乐联动 ---------- */
+function captionText(i) {
+  const m = STAGE_META[i];
+  return `${m.emoji} ${m[lang][0]} · ${m[lang][1]}`;
+}
+
+function setDominant(i, { quiet = false } = {}) {
+  const first = dominant === -1;
+  dominant = i;
+  poemLines.forEach((el, k) => el.classList.toggle('poem__line--on', k === POEM_MAP[i]));
+  [...dotsBox.children].forEach((b, k) => {
+    b.classList.toggle('jdot--on', k === i);
+    b.setAttribute('aria-pressed', k === i ? 'true' : 'false');
+  });
+  capEl.textContent = captionText(i);
+  if (!first) {
+    capEl.style.animation = 'none';
+    void capEl.offsetWidth;
+    capEl.style.animation = '';
+  }
+  if (!first && !quiet) music.swell();
+}
+
+/* ---------- 旅程圆点 ---------- */
+function buildJourney() {
+  STAGE_META.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'jdot';
+    b.textContent = m.emoji;
+    b.addEventListener('click', () => jumpTo(i));
+    dotsBox.appendChild(b);
+  });
+}
+
+let jumping = false;
+function jumpTo(i) {
+  if (!renderer || jumping || i === dominant) return;
+  jumping = true;
+  canvas.classList.add('dim');
+  setTimeout(() => {
+    tl = (starts[i] + 0.02) % TOTAL;
+    applyTimeline(tl, 0);
+    canvas.classList.remove('dim');
+    jumping = false;
+  }, 300);
+}
+
+/* ---------- 音乐 ---------- */
+function syncMusicUI() {
+  const t = I18N[lang];
+  musicState.textContent = music.on ? t.musicOn : t.musicOff;
+  musicBtn.classList.toggle('pill--on', music.on);
+  musicBtn.setAttribute('aria-pressed', music.on ? 'true' : 'false');
+  hintText.textContent = musicStarted || localStorage.getItem(LS_MUSIC) === 'off'
+    ? t.hintLook : t.hintMusic;
+}
+
+function startMusic() {
+  music.start();
+  music.setIntensity(curIntensity);
+  musicStarted = true;
+  localStorage.setItem(LS_MUSIC, 'on');
+  syncMusicUI();
+}
+
+musicBtn.addEventListener('click', () => {
+  if (music.on) {
+    music.stop();
+    localStorage.setItem(LS_MUSIC, 'off');
+    musicStarted = true;
+    syncMusicUI();
+  } else {
+    startMusic();
+  }
+});
+
+function firstGesture(e) {
+  if (musicStarted || music.on) return;
+  if (e && e.target && musicBtn.contains(e.target)) return;
+  if (localStorage.getItem(LS_MUSIC) === 'off') return;
+  startMusic();
+}
+addEventListener('pointerdown', firstGesture);
+addEventListener('keydown', firstGesture);
+
+/* ---------- 语言 ---------- */
+function applyLang() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = t.docTitle;
+  document.querySelectorAll('[data-t]').forEach((el) => {
+    const k = el.getAttribute('data-t');
+    if (t[k]) el.textContent = t[k];
+  });
+  titleEl.textContent = t.title;
+  titleEl.classList.toggle('title--en', lang === 'en');
+  poemBox.classList.toggle('poem--en', lang === 'en');
+  poemLines.forEach((el, i) => { el.textContent = POEM[lang][i]; });
+  langBtn.textContent = t.langBtn;
+  langBtn.setAttribute('aria-label', t.langAria);
+  musicBtn.setAttribute('aria-label', t.musicAria);
+  $('journey').setAttribute('aria-label', t.journeyAria);
+  [...dotsBox.children].forEach((b, i) => {
+    b.setAttribute('aria-label', t.jumpTo + STAGE_META[i][lang][0]);
+  });
+  if (dominant >= 0) capEl.textContent = captionText(dominant);
+  syncMusicUI();
+  for (const fn of langHooks) fn(lang);
+}
+
+langBtn.addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh';
-  localStorage.setItem('coollearn.lang', lang);
+  localStorage.setItem(LS_LANG, lang);
   applyLang();
 });
-applyLang();
 
-/* ---------- 纹理工厂 ---------- */
-function softCircle(size = 64) {
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const g = c.getContext('2d');
-  const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(255,255,255,1)');
-  grad.addColorStop(0.35, 'rgba(255,255,255,0.5)');
-  grad.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = grad;
-  g.fillRect(0, 0, size, size);
-  return new THREE.CanvasTexture(c);
-}
-
-function glyphTexture(ch, color) {
-  const s = 160;
-  const c = document.createElement('canvas');
-  c.width = c.height = s;
-  const g = c.getContext('2d');
-  g.font = `700 ${s * 0.58}px "Baloo 2", ui-rounded, "PingFang SC", sans-serif`;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.shadowColor = color;
-  g.shadowBlur = s * 0.16;
-  g.fillStyle = color;
-  g.fillText(ch, s / 2, s / 2 + s * 0.03);
-  g.shadowBlur = 0;
-  g.fillStyle = 'rgba(255,255,255,0.92)';
-  g.fillText(ch, s / 2, s / 2 + s * 0.03);
-  return new THREE.CanvasTexture(c);
-}
-
-/* ---------- 场景 ---------- */
-const canvas = document.getElementById('scene');
-let renderer;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-} catch {
-  document.getElementById('nogl').hidden = false;
-  canvas.remove();
-  throw new Error('WebGL unavailable');
-}
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-
-const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0d0a26, 0.016);
-
-const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 200);
-camera.position.set(0, 1.2, 30);
-
-const root = new THREE.Group();
-scene.add(root);
-
-const PALETTE = [0xffd166, 0xff5d8f, 0x4cc9f0, 0xb388ff, 0x80ffdb];
-const dot = softCircle();
-
-/* 星河 starfield —— 三层深度 */
-function makeStars(count, spread, size, opacity) {
-  const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(count * 3);
-  const col = new Float32Array(count * 3);
-  const c = new THREE.Color();
-  for (let i = 0; i < count; i++) {
-    pos[i * 3] = (Math.random() - 0.5) * spread;
-    pos[i * 3 + 1] = (Math.random() - 0.5) * spread * 0.62;
-    pos[i * 3 + 2] = (Math.random() - 0.5) * spread;
-    c.set(PALETTE[(Math.random() * PALETTE.length) | 0]);
-    c.lerp(new THREE.Color(0xffffff), Math.random() * 0.65);
-    col.set([c.r, c.g, c.b], i * 3);
-  }
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const mat = new THREE.PointsMaterial({
-    size, map: dot, vertexColors: true, transparent: true, opacity,
-    depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true,
-  });
-  return new THREE.Points(geo, mat);
-}
-const starsFar = makeStars(1600, 130, 0.55, 0.75);
-const starsMid = makeStars(700, 80, 0.85, 0.9);
-const starsNear = makeStars(220, 46, 1.35, 0.95);
-root.add(starsFar, starsMid, starsNear);
-
-/* 能量核心 energy core */
-const core = new THREE.Group();
-const icoWire = new THREE.Mesh(
-  new THREE.IcosahedronGeometry(4.4, 1),
-  new THREE.MeshBasicMaterial({ color: 0x4cc9f0, wireframe: true, transparent: true, opacity: 0.5 })
-);
-const icoInner = new THREE.Mesh(
-  new THREE.IcosahedronGeometry(2.5, 0),
-  new THREE.MeshBasicMaterial({ color: 0xff5d8f, transparent: true, opacity: 0.85 })
-);
-const icoInnerWire = new THREE.Mesh(
-  new THREE.IcosahedronGeometry(2.52, 0),
-  new THREE.MeshBasicMaterial({ color: 0xffd166, wireframe: true, transparent: true, opacity: 0.9 })
-);
-const coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({
-  map: dot, color: 0xff5d8f, transparent: true, opacity: 0.55,
-  depthWrite: false, blending: THREE.AdditiveBlending,
-}));
-coreGlow.scale.setScalar(17);
-core.add(icoWire, icoInner, icoInnerWire, coreGlow);
-core.position.y = 0.4;
-root.add(core);
-
-/* 轨道环 orbit rings —— 电子云 */
-const rings = [];
-function makeRing(radius, tiltX, tiltZ, count, color, speed) {
-  const grp = new THREE.Group();
-  grp.rotation.set(tiltX, 0, tiltZ);
-  const geo = new THREE.BufferGeometry();
-  const pos = new Float32Array(count * 3);
-  for (let i = 0; i < count; i++) {
-    const a = (i / count) * Math.PI * 2;
-    const r = radius + (Math.random() - 0.5) * 0.5;
-    pos[i * 3] = Math.cos(a) * r;
-    pos[i * 3 + 1] = (Math.random() - 0.5) * 0.3;
-    pos[i * 3 + 2] = Math.sin(a) * r;
-  }
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const pts = new THREE.Points(geo, new THREE.PointsMaterial({
-    size: 0.34, map: dot, color, transparent: true, opacity: 0.85,
-    depthWrite: false, blending: THREE.AdditiveBlending,
-  }));
-  grp.add(pts);
-  /* 轨道上的亮星 comet */
-  const comet = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: dot, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  }));
-  comet.scale.setScalar(2.2);
-  grp.add(comet);
-  root.add(grp);
-  rings.push({ grp, comet, radius, speed, phase: Math.random() * Math.PI * 2 });
-}
-makeRing(8.2, 0.45, 0.2, 90, 0xffd166, 0.55);
-makeRing(10.6, -0.6, 0.5, 110, 0x4cc9f0, -0.38);
-makeRing(13.2, 0.25, -0.75, 130, 0xb388ff, 0.28);
-
-/* 知识符号 knowledge glyphs */
-const GLYPHS = ['π', '∑', '√', 'ƒ(x)', 'Δ', '∞', 'E=mc²', 'H₂O', '{ }', '♪', '☾', '01', '∠', '⚡', '?!', '★'];
-const glyphs = [];
-GLYPHS.forEach((ch, i) => {
-  const color = `#${new THREE.Color(PALETTE[i % PALETTE.length]).getHexString()}`;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: glyphTexture(ch, color), transparent: true, opacity: 0.95, depthWrite: false,
-  }));
-  const a = (i / GLYPHS.length) * Math.PI * 2;
-  const r = 15 + Math.random() * 9;
-  const y = (Math.random() - 0.5) * 12;
-  sp.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
-  const s = 2.1 + Math.random() * 1.6;
-  sp.scale.setScalar(s);
-  root.add(sp);
-  glyphs.push({ sp, baseY: y, phase: Math.random() * Math.PI * 2, spin: 0.1 + Math.random() * 0.25 });
-});
-
-/* 星云雾 nebula puffs */
-for (let i = 0; i < 7; i++) {
-  const puff = new THREE.Sprite(new THREE.SpriteMaterial({
-    map: dot, color: PALETTE[i % PALETTE.length], transparent: true, opacity: 0.045,
-    depthWrite: false, blending: THREE.AdditiveBlending,
-  }));
-  puff.position.set((Math.random() - 0.5) * 70, (Math.random() - 0.5) * 30, -18 - Math.random() * 30);
-  puff.scale.setScalar(34 + Math.random() * 30);
-  root.add(puff);
-}
-
-/* ---------- 交互与动画 ---------- */
-const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+/* ---------- 视差 ---------- */
 addEventListener('pointermove', (e) => {
-  mouse.tx = (e.clientX / innerWidth - 0.5) * 2;
-  mouse.ty = (e.clientY / innerHeight - 0.5) * 2;
+  const nx = e.clientX / innerWidth - 0.5;
+  const ny = e.clientY / innerHeight - 0.5;
+  parallax.ty = nx * -0.09;
+  parallax.tx = ny * 0.055;
 });
 addEventListener('deviceorientation', (e) => {
-  if (e.gamma == null) return;
-  mouse.tx = Math.max(-1, Math.min(1, e.gamma / 30));
-  mouse.ty = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+  if (e.beta == null || e.gamma == null) return;
+  parallax.ty = THREE.MathUtils.clamp(e.gamma / 90, -1, 1) * -0.08;
+  parallax.tx = THREE.MathUtils.clamp((e.beta - 45) / 90, -1, 1) * 0.05;
 });
 
-function resize() {
-  const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-}
-addEventListener('resize', resize);
-resize();
-
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clock = new THREE.Clock();
-let running = true;
-document.addEventListener('visibilitychange', () => {
-  running = !document.hidden;
-  if (running) { clock.getDelta(); loop(); }
-});
-
-function loop() {
+/* ---------- 主循环 ---------- */
+let rafId = 0;
+function frame() {
   if (!running) return;
-  requestAnimationFrame(loop);
-  const dt = Math.min(clock.getDelta(), 0.05);
-  const tm = clock.elapsedTime;
-  const speed = reduced ? 0.25 : 1;
+  rafId = requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 0.05) * speed;
+  if (!jumping) tl = (tl + dt) % TOTAL;
+  applyTimeline(tl, dt);
 
-  root.rotation.y += dt * 0.03 * speed;
-  starsFar.rotation.y -= dt * 0.004 * speed;
-  starsMid.rotation.y += dt * 0.008 * speed;
+  const target = MUSIC_LEVEL[dominant] ?? 0.25;
+  curIntensity += (target - curIntensity) * Math.min(1, dt * 0.9);
+  music.setIntensity(curIntensity);
 
-  core.rotation.y += dt * 0.3 * speed;
-  core.rotation.x = Math.sin(tm * 0.4) * 0.16;
-  const pulse = 1 + Math.sin(tm * 1.7) * 0.05;
-  icoInner.scale.setScalar(pulse);
-  icoInnerWire.scale.setScalar(pulse);
-  icoInnerWire.rotation.y -= dt * 0.55 * speed;
-  coreGlow.material.opacity = 0.42 + Math.sin(tm * 1.7) * 0.13;
+  const k = reduced ? 0 : Math.min(1, dt * 3.2);
+  rig.rotation.x += (parallax.tx - rig.rotation.x) * k;
+  rig.rotation.y += (parallax.ty - rig.rotation.y) * k;
 
-  for (const r of rings) {
-    r.grp.rotation.y += dt * r.speed * 0.35 * speed;
-    const a = tm * r.speed + r.phase;
-    r.comet.position.set(Math.cos(a) * r.radius, 0, Math.sin(a) * r.radius);
-  }
-  for (const g of glyphs) {
-    g.sp.position.y = g.baseY + Math.sin(tm * g.spin * 2 + g.phase) * 0.9;
-    g.sp.material.rotation = Math.sin(tm * g.spin + g.phase) * 0.22;
-  }
-
-  mouse.x += (mouse.tx - mouse.x) * 0.045;
-  mouse.y += (mouse.ty - mouse.y) * 0.045;
-  camera.position.x = mouse.x * 5.2;
-  camera.position.y = 1.2 - mouse.y * 3.4;
-  camera.position.z = 30 - Math.abs(mouse.x) * 2;
-  camera.lookAt(0, 0.4, 0);
-
-  renderer.render(scene, camera);
+  renderer.render(scene3, camera);
 }
-loop();
+
+addEventListener('resize', () => {
+  if (!renderer) return;
+  renderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!renderer) return;
+  if (document.hidden) {
+    running = false;
+    cancelAnimationFrame(rafId);
+    music.suspend();
+  } else {
+    running = true;
+    cancelAnimationFrame(rafId);
+    clock.getDelta();
+    music.resume();
+    frame();
+  }
+});
+
+/* ---------- 启动 ---------- */
+buildJourney();
+if (renderer) {
+  initGL();
+  applyLang();
+  applyTimeline(0, 0);
+  frame();
+  window.__setTl = (t) => { tl = ((t % TOTAL) + TOTAL) % TOTAL; };
+  Object.defineProperty(window, '__tl', { get: () => tl });
+} else {
+  applyLang();
+}

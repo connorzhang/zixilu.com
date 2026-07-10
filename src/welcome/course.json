@@ -1,13 +1,13 @@
 {
   "id": "welcome",
-  "title": { "zh": "欢迎来到酷学星云", "en": "Welcome to the CoolLearn Nebula" },
+  "title": { "zh": "欢迎来到酷学 · 从一盏灯到宇宙", "en": "Welcome to CoolLearn · From a Lamp to the Cosmos" },
   "description": {
-    "zh": "一段 Three.js 打造的 3D 星际之旅：知识符号环绕的能量核心，移动鼠标拨动星河。",
-    "en": "A 3D voyage built with Three.js — an energy core orbited by knowledge glyphs. Move your mouse to stir the stars."
+    "zh": "一场 Three.js 宇宙拉远之旅：从书桌上的一盏灯，穿过城市与地球，抵达银河与宇宙深处。四行诗与轻史诗配乐随尺度生长，点击底部圆点可在六个尺度间穿梭。",
+    "en": "A Three.js cosmic zoom-out: from a desk lamp, past the city and the Earth, to the galaxy and the deep universe. A four-line poem and a light-epic score grow with the scale — tap the dots to jump between six worlds."
   },
   "category": "featured",
   "levels": ["primary", "junior", "senior"],
-  "tags": ["三维", "欢迎", "宇宙", "星空", "3d", "three.js", "welcome", "space", "nebula"],
+  "tags": ["三维", "欢迎", "宇宙", "星空", "音乐", "诗", "宇宙尺度", "3d", "three.js", "welcome", "space", "cosmos", "music", "poem"],
   "icon": "🚀",
   "pinned": true,
   "order": 0
