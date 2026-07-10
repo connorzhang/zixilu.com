@@ -53,11 +53,26 @@
     <section class="office">
       <aside class="card suspects" id="suspects" aria-label="suspects"></aside>
       <section class="board card" id="boardWrap">
+        <div class="boardGuide" id="boardGuide" aria-live="polite">
+          <div class="boardGuide__copy">
+            <span class="boardGuide__step" id="guideStep">①</span>
+            <div>
+              <p class="boardGuide__eyebrow" data-t="nextMove">下一步</p>
+              <p class="boardGuide__text" id="guideText"></p>
+            </div>
+          </div>
+          <div class="markTools" role="group" aria-label="pin tools">
+            <span class="markTools__label" data-t="markLabel">选择图钉</span>
+            <button class="markTool" type="button" data-mark-mode="no" aria-pressed="false"><span aria-hidden="true">❌</span><span data-t="pinNo">排除</span></button>
+            <button class="markTool" type="button" data-mark-mode="yes" aria-pressed="false"><span aria-hidden="true">✅</span><span data-t="pinYes">确定</span></button>
+          </div>
+        </div>
         <svg id="strings" class="strings" aria-hidden="true"></svg>
         <div id="grids" class="grids"></div>
       </section>
       <aside class="card clues">
         <h3 data-t="cluesTitle">线索卡</h3>
+        <p class="clueLead" data-t="cluesLead">先点一张线索卡，再照中间提示操作。</p>
         <div id="clueList"></div>
       </aside>
     </section>
