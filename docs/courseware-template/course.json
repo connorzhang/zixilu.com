@@ -1,0 +1,13 @@
+{
+  "id": "my-course",
+  "title": { "zh": "✏️ 课件名", "en": "✏️ Course Title" },
+  "description": {
+    "zh": "✏️ 一句话说清孩子在玩什么、学到什么。",
+    "en": "✏️ One sentence: what kids play and what they learn."
+  },
+  "category": "math",
+  "levels": ["primary"],
+  "tags": ["✏️中文关键词", "✏️english-keyword"],
+  "icon": "✏️",
+  "order": 999
+}

@@ -1,0 +1,13 @@
+{
+  "id": "earth-dj",
+  "title": { "zh": "地球调度员", "en": "Earth Dispatcher" },
+  "description": {
+    "zh": "入职地球运行调度中心：拨自转让北京日出，推公转让悉尼入夏，再亲手把 23.5° 的地轴掰直——全球四季瞬间消失！春夏秋冬全挂在这根斜斜的轴上。",
+    "en": "Join Earth Operations: spin the globe to give Beijing a sunrise, push it along its orbit to bring summer to Sydney, then straighten the 23.5° axial tilt with your own hands — and watch the seasons vanish worldwide!"
+  },
+  "category": "science",
+  "levels": ["primary", "junior"],
+  "tags": ["昼夜交替", "自转", "公转", "四季", "地轴倾斜", "极昼极夜", "时差", "四年级", "五年级", "六年级", "day and night", "seasons", "axial tilt", "earth"],
+  "icon": "🌍",
+  "order": 64
+}
