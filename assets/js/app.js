@@ -11,10 +11,34 @@
     theme: 'coollearn.theme',
     accent: 'coollearn.accent',
     level: 'coollearn.level',
+    grade: 'coollearn.grade',
     collapsed: 'coollearn.sidebar',
   };
 
   const LEVELS = ['primary', 'junior', 'senior'];
+  const GRADES = [
+    { id: 'g1', level: 'primary' },
+    { id: 'g2', level: 'primary' },
+    { id: 'g3', level: 'primary' },
+    { id: 'g4', level: 'primary' },
+    { id: 'g5', level: 'primary' },
+    { id: 'g6', level: 'primary' },
+    { id: 'g7', level: 'junior' },
+    { id: 'g8', level: 'junior' },
+    { id: 'g9', level: 'junior' },
+    { id: 'g10', level: 'senior' },
+    { id: 'g11', level: 'senior' },
+    { id: 'g12', level: 'senior' },
+  ];
+  const GRADE_IDS = new Set(GRADES.map((g) => g.id));
+  const LEVEL_GRADE_IDS = Object.fromEntries(LEVELS.map((lv) => [lv, new Set(GRADES.filter((g) => g.level === lv).map((g) => g.id))]));
+  const CN_GRADES = new Map([
+    ['一年级', 'g1'], ['二年级', 'g2'], ['三年级', 'g3'],
+    ['四年级', 'g4'], ['五年级', 'g5'], ['六年级', 'g6'],
+    ['七年级', 'g7'], ['八年级', 'g8'], ['九年级', 'g9'],
+    ['十年级', 'g10'], ['十一年级', 'g11'], ['十二年级', 'g12'],
+    ['高一', 'g10'], ['高二', 'g11'], ['高三', 'g12'],
+  ]);
 
   const CATS = [
     { id: 'all',         icon: '✨', color: 'var(--accent)' },
@@ -44,6 +68,7 @@
       siteSub: 'CoolLearn',
       docTitle: '酷学 CoolLearn · 互动课件学习乐园',
       secLevel: '学段',
+      secGrade: '年级',
       secCats: '分类',
       searchPh: '搜索课件：分数、单摆、编程……',
       heroTitle: '嗨，小小探索家！',
@@ -58,9 +83,14 @@
       count: (n) => `共 ${n} 个课件`,
       total: (n) => `· ${n} 个课件`,
       pinned: '精选',
+      gradeAll: '全部年级',
       loadErr: '课件清单加载失败，请先运行 npm run build 并通过 npm run preview 访问。',
       levels: { primary: '小学', junior: '初中', senior: '高中' },
       lvShort: { primary: '小', junior: '初', senior: '高' },
+      grades: {
+        g1: '一年级', g2: '二年级', g3: '三年级', g4: '四年级', g5: '五年级', g6: '六年级',
+        g7: '七年级', g8: '八年级', g9: '九年级', g10: '高一', g11: '高二', g12: '高三',
+      },
       cats: {
         all: '全部', math: '数学', physics: '物理', chemistry: '化学',
         programming: '编程', science: '科学', logic: '逻辑', featured: '精选',
@@ -71,6 +101,7 @@
       siteSub: '酷学 · K12',
       docTitle: 'CoolLearn · Interactive Courseware Playground',
       secLevel: 'Stage',
+      secGrade: 'Grade',
       secCats: 'Subjects',
       searchPh: 'Search: fractions, pendulum, coding…',
       heroTitle: 'Hey, little explorer!',
@@ -85,9 +116,14 @@
       count: (n) => `${n} courseware${n === 1 ? '' : 's'}`,
       total: (n) => `· ${n} items`,
       pinned: 'Featured',
+      gradeAll: 'All grades',
       loadErr: 'Failed to load the manifest. Run `npm run build` then `npm run preview`.',
       levels: { primary: 'Primary', junior: 'Middle', senior: 'High' },
       lvShort: { primary: 'P', junior: 'M', senior: 'H' },
+      grades: {
+        g1: 'Grade 1', g2: 'Grade 2', g3: 'Grade 3', g4: 'Grade 4', g5: 'Grade 5', g6: 'Grade 6',
+        g7: 'Grade 7', g8: 'Grade 8', g9: 'Grade 9', g10: 'Grade 10', g11: 'Grade 11', g12: 'Grade 12',
+      },
       cats: {
         all: 'All', math: 'Math', physics: 'Physics', chemistry: 'Chemistry',
         programming: 'Coding', science: 'Science', logic: 'Logic', featured: 'Featured',
@@ -102,11 +138,14 @@
     theme: localStorage.getItem(LS.theme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     accent: localStorage.getItem(LS.accent) || 'candy',
     level: params.get('level') || localStorage.getItem(LS.level) || 'primary',
+    grade: params.get('grade') || localStorage.getItem(LS.grade) || 'all',
     cat: params.get('cat') || 'all',
     q: params.get('q') || '',
     courses: [],
   };
   if (!LEVELS.includes(state.level)) state.level = 'primary';
+  if (state.grade !== 'all' && !GRADE_IDS.has(state.grade)) state.grade = 'all';
+  if (state.grade !== 'all' && !LEVEL_GRADE_IDS[state.level]?.has(state.grade)) state.grade = 'all';
   if (!['zh', 'en'].includes(state.lang)) state.lang = 'zh';
   if (!CATS.some((c) => c.id === state.cat)) state.cat = 'all';
   if (!ACCENTS.some((a) => a.id === state.accent)) state.accent = 'candy';
@@ -117,6 +156,7 @@
   const el = {
     app: $('#app'), sidebar: $('#sidebar'), backdrop: $('#backdrop'),
     levelSeg: $('#levelSeg'), catList: $('#catList'), accentRow: $('#accentRow'),
+    gradeSec: $('#gradeSec'), gradeList: $('#gradeList'),
     grid: $('#grid'), empty: $('#emptyBox'), search: $('#searchInput'),
     heroTitle: $('#heroTitle'), crumb: $('#crumb'), countText: $('#countText'),
     courseTotal: $('#courseTotal'),
@@ -142,8 +182,10 @@
     localStorage.setItem(LS.theme, state.theme);
     localStorage.setItem(LS.accent, state.accent);
     localStorage.setItem(LS.level, state.level);
+    localStorage.setItem(LS.grade, state.grade);
     const p = new URLSearchParams();
     if (state.level !== 'primary') p.set('level', state.level);
+    if (state.grade !== 'all') p.set('grade', state.grade);
     if (state.cat !== 'all') p.set('cat', state.cat);
     if (state.q) p.set('q', state.q);
     history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
@@ -160,6 +202,7 @@
       b.setAttribute('aria-checked', String(state.level === lv));
       b.addEventListener('click', () => {
         state.level = lv;
+        if (state.grade !== 'all' && !LEVEL_GRADE_IDS[lv]?.has(state.grade)) state.grade = 'all';
         if (lv === 'primary' && !PRIMARY_CATS.has(state.cat)) state.cat = 'all';
         update();
       });
@@ -168,12 +211,88 @@
   }
 
   const inLevel = (c) => c.levels?.includes(state.level);
+  const gradeInLevel = (grade, level = state.level) => grade === 'all' || LEVEL_GRADE_IDS[level]?.has(grade);
+
+  function normalizeGrade(value) {
+    const raw = String(value ?? '').trim();
+    const lower = raw.toLowerCase();
+    if (GRADE_IDS.has(lower)) return lower;
+    const compact = lower.replace(/\s+/g, '');
+    const en = compact.match(/^(?:grade|g)([1-9]|1[0-2])$/);
+    if (en) return `g${en[1]}`;
+    const ordinal = lower.match(/\b([1-9]|1[0-2])(?:st|nd|rd|th)?\s*grade\b/);
+    if (ordinal) return `g${ordinal[1]}`;
+    return CN_GRADES.get(raw) || null;
+  }
+
+  function courseGrades(c) {
+    if (c._gradeSet) return c._gradeSet;
+    const grades = new Set();
+    const scan = (value) => {
+      const direct = normalizeGrade(value);
+      if (direct) grades.add(direct);
+      const text = String(value ?? '').trim();
+      for (const [label, id] of CN_GRADES) {
+        if (text.includes(label)) grades.add(id);
+      }
+      const lower = text.toLowerCase();
+      const match = lower.match(/\b(?:grade|g)\s*[-:]?\s*([1-9]|1[0-2])\b/);
+      if (match) grades.add(`g${match[1]}`);
+    };
+    (Array.isArray(c.grades) ? c.grades : []).forEach(scan);
+    (Array.isArray(c.tags) ? c.tags : []).forEach(scan);
+    c._gradeSet = grades;
+    return grades;
+  }
+
+  const inGrade = (c) => state.grade === 'all' || courseGrades(c).has(state.grade);
+
+  function availableGrades() {
+    return GRADES.filter((g) =>
+      g.level === state.level &&
+      state.courses.some((c) => !c.pinned && inLevel(c) && courseGrades(c).has(g.id)));
+  }
+
+  function renderGrades() {
+    const grades = availableGrades();
+    if (!grades.length) {
+      state.grade = 'all';
+      el.gradeList.innerHTML = '';
+      el.gradeSec.hidden = true;
+      return;
+    }
+    if (!gradeInLevel(state.grade) || (state.grade !== 'all' && !grades.some((g) => g.id === state.grade))) state.grade = 'all';
+    el.gradeSec.hidden = false;
+    el.gradeList.innerHTML = '';
+
+    const inCurrentScope = (c) => !c.pinned && inLevel(c) && (state.cat === 'all' || c.category === state.cat);
+    const options = [
+      { id: 'all', label: t().gradeAll, count: state.courses.filter(inCurrentScope).length },
+      ...grades.map((g) => ({
+        id: g.id,
+        label: t().grades[g.id],
+        count: state.courses.filter((c) => inCurrentScope(c) && courseGrades(c).has(g.id)).length,
+      })),
+    ];
+
+    for (const opt of options) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.role = 'radio';
+      b.setAttribute('aria-checked', String(state.grade === opt.id));
+      b.innerHTML = '<span class="grade__name"></span><span class="grade__count"></span>';
+      b.querySelector('.grade__name').textContent = opt.label;
+      b.querySelector('.grade__count').textContent = opt.count;
+      b.addEventListener('click', () => { state.grade = opt.id; closeDrawer(); update(); });
+      el.gradeList.appendChild(b);
+    }
+  }
 
   function renderCats() {
     el.catList.innerHTML = '';
     const visible = state.level === 'primary' ? CATS.filter((c) => PRIMARY_CATS.has(c.id)) : CATS;
     for (const cat of visible) {
-      const n = state.courses.filter((c) => !c.pinned && inLevel(c) && (cat.id === 'all' || c.category === cat.id)).length;
+      const n = state.courses.filter((c) => !c.pinned && inLevel(c) && inGrade(c) && (cat.id === 'all' || c.category === cat.id)).length;
       const li = document.createElement('li');
       const b = document.createElement('button');
       b.type = 'button';
@@ -206,6 +325,7 @@
     const hay = [
       c.title?.zh, c.title?.en, c.description?.zh, c.description?.en,
       ...(c.tags || []), t().cats[c.category] || c.category,
+      ...Array.from(courseGrades(c)).flatMap((g) => [I18N.zh.grades[g], I18N.en.grades[g], g]),
     ].join(' ').toLowerCase();
     return q.toLowerCase().trim().split(/\s+/).every((w) => hay.includes(w));
   }
@@ -214,8 +334,9 @@
     const q = state.q;
     return state.courses.filter((c) => {
       if (!matchQuery(c, q)) return false;
-      if (c.pinned) return true; /* 置顶课件跳过学段/分类筛选 */
+      if (c.pinned) return true; /* 置顶课件跳过侧栏筛选 */
       if (!inLevel(c)) return false;
+      if (!inGrade(c)) return false;
       if (state.cat !== 'all' && c.category !== state.cat) return false;
       return true;
     });
@@ -271,7 +392,7 @@
     list.forEach((c, i) => el.grid.appendChild(card(c, i)));
     el.empty.hidden = list.length > 0;
     el.countText.textContent = t().count(list.length);
-    el.crumb.innerHTML = `<b>${t().levels[state.level]}</b> · ${t().cats[state.cat]}${state.q ? ` · “${esc(state.q)}”` : ''}`;
+    el.crumb.innerHTML = `<b>${t().levels[state.level]}</b>${state.grade !== 'all' ? ` · ${t().grades[state.grade]}` : ''} · ${t().cats[state.cat]}${state.q ? ` · “${esc(state.q)}”` : ''}`;
     el.courseTotal.textContent = t().total(state.courses.length);
   }
 
@@ -280,6 +401,7 @@
   function update() {
     applyChrome();
     renderLevels();
+    renderGrades();
     renderCats();
     renderAccents();
     renderGrid();
@@ -318,6 +440,7 @@
   });
   $('#resetBtn').addEventListener('click', () => {
     state.q = '';
+    state.grade = 'all';
     state.cat = 'all';
     el.search.value = '';
     update();

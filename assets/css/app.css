@@ -243,6 +243,81 @@ button { font-family: inherit; color: inherit; }
   transform: translateY(-1px);
 }
 
+/* 年级过滤 grades */
+.grade-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 2px 0;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--card) 66%, transparent);
+}
+.grade-filter[hidden] { display: none; }
+.grade-filter__label {
+  flex: none;
+  margin: 0;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+.grade-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.grade-list button {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 31px;
+  padding: 5px 7px 5px 10px;
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--card) 54%, transparent);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s, border-color 0.16s, background var(--speed), color var(--speed);
+}
+.grade-list button:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-1px); }
+.grade-list button[aria-checked="true"] {
+  background: var(--card);
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.grade__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grade__count {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--seg-bg);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 11px;
+}
+.grade-list button[aria-checked="true"] .grade__count { background: var(--accent); color: #fff; }
+
 /* 分类 categories */
 .cat-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
 .cat-list button {
@@ -610,10 +685,16 @@ button { font-family: inherit; color: inherit; }
   .topbar__menu { display: inline-flex; }
   .topbar { top: 8px; }
   .search kbd { display: none; }
+  .grade-filter { align-items: flex-start; margin-top: 3px; padding: 8px; }
+  .grade-filter__label { padding-top: 8px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
   .hero { padding-top: 16px; }
 }
 @media (max-width: 480px) {
+  .grade-filter { flex-direction: column; gap: 7px; }
+  .grade-filter__label { padding-top: 0; }
+  .grade-list { width: 100%; }
+  .grade-list button { flex: 1 1 calc(50% - 6px); }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .card__cover { height: 104px; }
   .card__emoji { width: 60px; height: 60px; font-size: 34px; }
