@@ -25,7 +25,10 @@ src/<id>/           # ✏️ 课件源码 —— 在这里开发
 courseware/         # ⛔ 构建产物(minify) + index.json —— 不要手改,由 build 生成
 scripts/build.mjs   # 构建/校验逻辑(分类、学段白名单在此)
 scripts/serve.mjs   # 预览服务器
+scripts/track.js    # 埋点脚本源码,构建时内联注入课件(见 docs/analytics.md)
+cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml 自动部署)
 .github/workflows/deploy.yml  # push main → 自动构建发布 Pages
+.github/workflows/deploy-analytics.yml  # cloudflare/analytics 变更 → 自动部署 Worker
 ```
 
 **关键规则:改课件只改 `src/`,然后 `npm run build` 重新生成 `courseware/`,两者一起提交。**
@@ -57,6 +60,7 @@ scripts/serve.mjs   # 预览服务器
 - **中英双语**:界面文案提供 zh/en,读写 `localStorage: coollearn.lang` 与主站同步语言偏好
 - **主题适配**:遵循深浅主题;主站配色变量见 `assets/css/app.css`
 - **面向 K12**:交互直观、文案友好,适合小学到高中学生;质量底线见下方「质量规约」
+- **行为埋点(可选)**:埋点脚本由构建注入,课件可用可选链调用 `window.cool?.stage('level2')` 汇报阶段、`window.cool?.track('flip')` 汇报核心动作(未注入埋点时自然空操作);给"孩子做了什么"起名而非"点了哪个按钮",每课件 5~10 个即可,详见 `docs/analytics.md`
 
 ## 质量规约(每个课件必须达标)
 

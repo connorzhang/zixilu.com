@@ -4,6 +4,10 @@
  *
  *   src/<id>/{course.json,index.html,*.css,*.js,...}
  *     └─ minify ─▶ courseware/<id>/...  +  courseware/index.json
+ *
+ * 埋点注入：配置了 analytics endpoint 时（env COOLLEARN_ANALYTICS_ENDPOINT
+ * 或 package.json 的 coollearn.analyticsEndpoint），把 scripts/track.js 压缩后
+ * 内联进每个课件的 index.html（详见 docs/analytics.md）；未配置则跳过。
  */
 import { transform } from 'esbuild';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
@@ -42,7 +46,16 @@ async function* walk(dir) {
   }
 }
 
-async function buildCourse(id) {
+async function loadTracker() {
+  const endpoint = process.env.COOLLEARN_ANALYTICS_ENDPOINT ||
+    JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8')).coollearn?.analyticsEndpoint || '';
+  if (!endpoint) return '';
+  const src = await readFile(path.join(ROOT, 'scripts', 'track.js'), 'utf8');
+  const { code } = await transform(src, { loader: 'js', minify: true, charset: 'utf8' });
+  return code.replaceAll('__ANALYTICS_ENDPOINT__', () => endpoint);
+}
+
+async function buildCourse(id, tracker) {
   const srcDir = path.join(SRC, id);
   const outDir = path.join(OUT, id);
   let saved = 0, total = 0;
@@ -53,7 +66,17 @@ async function buildCourse(id) {
     await mkdir(path.dirname(dest), { recursive: true });
     const ext = path.extname(file);
     const minifiable = (ext === '.js' || ext === '.mjs' || ext === '.css') && !file.endsWith('.min.js') && !file.endsWith('.min.css');
-    if (minifiable) {
+    if (tracker && rel === 'index.html') {
+      const html = await readFile(file, 'utf8');
+      const tag = `<script>${tracker.replaceAll('__COURSE_ID__', () => id)}</script>`;
+      const out = html.includes('</head>')
+        ? html.replace('</head>', () => `${tag}\n</head>`)
+        : html.includes('</body>')
+          ? html.replace('</body>', () => `${tag}\n</body>`)
+          : html + tag;
+      await writeFile(dest, out);
+      total += Buffer.byteLength(out);
+    } else if (minifiable) {
       const code = await readFile(file, 'utf8');
       const { code: min } = await transform(code, {
         loader: ext === '.css' ? 'css' : 'js',
@@ -104,8 +127,13 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
 
+  const tracker = await loadTracker();
+  console.log(tracker
+    ? `\x1b[32m✓\x1b[0m analytics 埋点已启用（${(tracker.length / 1024).toFixed(1)} KB 内联注入）`
+    : '\x1b[33m∅ analytics 未配置 endpoint，跳过埋点注入\x1b[0m');
+
   for (const c of courses) {
-    const { total, saved } = await buildCourse(c.id);
+    const { total, saved } = await buildCourse(c.id, tracker);
     ok(`courseware/${c.id}  ${(total / 1024).toFixed(1)} KB（压缩节省 ${(saved / 1024).toFixed(1)} KB）`);
   }
 

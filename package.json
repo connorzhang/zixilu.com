@@ -4,6 +4,9 @@
   "private": true,
   "description": "酷学 CoolLearn — K12 互动课件学习平台 / Interactive courseware platform for K12 students",
   "type": "module",
+  "coollearn": {
+    "analyticsEndpoint": ""
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
