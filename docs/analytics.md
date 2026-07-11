@@ -54,12 +54,23 @@ dataset：`coollearn_events`；`index1` = 课件 id（采样键）。
 
 ## 查询手册（SQL API）
 
+最省事的方式——仓库自带终端报表（复玩率/沉浸度/退出点/探索路径/循环行为/触屏对比一次出全）：
+
+```bash
+npm run report            # 最近 7 天
+npm run report -- 30      # 最近 30 天
+```
+
+凭据取 env `CLOUDFLARE_API_TOKEN`（需 `Account Analytics: Read`），未设置时回退读 macOS 钥匙串条目 `CLOUDFLARE_COOLLEARN_TOKEN`。
+
+要自己写查询时，直接调 SQL API：
+
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/analytics_engine/sql" \
   -H "Authorization: Bearer <API_TOKEN>" -d "<SQL>"
 ```
 
-API Token 需要 `Account Analytics: Read` 权限。计数类聚合一律乘 `_sample_interval`（量小时恒为 1，量大触发采样后仍准确）。注意 AE 的 SQL 方言要求 `ORDER BY` 的列必须出现在 `SELECT` 中。
+API Token 需要 `Account Analytics: Read` 权限。计数类聚合一律乘 `_sample_interval`（量小时恒为 1，量大触发采样后仍准确）。注意 AE 的 SQL 方言限制：`ORDER BY` 的列必须出现在 `SELECT` 中；子查询最多嵌套一层。
 
 **① 哪些课件孩子主动回来玩第二次（复玩率）**
 

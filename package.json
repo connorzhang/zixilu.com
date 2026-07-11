@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
+    "report": "node scripts/report.mjs",
     "vendor": "cp node_modules/three/build/three.module.min.js src/welcome/vendor/three.module.min.js"
   },
   "license": "MIT",

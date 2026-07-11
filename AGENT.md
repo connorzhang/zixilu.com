@@ -26,6 +26,7 @@ courseware/         # ⛔ 构建产物(minify) + index.json —— 不要手改,
 scripts/build.mjs   # 构建/校验逻辑(分类、学段白名单在此)
 scripts/serve.mjs   # 预览服务器
 scripts/track.js    # 埋点脚本源码,构建时内联注入课件(见 docs/analytics.md)
+scripts/report.mjs  # 行为分析终端报表: npm run report
 cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml 自动部署)
 .github/workflows/deploy.yml  # push main → 自动构建发布 Pages
 .github/workflows/deploy-analytics.yml  # cloudflare/analytics 变更 → 自动部署 Worker
