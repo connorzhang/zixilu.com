@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-15T16:42:52.036Z",
+  "generatedAt": "2026-07-15T16:50:35.265Z",
   "courses": [
     {
       "id": "welcome",
@@ -609,6 +609,38 @@
       "icon": "🦁",
       "order": 53,
       "path": "courseware/iffy-zoo/index.html"
+    },
+    {
+      "id": "bug-hospital",
+      "title": {
+        "zh": "虫虫医院",
+        "en": "Bug Hospital"
+      },
+      "description": {
+        "zh": "给生病的小程序做听诊：先预测病灶，再逐行执行、观察变量，只改一行让计数器、机器人和循环恢复健康。",
+        "en": "Diagnose sick programs: predict the faulty line, step through the code, watch variables change, then fix one line to heal counters, robots, and loops."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "tags": [
+        "调试",
+        "单步执行",
+        "程序阅读",
+        "预测输出",
+        "三年级",
+        "四年级",
+        "五年级",
+        "debugging",
+        "step through",
+        "read code",
+        "grade 3"
+      ],
+      "icon": "🏥",
+      "order": 54,
+      "badge": "new",
+      "path": "courseware/bug-hospital/index.html"
     },
     {
       "id": "sort-olympics",
