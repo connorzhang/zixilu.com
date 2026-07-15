@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-15T16:50:35.265Z",
+  "generatedAt": "2026-07-15T17:13:36.781Z",
   "courses": [
     {
       "id": "welcome",
@@ -1120,6 +1120,39 @@
       "icon": "🕵️",
       "order": 74,
       "path": "courseware/detective-board/index.html"
+    },
+    {
+      "id": "venn-port",
+      "title": {
+        "zh": "维恩太空港",
+        "en": "Venn Spaceport"
+      },
+      "description": {
+        "zh": "当太空港塔台指挥官，把外星飞船停进正确的集合区域。找到「两个条件都满足」的重叠区，也别漏掉哪边都不属于的飞船！",
+        "en": "Guide alien ships into the right set at a spaceport. Discover the overlap where both rules are true — and the outer bay for ships that match neither!"
+      },
+      "category": "logic",
+      "levels": [
+        "primary"
+      ],
+      "tags": [
+        "维恩图",
+        "集合",
+        "分类",
+        "交集",
+        "一年级",
+        "二年级",
+        "三年级",
+        "Venn diagram",
+        "sets",
+        "sorting",
+        "intersection",
+        "logic"
+      ],
+      "icon": "🛸",
+      "order": 74,
+      "badge": "new",
+      "path": "courseware/venn-port/index.html"
     },
     {
       "id": "fox-stones",
