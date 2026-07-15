@@ -23,6 +23,7 @@ src/<id>/           # ✏️ 课件源码 —— 在这里开发
   index.html        #    课件入口(必需)
   *.css / *.js      #    课件资源
 courseware/         # ⛔ 构建产物(minify) + index.json —— 不要手改,由 build 生成
+docs/courseware-plan/status.md # 计划状态清单:已完成/未实现/待对齐
 scripts/build.mjs   # 构建/校验逻辑(分类、学段白名单在此)
 scripts/serve.mjs   # 预览服务器
 scripts/track.js    # 埋点脚本源码,构建时内联注入课件(见 docs/analytics.md)
@@ -53,6 +54,33 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 | `order` | 可选,数字小的在前 |
 | `pinned` | 可选,全站唯一,已被 `welcome` 占用 |
 | `badge` | 可选,`"new"` 显示新品角标 |
+
+## 计划清单维护规约
+
+`docs/courseware-plan/status.md` 是当前计划进度的单一入口,负责区分已完成、未实现和已上线但未对齐规划 ID 的课件。
+
+开始开发前:
+
+- 先阅读 `docs/courseware-plan/status.md` 和对应学科清单 `docs/courseware-plan/<subject>.md`
+- 选择未实现项时,以 `status.md` 的未勾选条目为准
+- 如果发现源码已存在但规划 ID 不一致,不要直接勾选;先放入或更新 `status.md` 的"待对齐"说明
+
+完成一个计划项后,同一轮必须同步:
+
+- 将 `status.md` 中对应条目从未实现移动到已完成,并更新汇总计数
+- 如新增或下线课件,同步更新 `README.md` 的内置课件列表
+- 如课程 ID、玩法、优先级或替代关系变了,同步更新对应 `docs/courseware-plan/<subject>.md`
+- 运行 `npm run build`,并提交 `src/` 与重新生成的 `courseware/`
+
+验收矩阵硬性规定:
+
+1. 每个一级功能至少有一条 Happy Path E2E
+2. 每个高风险功能至少覆盖一条失败路径
+3. 每个涉及权限的功能至少验证两种角色
+4. 每个会修改系统状态的操作至少验证一次失败后的恢复或回滚
+5. 每次新增一级业务功能,必须同步新增对应 E2E 并更新 `docs/courseware-plan/status.md` 的验收矩阵
+
+当前仓库尚无 E2E 测试框架;因此未覆盖项必须在验收矩阵中保留为"缺口",不得写成已验证。若本轮无法补齐 E2E,提交说明要明确该验证缺口仍存在。
 
 ## 课件编写约定
 
@@ -120,6 +148,7 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 - [ ] 拖拽跟手平滑:指针捕获、有反馈、有吸附/归位,触屏可用(`touch-action: none`)
 - [ ] 首次引导 + 操作反馈 + 卡住轻提示齐备,不遮挡玩法区
 - [ ] 深浅主题切换即时生效(含 Canvas/three.js 重绘),无硬编码颜色
+- [ ] 若完成或新增计划项,已同步更新 `docs/courseware-plan/status.md`、必要的学科规划文档和 README
 
 ## 部署
 
