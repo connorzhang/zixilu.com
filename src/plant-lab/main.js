@@ -25,6 +25,8 @@ import * as THREE from './vendor/three.module.min.js';
       jumpBtn: '推进时间',
       reset: '重置',
       journal: '实验日志',
+      soundOn: '声音开',
+      soundOff: '静音',
       nogl: '你的浏览器暂不支持 WebGL。',
       stages: ['种子', '发芽', '幼苗', '伸长期', '花芽', '开花', '结果'],
       stable: '环境稳定，植物正在积累能量。',
@@ -39,6 +41,7 @@ import * as THREE from './vendor/three.module.min.js';
       fed: '肥料颗粒进入土壤，养分开始释放。',
       resetLog: '实验重置，种子回到新鲜土壤中。',
       jumped: (d) => `时间推进 ${d} 天。`,
+      soundEnabled: '声音已开启：浇水、施肥和阶段变化会有反馈。',
       plantNames: { pea: '豌豆', sunflower: '向日葵', tomato: '番茄' },
       plantLog: (name) => `选择了${name}，实验从第 0 天开始。`,
       stageLog: (stage) => `观察到阶段变化：${stage}。`,
@@ -66,6 +69,8 @@ import * as THREE from './vendor/three.module.min.js';
       jumpBtn: 'Advance time',
       reset: 'Reset',
       journal: 'Journal',
+      soundOn: 'Sound on',
+      soundOff: 'Muted',
       nogl: 'WebGL is unavailable in this browser.',
       stages: ['Seed', 'Germination', 'Seedling', 'Vegetative', 'Budding', 'Flowering', 'Fruiting'],
       stable: 'The environment is steady and the plant is storing energy.',
@@ -80,6 +85,7 @@ import * as THREE from './vendor/three.module.min.js';
       fed: 'Fertilizer pellets entered the soil and started releasing nutrients.',
       resetLog: 'Experiment reset. The seed is back in fresh soil.',
       jumped: (d) => `Advanced ${d} days.`,
+      soundEnabled: 'Sound is on: watering, feeding, and stage changes now respond.',
       plantNames: { pea: 'Pea', sunflower: 'Sunflower', tomato: 'Tomato' },
       plantLog: (name) => `${name} selected. The experiment starts at day 0.`,
       stageLog: (stage) => `Stage changed: ${stage}.`,
@@ -100,6 +106,12 @@ import * as THREE from './vendor/three.module.min.js';
       flowerColor: 0xf2f0ff,
       fruitColor: 0x5dbd50,
       ideal: { light: 62, humidity: 62, temperature: 21, nutrients: 52 },
+      range: {
+        light: [35, 72, 92],
+        humidity: [44, 62, 78],
+        temperature: [10, 21, 31],
+        nutrients: [24, 52, 82],
+      },
       leafPairs: 8,
     },
     sunflower: {
@@ -113,6 +125,12 @@ import * as THREE from './vendor/three.module.min.js';
       flowerColor: 0xffc740,
       fruitColor: 0x5d3b20,
       ideal: { light: 82, humidity: 50, temperature: 25, nutrients: 58 },
+      range: {
+        light: [58, 84, 100],
+        humidity: [35, 50, 72],
+        temperature: [14, 25, 35],
+        nutrients: [30, 58, 84],
+      },
       leafPairs: 10,
     },
     tomato: {
@@ -126,12 +144,18 @@ import * as THREE from './vendor/three.module.min.js';
       flowerColor: 0xffdc46,
       fruitColor: 0xd64232,
       ideal: { light: 76, humidity: 56, temperature: 24, nutrients: 64 },
+      range: {
+        light: [50, 76, 95],
+        humidity: [42, 56, 76],
+        temperature: [13, 24, 34],
+        nutrients: [36, 64, 86],
+      },
       leafPairs: 11,
     },
   };
 
   const SPEEDS = [0, 1, 10, 50, 200];
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme', sound: 'coollearn.plantLab.sound' };
   const $ = (id) => document.getElementById(id);
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -154,6 +178,7 @@ import * as THREE from './vendor/three.module.min.js';
   const ui = {
     langBtn: $('langBtn'),
     themeBtn: $('themeBtn'),
+    soundBtn: $('soundBtn'),
     dayRead: $('dayRead'),
     stageRead: $('stageRead'),
     growthRead: $('growthRead'),
@@ -193,6 +218,7 @@ import * as THREE from './vendor/three.module.min.js';
     lastStage: 0,
     waterFlash: 0,
     fertilizerFlash: 0,
+    sound: store.get(LS.sound) !== 'off',
     journal: [],
   };
 
@@ -208,6 +234,8 @@ import * as THREE from './vendor/three.module.min.js';
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.physicallyCorrectLights = true;
@@ -226,26 +254,32 @@ import * as THREE from './vendor/three.module.min.js';
 
   const clock = new THREE.Clock();
   const pointer = { down: false, x: 0, y: 0 };
-  const orbit = { yaw: -0.42, pitch: 0.38, dist: 8.8, targetYaw: -0.42, targetPitch: 0.38, targetDist: 8.8 };
+  const orbit = { yaw: -0.42, pitch: 0.36, dist: 10.2, targetYaw: -0.42, targetPitch: 0.36, targetDist: 10.2 };
   const particles = [];
   const fertilizerPellets = [];
   const leafLines = [];
+  let audioCtx = null;
+  let audioUnlocked = false;
 
-  const hemi = new THREE.HemisphereLight(0xf9fff1, 0x466246, 0.82);
-  const sun = new THREE.DirectionalLight(0xfff7d6, 2.7);
-  sun.position.set(-4.6, 6.4, 3.4);
+  const hemi = new THREE.HemisphereLight(0xf9fff1, 0x466246, 0.62);
+  const sun = new THREE.DirectionalLight(0xfff7d6, 2.25);
+  sun.position.set(-3.4, 5.7, 4.8);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(3072, 3072);
   sun.shadow.camera.near = 1;
   sun.shadow.camera.far = 22;
   sun.shadow.camera.left = -8;
   sun.shadow.camera.right = 8;
   sun.shadow.camera.top = 8;
   sun.shadow.camera.bottom = -8;
-  const growLight = new THREE.SpotLight(0xffe8aa, 8, 12, Math.PI / 5, 0.42, 1.2);
-  growLight.position.set(0, 6.4, 1.8);
-  growLight.target.position.set(0, 1.2, 0);
-  scene.add(hemi, sun, growLight, growLight.target);
+  const growLight = new THREE.SpotLight(0xffe8aa, 8, 10, Math.PI / 6.2, 0.62, 1.2);
+  growLight.position.set(0, 4.65, 0.85);
+  growLight.target.position.set(0, 1.25, 0);
+  growLight.castShadow = true;
+  growLight.shadow.mapSize.set(1024, 1024);
+  const bounce = new THREE.DirectionalLight(0xa6d7ff, 0.55);
+  bounce.position.set(4, 3.8, 5);
+  scene.add(hemi, sun, growLight, growLight.target, bounce);
 
   const textures = {
     soil: makeCanvasTexture(512, paintSoil),
@@ -274,6 +308,7 @@ import * as THREE from './vendor/three.module.min.js';
     metal: new THREE.MeshStandardMaterial({ color: 0x879188, roughness: 0.42, metalness: 0.58 }),
     lamp: new THREE.MeshStandardMaterial({ color: 0xffd568, emissive: 0xffb22f, emissiveIntensity: 1.2, roughness: 0.36 }),
     water: new THREE.MeshPhysicalMaterial({ color: 0x9bdff6, transparent: true, opacity: 0.45, roughness: 0.08, transmission: 0.15, depthWrite: false }),
+    droplet: new THREE.MeshPhysicalMaterial({ color: 0xb9f0ff, transparent: true, opacity: 0.68, roughness: 0.02, transmission: 0.42, depthWrite: false }),
     fertilizer: new THREE.MeshStandardMaterial({ color: 0xd7b36a, roughness: 0.84 }),
   };
 
@@ -282,8 +317,9 @@ import * as THREE from './vendor/three.module.min.js';
   let plantGroup = new THREE.Group();
   let mistPoints;
   let lampBulb;
-  let glassDome;
   let waterDisk;
+  let lastVisualBiomass = -1;
+  let lastVisualStage = -1;
 
   initLab();
   plantAnchor.add(plantGroup);
@@ -327,11 +363,13 @@ import * as THREE from './vendor/three.module.min.js';
 
     const rim = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.08, 16, 64), materials.pot);
     rim.position.y = 0.86;
+    rim.rotation.x = Math.PI / 2;
     rim.castShadow = true;
     potGroup.add(rim);
 
     const foot = new THREE.Mesh(new THREE.TorusGeometry(0.83, 0.055, 12, 52), materials.pot);
     foot.position.y = -0.29;
+    foot.rotation.x = Math.PI / 2;
     potGroup.add(foot);
 
     soilMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.03, 0.98, 0.16, 64), materials.soil);
@@ -347,30 +385,13 @@ import * as THREE from './vendor/three.module.min.js';
     addSoilPebbles(potGroup);
     lab.add(potGroup);
 
-    glassDome = new THREE.Mesh(new THREE.SphereGeometry(2.18, 64, 32, 0, Math.PI * 2, 0, Math.PI * 0.52), materials.glass);
-    glassDome.position.set(0, 0.86, 0);
-    glassDome.scale.y = 1.25;
-    glassDome.castShadow = false;
-    lab.add(glassDome);
+    const lampBody = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 0.58), materials.metal);
+    lampBody.position.set(0, 4.72, 0.68);
+    lampBody.castShadow = true;
+    lab.add(lampBody);
 
-    const domeBase = new THREE.Mesh(new THREE.TorusGeometry(2.16, 0.028, 10, 96), materials.metal);
-    domeBase.position.y = 0.86;
-    lab.add(domeBase);
-
-    const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 4.5, 16), materials.metal);
-    lampArm.position.set(-1.6, 4.18, 0.1);
-    lampArm.rotation.z = -0.72;
-    lampArm.castShadow = true;
-    lab.add(lampArm);
-
-    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.56, 0.62, 48, 1, true), materials.metal);
-    shade.position.set(0.34, 4.32, 1.06);
-    shade.rotation.x = Math.PI;
-    shade.castShadow = true;
-    lab.add(shade);
-
-    lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 32, 16), materials.lamp);
-    lampBulb.position.set(0.34, 4.04, 1.06);
+    lampBulb = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.035, 0.4), materials.lamp);
+    lampBulb.position.set(0, 4.62, 0.68);
     lab.add(lampBulb);
   }
 
@@ -427,14 +448,30 @@ import * as THREE from './vendor/three.module.min.js';
       store.set(LS.theme, theme);
       applyTheme();
     });
+    ui.soundBtn.addEventListener('click', async () => {
+      state.sound = !state.sound;
+      store.set(LS.sound, state.sound ? 'on' : 'off');
+      await unlockAudio();
+      if (state.sound) {
+        playSound('toggle');
+        log(t('soundEnabled'));
+      }
+      updateSoundButton();
+    });
     ui.plantChoices.addEventListener('click', (event) => {
       const btn = event.target.closest('[data-plant]');
-      if (btn) resetExperiment(btn.dataset.plant, true);
+      if (btn) {
+        unlockAudio();
+        playSound('select');
+        resetExperiment(btn.dataset.plant, true);
+      }
     });
     ui.speedChoices.addEventListener('click', (event) => {
       const btn = event.target.closest('[data-speed]');
       if (!btn) return;
       state.speed = Number(btn.dataset.speed);
+      unlockAudio();
+      playSound(state.speed === 0 ? 'pause' : 'tick');
       updateActiveButtons();
       updateUi();
     });
@@ -448,36 +485,113 @@ import * as THREE from './vendor/three.module.min.js';
       ui.jumpOut.textContent = t('jumpDays')(Number(ui.jumpDays.value));
     });
     ui.waterBtn.addEventListener('click', () => {
+      unlockAudio();
       state.humidity = clamp(state.humidity + 16, 0, 100);
       state.waterFlash = 1;
       spawnWaterMist();
+      playSound('water');
       log(t('watered'));
       syncInputs();
       updateUi();
     });
     ui.fertilizeBtn.addEventListener('click', () => {
+      unlockAudio();
       state.nutrients = clamp(state.nutrients + 22, 0, 100);
       state.fertilizerFlash = 1;
       spawnFertilizer();
+      playSound('fertilize');
       log(t('fed'));
       syncInputs();
       updateUi();
     });
     ui.jumpBtn.addEventListener('click', () => {
+      unlockAudio();
       const days = Number(ui.jumpDays.value);
       simulateDays(days);
+      playSound('grow');
       log(t('jumped')(days));
       updateUi();
     });
-    ui.resetBtn.addEventListener('click', () => resetExperiment(state.species, true));
+    ui.resetBtn.addEventListener('click', () => {
+      unlockAudio();
+      playSound('reset');
+      resetExperiment(state.species, true);
+    });
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('pointermove', onPointerMove);
     addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('wheel', (event) => {
       event.preventDefault();
-      orbit.targetDist = clamp(orbit.targetDist + event.deltaY * 0.006, 5.5, 14);
+      orbit.targetDist = clamp(orbit.targetDist + event.deltaY * 0.006, 6.2, 15);
     }, { passive: false });
     addEventListener('resize', resize);
+  }
+
+  async function unlockAudio() {
+    if (!state.sound) return;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+    audioUnlocked = true;
+  }
+
+  function playSound(kind) {
+    if (!state.sound || !audioUnlocked || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    if (kind === 'water') {
+      playNoise(now, 0.46, 680, 0.14);
+      playTone(now + 0.03, 520, 0.12, 0.035, 'sine');
+      playTone(now + 0.16, 390, 0.18, 0.028, 'triangle');
+      return;
+    }
+    if (kind === 'fertilize') {
+      [0, 0.055, 0.11, 0.18].forEach((d, i) => playTone(now + d, 180 + i * 34, 0.055, 0.05, 'square'));
+      playNoise(now + 0.05, 0.18, 1400, 0.055);
+      return;
+    }
+    if (kind === 'grow') {
+      [392, 494, 587, 784].forEach((f, i) => playTone(now + i * 0.085, f, 0.18, 0.045, 'sine'));
+      return;
+    }
+    if (kind === 'stage') {
+      [523, 659, 784].forEach((f, i) => playTone(now + i * 0.07, f, 0.22, 0.04, 'triangle'));
+      return;
+    }
+    if (kind === 'select') playTone(now, 330, 0.09, 0.035, 'triangle');
+    if (kind === 'toggle') playTone(now, 660, 0.12, 0.035, 'sine');
+    if (kind === 'pause') playTone(now, 196, 0.12, 0.035, 'sine');
+    if (kind === 'tick') playTone(now, 440, 0.07, 0.026, 'triangle');
+    if (kind === 'reset') playTone(now, 262, 0.12, 0.035, 'sine');
+  }
+
+  function playTone(start, freq, dur, gainValue, type) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(gainValue, start + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(start);
+    osc.stop(start + dur + 0.03);
+  }
+
+  function playNoise(start, dur, cutoff, gainValue) {
+    const length = Math.max(1, Math.floor(audioCtx.sampleRate * dur));
+    const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    const src = audioCtx.createBufferSource();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(cutoff, start);
+    gain.gain.setValueAtTime(gainValue, start);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    src.buffer = buffer;
+    src.connect(filter).connect(gain).connect(audioCtx.destination);
+    src.start(start);
+    src.stop(start + dur + 0.02);
   }
 
   function resetExperiment(species, addEntry) {
@@ -506,7 +620,7 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   function simulateDays(days) {
-    const steps = Math.max(6, Math.ceil(days * 4));
+    const steps = Math.max(8, Math.ceil(days * 6));
     for (let i = 0; i < steps; i++) advance(days / steps);
     rebuildPlant();
   }
@@ -514,35 +628,60 @@ import * as THREE from './vendor/three.module.min.js';
   function advance(dtDays) {
     const species = SPECIES[state.species];
     const score = environmentScore(species);
-    const stress = 1 - score.healthScore;
     state.day += dtDays;
-    state.biomass = clamp(state.biomass + dtDays * (score.growthScore ** 1.35) / species.maturity, 0.015, 1);
-    state.health = clamp(lerp(state.health, 100 * score.healthScore, clamp(dtDays * 0.065, 0, 0.35)), 4, 100);
-    state.humidity = clamp(state.humidity - dtDays * (0.42 + state.light / 260 + Math.max(0, state.temperature - 25) / 75), 0, 100);
-    state.nutrients = clamp(state.nutrients - dtDays * (0.13 + state.biomass * 0.12) + (stress > 0.55 ? dtDays * 0.02 : 0), 0, 100);
+    const healthFactor = clamp((state.health - 12) / 88);
+    state.biomass = clamp(state.biomass + dtDays * (score.growthScore ** 1.42) * healthFactor / species.maturity, 0.015, 1);
+    state.health = clamp(lerp(state.health, 100 * score.healthScore, clamp(dtDays * 0.09, 0, 0.42)), 2, 100);
+    state.humidity = clamp(state.humidity, 0, 100);
+    state.nutrients = clamp(state.nutrients - dtDays * score.nutrientUse, 0, 100);
     state.waterFlash = Math.max(0, state.waterFlash - dtDays * 0.18);
     state.fertilizerFlash = Math.max(0, state.fertilizerFlash - dtDays * 0.22);
     const stage = stageIndex();
     if (stage !== state.lastStage) {
       state.lastStage = stage;
+      playSound('stage');
       log(t('stageLog')(t('stages')[stage]));
     }
   }
 
   function environmentScore(species) {
-    const ideal = species.ideal;
-    const light = gaussian(state.light, ideal.light, 28);
-    const humidity = gaussian(state.humidity, ideal.humidity, 25);
-    const temp = gaussian(state.temperature, ideal.temperature, 9.5);
-    const nutrients = state.nutrients > 88 ? gaussian(state.nutrients, 70, 18) * 0.72 : gaussian(state.nutrients, ideal.nutrients, 34);
-    const growthScore = clamp(0.08 + light * 0.34 + humidity * 0.2 + temp * 0.24 + nutrients * 0.22, 0.04, 1);
-    const healthScore = clamp(0.12 + light * 0.2 + humidity * 0.26 + temp * 0.28 + nutrients * 0.26, 0.05, 1);
-    return { light, humidity, temp, nutrients, growthScore, healthScore };
+    const r = species.range;
+    const light = bandScore(state.light, r.light);
+    const humidity = bandScore(state.humidity, r.humidity);
+    const temp = bandScore(state.temperature, r.temperature);
+    const nutrients = bandScore(state.nutrients, r.nutrients);
+    const drought = belowStress(state.humidity, r.humidity[0], 16);
+    const waterlogging = aboveStress(state.humidity, r.humidity[2], 18);
+    const cold = belowStress(state.temperature, r.temperature[0], 8);
+    const heat = aboveStress(state.temperature, r.temperature[2], 8);
+    const starvation = belowStress(state.nutrients, r.nutrients[0], 20);
+    const fertilizerBurn = aboveStress(state.nutrients, r.nutrients[2], 12);
+    const shade = belowStress(state.light, r.light[0], 28);
+    const lightBurn = aboveStress(state.light, r.light[2], 12) * (state.humidity < r.humidity[1] ? 1 : 0.45);
+    const limiting = Math.min(light, humidity, temp, nutrients);
+    const average = (light + humidity + temp + nutrients) / 4;
+    const stress = clamp(drought * 0.24 + waterlogging * 0.18 + cold * 0.18 + heat * 0.24 + starvation * 0.13 + fertilizerBurn * 0.28 + shade * 0.12 + lightBurn * 0.16, 0, 0.95);
+    const growthScore = clamp(0.015 + limiting * 0.72 + average * 0.23 - stress * 0.56, 0, 1);
+    const healthScore = clamp(1 - stress, 0.03, 1);
+    const transpiration = 0.22 + state.light * 0.0048 + Math.max(0, state.temperature - 18) * 0.032 + state.biomass * 0.48;
+    const waterUse = transpiration * (state.humidity > 84 ? 0.45 : 1) * (state.health < 35 ? 0.72 : 1);
+    const nutrientUse = (0.035 + state.biomass * 0.18) * (0.28 + growthScore) * (fertilizerBurn > 0 ? 0.42 : 1);
+    return { light, humidity, temp, nutrients, growthScore, healthScore, stress, waterUse, nutrientUse, drought, waterlogging, cold, heat, starvation, fertilizerBurn, shade, lightBurn };
   }
 
-  function gaussian(v, ideal, spread) {
-    const d = (v - ideal) / spread;
-    return Math.exp(-d * d);
+  function bandScore(value, [min, optimum, max]) {
+    if (value <= min) return clamp(value / Math.max(1, min) * 0.18);
+    if (value < optimum) return lerp(0.18, 1, (value - min) / (optimum - min));
+    if (value <= max) return lerp(1, 0.45, (value - optimum) / (max - optimum));
+    return clamp(0.45 - (value - max) / Math.max(1, 100 - max || 12) * 0.45, 0, 0.45);
+  }
+
+  function belowStress(value, min, spread) {
+    return clamp((min - value) / spread);
+  }
+
+  function aboveStress(value, max, spread) {
+    return clamp((value - max) / spread);
   }
 
   function stageIndex() {
@@ -569,27 +708,35 @@ import * as THREE from './vendor/three.module.min.js';
     plantGroup = new THREE.Group();
     plantAnchor.add(plantGroup);
     buildPlantModel(plantGroup, SPECIES[state.species]);
+    lastVisualBiomass = state.biomass;
+    lastVisualStage = stageIndex();
   }
 
   function buildPlantModel(group, species) {
     const g = state.biomass;
     const health = state.health / 100;
     const stress = 1 - health;
-    const height = species.maxHeight * smooth(0.05, 0.92, g) * lerp(0.68, 1.06, health);
-    const lean = (state.light < 34 ? (34 - state.light) / 34 : 0) * 0.45;
+    const vigor = environmentScore(species).growthScore;
+    const height = species.maxHeight * smooth(0.05, 0.94, g) * lerp(0.62, 1.08, health);
+    const lean = (state.light < 42 ? (42 - state.light) / 42 : 0) * 0.62;
     const stemMat = new THREE.MeshStandardMaterial({
       color: mixHex(species.stemColor, 0x6b5536, stress * 0.55),
       map: textures.stem,
       roughness: 0.82,
+      metalness: 0.02,
     });
     const leafMat = new THREE.MeshPhysicalMaterial({
       color: mixHex(species.leafColor, 0xb98b45, stress * 0.7),
       map: textures.leaf,
-      transparent: true,
-      alphaTest: 0.08,
-      roughness: 0.64,
-      sheen: 0.45,
+      roughness: 0.58,
+      sheen: 0.72,
+      clearcoat: 0.18,
+      clearcoatRoughness: 0.62,
       side: THREE.DoubleSide,
+    });
+    const veinMat = new THREE.MeshStandardMaterial({
+      color: mixHex(species.leafAccent, 0x7f6a34, stress * 0.72),
+      roughness: 0.7,
     });
 
     if (g < 0.045) {
@@ -598,6 +745,10 @@ import * as THREE from './vendor/three.module.min.js';
       seed.scale.set(1.24, 0.7, 0.88);
       seed.castShadow = true;
       group.add(seed);
+      const rootTip = new THREE.Mesh(new THREE.CapsuleGeometry(0.018, 0.18, 5, 10), new THREE.MeshStandardMaterial({ color: 0xf0dfbd, roughness: 0.82 }));
+      rootTip.position.set(-0.08, 0.88, 0.03);
+      rootTip.rotation.z = 0.9;
+      group.add(rootTip);
       return;
     }
 
@@ -605,11 +756,13 @@ import * as THREE from './vendor/three.module.min.js';
     const points = [];
     for (let i = 0; i <= stemSegments; i++) {
       const p = i / stemSegments;
-      points.push(new THREE.Vector3(Math.sin(p * Math.PI * 1.2) * 0.04 + lean * p * p, 0.9 + height * p, Math.cos(p * Math.PI) * 0.035));
+      const wave = Math.sin(p * Math.PI * 1.7 + g * 2.1) * 0.035 * (1 - stress * 0.5);
+      points.push(new THREE.Vector3(wave + lean * p * p, 0.9 + height * p, Math.cos(p * Math.PI * 1.3) * 0.045));
     }
-    const stemGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), stemSegments * 5, lerp(0.035, 0.095, g) * lerp(0.8, 1.05, health), 14, false);
+    const stemGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), stemSegments * 7, lerp(0.035, 0.115, g) * lerp(0.75, 1.08, health), 18, false);
     const stem = new THREE.Mesh(stemGeo, stemMat);
     stem.castShadow = true;
+    stem.receiveShadow = true;
     group.add(stem);
 
     const visibleLeaves = Math.floor(lerp(2, species.leafPairs, smooth(0.1, 0.78, g)));
@@ -617,15 +770,18 @@ import * as THREE from './vendor/three.module.min.js';
       const p = (i + 1) / (visibleLeaves + 1);
       const side = i % 2 === 0 ? 1 : -1;
       const node = curvePoint(points, p);
-      const size = lerp(0.22, 0.52, smooth(0.15, 0.7, g)) * (1 - Math.abs(p - 0.54) * 0.45) * lerp(0.7, 1.03, health);
-      const leaf = makeLeafMesh(size, side, species, leafMat);
-      leaf.position.copy(node);
-      leaf.rotation.set(-0.35 + stress * 0.45, side * (0.95 + p * 0.35), side * (0.12 + p * 0.1));
-      leaf.castShadow = true;
+      const size = lerp(0.25, 0.68, smooth(0.15, 0.72, g)) * (1 - Math.abs(p - 0.55) * 0.42) * lerp(0.64, 1.05, health);
+      const droop = stress * 0.75 + (state.humidity < 28 ? 0.42 : 0);
+      const petioleEnd = node.clone().add(new THREE.Vector3(side * size * 0.34, size * 0.06, (i % 3 - 1) * 0.05));
+      group.add(makeCylinderBetween(node, petioleEnd, 0.012 + size * 0.012, stemMat));
+      const leaf = makeLeafGroup(size, side, species, leafMat, veinMat, stress, i);
+      leaf.position.copy(petioleEnd);
+      leaf.rotation.set(-0.52 - droop * 0.38, side * (0.88 + p * 0.55), side * (0.18 + p * 0.18));
+      leaf.scale.setScalar(lerp(0.82, 1.04, vigor));
       group.add(leaf);
-      addLeafVein(group, leaf.position, size, side, stress);
     }
 
+    if (species.key === 'pea' && g > 0.34) addPeaTendrils(group, points, stemMat, stress);
     if (g > 0.67) {
       if (species.key === 'sunflower') addSunflower(group, curvePoint(points, 1), g, health, species);
       if (species.key === 'tomato') addTomatoFlowers(group, points, g, health, species);
@@ -640,55 +796,123 @@ import * as THREE from './vendor/three.module.min.js';
     return points[lo].clone().lerp(points[hi], idx - lo);
   }
 
-  function makeLeafMesh(size, side, species, material) {
-    const shape = new THREE.Shape();
-    shape.moveTo(0, 0);
-    shape.bezierCurveTo(side * size * 0.34, size * 0.13, side * size * 0.56, size * 0.52, side * size * 0.1, size * 0.96);
-    shape.bezierCurveTo(side * -size * 0.34, size * 0.52, side * -size * 0.2, size * 0.1, 0, 0);
-    const geo = new THREE.ShapeGeometry(shape, 18);
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, material);
-    mesh.scale.x = side;
-    mesh.rotation.x = -0.45;
-    if (species.key === 'tomato') mesh.scale.set(side * 0.82, 0.72, 1);
-    if (species.key === 'pea') mesh.scale.set(side * 0.72, 0.62, 1);
-    return mesh;
+  function makeLeafGroup(size, side, species, material, veinMat, stress, index) {
+    const lengthFactor = species.key === 'sunflower' ? 1.52 : species.key === 'tomato' ? 1.08 : 1.0;
+    const widthFactor = species.key === 'sunflower' ? 0.72 : species.key === 'tomato' ? 0.62 : 0.52;
+    const length = size * lengthFactor;
+    const width = size * widthFactor;
+    const curl = (0.05 + stress * 0.16 + (state.humidity < 30 ? 0.09 : 0)) * (index % 2 ? -1 : 1);
+    const group = new THREE.Group();
+    const leaf = new THREE.Mesh(makeLeafGeometry(length, width, size * 0.026, curl, species.key), material);
+    leaf.scale.x = side;
+    leaf.castShadow = true;
+    leaf.receiveShadow = true;
+    group.add(leaf);
+
+    const mid = makeCylinderBetween(new THREE.Vector3(0, 0.03, 0.026), new THREE.Vector3(0, length * 0.92, 0.05), size * 0.015, veinMat);
+    group.add(mid);
+    for (let i = 0; i < 5; i++) {
+      const y = length * (0.22 + i * 0.12);
+      const branchLen = width * (0.36 - i * 0.03);
+      for (const dir of [-1, 1]) {
+        const start = new THREE.Vector3(0, y, 0.04);
+        const end = new THREE.Vector3(dir * branchLen, y + length * 0.08, 0.047);
+        const vein = makeCylinderBetween(start, end, size * 0.0055, veinMat);
+        vein.scale.x *= side;
+        group.add(vein);
+      }
+    }
+    return group;
   }
 
-  function addLeafVein(group, pos, size, side, stress) {
-    const matLine = new THREE.LineBasicMaterial({ color: mixHex(0xd7f2a5, 0x8b6b37, stress), transparent: true, opacity: 0.45 });
-    const geo = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, 0.02, 0),
-      new THREE.Vector3(side * size * 0.07, size * 0.72, 0.006),
-    ]);
-    const line = new THREE.Line(geo, matLine);
-    line.position.copy(pos);
-    line.rotation.set(-0.55, side * 1.05, side * 0.18);
-    leafLines.push(line);
-    group.add(line);
+  function makeLeafGeometry(length, width, thickness, curl, speciesKey) {
+    const rows = 18;
+    const cols = 12;
+    const vertices = [];
+    const normals = [];
+    const uvs = [];
+    const addSurface = (zSign) => {
+      for (let i = 0; i <= rows; i++) {
+        const u = i / rows;
+        const profile = Math.sin(Math.PI * u) ** (speciesKey === 'tomato' ? 0.42 : 0.58);
+        const taper = speciesKey === 'pea' ? 0.78 + u * 0.1 : 1;
+        for (let j = 0; j <= cols; j++) {
+          const v = j / cols * 2 - 1;
+          const edge = Math.abs(v);
+          const serration = speciesKey === 'tomato' ? Math.sin(u * 42 + v * 16) * 0.035 : 0;
+          const x = v * width * profile * taper * (1 + serration);
+          const y = u * length;
+          const arch = Math.sin(Math.PI * u) * (1 - edge * 0.45);
+          const z = curl * (v * v - 0.26) * arch + zSign * thickness * (0.45 + (1 - edge) * 0.55);
+          vertices.push(x, y, z);
+          normals.push(0, 0, zSign);
+          uvs.push(j / cols, u);
+        }
+      }
+    };
+    addSurface(1);
+    addSurface(-1);
+    const indices = [];
+    const rowSize = cols + 1;
+    const surface = (offset, flip) => {
+      for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+        const a = offset + i * rowSize + j;
+        const b = a + 1;
+        const c = a + rowSize;
+        const d = c + 1;
+        if (flip) indices.push(a, c, b, b, c, d);
+        else indices.push(a, b, c, b, d, c);
+      }
+    };
+    surface(0, false);
+    surface((rows + 1) * rowSize, true);
+    const bottomOffset = (rows + 1) * rowSize;
+    for (let i = 0; i < rows; i++) {
+      const a = i * rowSize, b = (i + 1) * rowSize;
+      const c = bottomOffset + i * rowSize, d = bottomOffset + (i + 1) * rowSize;
+      indices.push(a, c, b, b, c, d);
+      const ar = a + cols, br = b + cols, cr = c + cols, dr = d + cols;
+      indices.push(ar, br, cr, br, dr, cr);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(indices);
+    geo.computeVertexNormals();
+    return geo;
   }
 
   function addSunflower(group, top, g, health, species) {
     const flower = new THREE.Group();
     flower.position.copy(top);
-    flower.position.y += 0.08;
-    flower.rotation.y = 0.18;
+    flower.position.y += 0.15;
+    flower.rotation.set(-0.14, 0.35, 0.04);
     const bloom = smooth(0.72, 0.94, g) * health;
-    const petalMat = new THREE.MeshPhysicalMaterial({ color: species.flowerColor, map: textures.petal, roughness: 0.55, side: THREE.DoubleSide });
-    const petalGeo = new THREE.PlaneGeometry(0.22, 0.68, 4, 8);
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2;
-      const p = new THREE.Mesh(petalGeo, petalMat);
-      p.position.set(Math.cos(a) * 0.34 * bloom, Math.sin(a) * 0.34 * bloom, 0.03);
+    const petalMat = new THREE.MeshPhysicalMaterial({ color: species.flowerColor, map: textures.petal, roughness: 0.48, sheen: 0.55, side: THREE.DoubleSide });
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2;
+      const p = new THREE.Mesh(makeLeafGeometry(0.62, 0.13, 0.012, Math.sin(i) * 0.035, 'pea'), petalMat);
+      p.position.set(Math.cos(a) * 0.27 * bloom, Math.sin(a) * 0.27 * bloom, 0.06 + (i % 2) * 0.012);
       p.rotation.z = a - Math.PI / 2;
-      p.scale.setScalar(lerp(0.2, 1, bloom));
+      p.rotation.x = 0.16 + Math.sin(i * 1.7) * 0.08;
+      p.scale.setScalar(lerp(0.18, 1, bloom));
       p.castShadow = true;
       flower.add(p);
     }
-    const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * bloom, 0.32 * bloom, 0.08, 48), new THREE.MeshStandardMaterial({ color: species.fruitColor, roughness: 0.88 }));
+    const disk = new THREE.Mesh(new THREE.CylinderGeometry(0.34 * bloom, 0.36 * bloom, 0.12, 64), new THREE.MeshStandardMaterial({ color: species.fruitColor, roughness: 0.92 }));
     disk.rotation.x = Math.PI / 2;
     disk.castShadow = true;
     flower.add(disk);
+    const seedMat = new THREE.MeshStandardMaterial({ color: 0x2b1b11, roughness: 0.94 });
+    for (let i = 0; i < 54; i++) {
+      const r = Math.sqrt(seeded(i + 701)) * 0.29 * bloom;
+      const a = i * 2.399963;
+      const seed = new THREE.Mesh(new THREE.SphereGeometry(0.018 * bloom, 8, 6), seedMat);
+      seed.position.set(Math.cos(a) * r, Math.sin(a) * r, 0.075);
+      seed.scale.set(1, 0.7, 0.42);
+      flower.add(seed);
+    }
     group.add(flower);
   }
 
@@ -701,6 +925,7 @@ import * as THREE from './vendor/three.module.min.js';
       const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.025, 0.62, 10), new THREE.MeshStandardMaterial({ color: species.stemColor, roughness: 0.8 }));
       branch.position.copy(node).add(new THREE.Vector3(side * 0.22, 0.05, 0));
       branch.rotation.z = side * 1.05;
+      branch.castShadow = true;
       group.add(branch);
       if (g > 0.88) {
         const fruit = new THREE.Mesh(new THREE.SphereGeometry(0.14 + i * 0.01, 28, 18), new THREE.MeshStandardMaterial({ color: species.fruitColor, roughness: 0.48, metalness: 0.02 }));
@@ -708,6 +933,7 @@ import * as THREE from './vendor/three.module.min.js';
         fruit.scale.y = 0.92;
         fruit.castShadow = true;
         group.add(fruit);
+        addCalyx(group, fruit.position, 0.12 + i * 0.008, species);
       } else {
         addSmallFlower(group, node.clone().add(new THREE.Vector3(side * 0.52, 0.04, 0.04)), species.flowerColor, bloom);
       }
@@ -725,6 +951,12 @@ import * as THREE from './vendor/three.module.min.js';
         pod.rotation.z = side * 1.15;
         pod.castShadow = true;
         group.add(pod);
+        for (let p = -1; p <= 1; p++) {
+          const pea = new THREE.Mesh(new THREE.SphereGeometry(0.034, 10, 8), new THREE.MeshStandardMaterial({ color: 0x78cf62, roughness: 0.62 }));
+          pea.position.copy(pod.position).add(new THREE.Vector3(side * 0.03, p * 0.1, 0.075));
+          pea.castShadow = true;
+          group.add(pea);
+        }
       } else {
         addSmallFlower(group, node.clone().add(new THREE.Vector3(side * 0.42, 0.03, 0.02)), species.flowerColor, bloom);
       }
@@ -732,18 +964,65 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   function addSmallFlower(group, pos, color, bloom) {
-    const matFlower = new THREE.MeshPhysicalMaterial({ color, roughness: 0.46, side: THREE.DoubleSide });
-    const geo = new THREE.PlaneGeometry(0.12, 0.22);
+    const matFlower = new THREE.MeshPhysicalMaterial({ color, roughness: 0.42, sheen: 0.45, side: THREE.DoubleSide });
     const flower = new THREE.Group();
     flower.position.copy(pos);
     flower.scale.setScalar(lerp(0.25, 1, bloom));
     for (let i = 0; i < 5; i++) {
-      const p = new THREE.Mesh(geo, matFlower);
+      const p = new THREE.Mesh(makeLeafGeometry(0.2, 0.055, 0.006, 0.018, 'pea'), matFlower);
       p.position.set(Math.cos(i / 5 * Math.PI * 2) * 0.07, Math.sin(i / 5 * Math.PI * 2) * 0.07, 0);
       p.rotation.z = i / 5 * Math.PI * 2;
+      p.rotation.x = 0.25;
+      p.castShadow = true;
       flower.add(p);
     }
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 10), new THREE.MeshStandardMaterial({ color: 0xffd15c, roughness: 0.55 }));
+    flower.add(core);
     group.add(flower);
+  }
+
+  function addCalyx(group, pos, size, species) {
+    const matCalyx = new THREE.MeshStandardMaterial({ color: species.stemColor, roughness: 0.72 });
+    const calyx = new THREE.Group();
+    calyx.position.copy(pos).add(new THREE.Vector3(0, size * 0.85, 0));
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * Math.PI * 2;
+      const leaf = new THREE.Mesh(makeLeafGeometry(size * 0.42, size * 0.12, 0.004, 0.015, 'pea'), matCalyx);
+      leaf.rotation.set(0.7, 0, a);
+      leaf.position.set(Math.cos(a) * size * 0.16, 0, Math.sin(a) * size * 0.16);
+      calyx.add(leaf);
+    }
+    group.add(calyx);
+  }
+
+  function addPeaTendrils(group, points, matStem, stress) {
+    for (let i = 0; i < 3; i++) {
+      const node = curvePoint(points, 0.42 + i * 0.16);
+      const side = i % 2 ? -1 : 1;
+      const pts = [];
+      for (let s = 0; s < 18; s++) {
+        const p = s / 17;
+        pts.push(new THREE.Vector3(
+          node.x + side * (0.14 + p * 0.42),
+          node.y + p * 0.16,
+          node.z + Math.sin(p * Math.PI * 4) * (0.07 - stress * 0.02),
+        ));
+      }
+      const tendril = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 36, 0.009, 8, false), matStem);
+      tendril.castShadow = true;
+      group.add(tendril);
+    }
+  }
+
+  function makeCylinderBetween(start, end, radius, material) {
+    const mid = start.clone().lerp(end, 0.5);
+    const dir = end.clone().sub(start);
+    const len = Math.max(0.001, dir.length());
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 10), material);
+    mesh.position.copy(mid);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    mesh.castShadow = true;
+    return mesh;
   }
 
   function makeMist() {
@@ -768,10 +1047,15 @@ import * as THREE from './vendor/three.module.min.js';
   }
 
   function spawnWaterMist() {
+    const geo = new THREE.SphereGeometry(0.026, 10, 8);
     for (let i = 0; i < 60; i++) {
+      const mesh = new THREE.Mesh(geo, materials.droplet.clone());
+      mesh.position.set((seeded(i + Date.now()) - 0.5) * 1.2, 3.4 + seeded(i + 9), 0.8 + (seeded(i + 14) - 0.5) * 0.9);
+      mesh.scale.y = 1.45;
+      effectAnchor.add(mesh);
       particles.push({
         type: 'water',
-        p: new THREE.Vector3((seeded(i + Date.now()) - 0.5) * 1.2, 3.4 + seeded(i + 9), 0.8 + (seeded(i + 14) - 0.5) * 0.9),
+        mesh,
         v: new THREE.Vector3((seeded(i + 3) - 0.5) * 0.018, -0.025 - seeded(i + 7) * 0.03, (seeded(i + 6) - 0.5) * 0.016),
         life: 1,
       });
@@ -803,6 +1087,18 @@ import * as THREE from './vendor/three.module.min.js';
     waterDisk.visible = state.waterFlash > 0.03 || state.humidity > 76;
     waterDisk.material.opacity = clamp((state.humidity - 70) / 50 + state.waterFlash * 0.35, 0.05, 0.58);
 
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.mesh.position.addScaledVector(p.v, dt * 60);
+      p.mesh.scale.multiplyScalar(0.996);
+      p.life -= dt * 0.9;
+      p.mesh.material.opacity = clamp(p.life * 0.68);
+      if (p.life <= 0 || p.mesh.position.y < 0.92) {
+        effectAnchor.remove(p.mesh);
+        particles.splice(i, 1);
+      }
+    }
+
     for (let i = fertilizerPellets.length - 1; i >= 0; i--) {
       const f = fertilizerPellets[i];
       f.mesh.position.addScaledVector(f.v, dt * 60);
@@ -820,17 +1116,20 @@ import * as THREE from './vendor/three.module.min.js';
 
     const wet = clamp((state.humidity - 35) / 55);
     materials.soil.color.setHex(mixHex(0x4b301e, 0x21160e, wet * 0.75));
-    glassDome.material.opacity = 0.14 + humidityAlpha * 0.55;
   }
 
   function updateLighting() {
     const light = state.light / 100;
-    sun.intensity = lerp(0.25, 3.6, light);
-    growLight.intensity = lerp(0.6, 11.5, light);
+    const score = environmentScore(SPECIES[state.species]);
+    sun.intensity = lerp(0.18, 4.1, light);
+    growLight.intensity = lerp(0.35, 13.5, light);
+    growLight.angle = lerp(Math.PI / 8.5, Math.PI / 5.4, clamp(state.light / 120));
     const warm = clamp((state.temperature - 12) / 30);
     sun.color.setHSL(0.11, lerp(0.22, 0.45, warm), lerp(0.66, 0.86, light));
     growLight.color.setHSL(0.1, 0.82, lerp(0.55, 0.82, light));
-    materials.lamp.emissiveIntensity = lerp(0.25, 2.6, light);
+    materials.lamp.emissiveIntensity = lerp(0.18, 3.4, light);
+    hemi.intensity = lerp(0.28, 0.76, light) * lerp(0.82, 1, score.humidity);
+    renderer.toneMappingExposure = lerp(0.78, 1.18, light);
     scene.fog.color.set(theme === 'dark' ? 0x182318 : 0xd9e8dc);
     scene.background.set(theme === 'dark' ? 0x182318 : 0xd9e8dc);
   }
@@ -869,16 +1168,25 @@ import * as THREE from './vendor/three.module.min.js';
     ui.speedChoices.querySelectorAll('[data-speed]').forEach((btn) => {
       btn.classList.toggle('active', Number(btn.dataset.speed) === state.speed);
     });
+    updateSoundButton();
+  }
+
+  function updateSoundButton() {
+    ui.soundBtn.textContent = state.sound ? '🔊' : '🔇';
+    ui.soundBtn.setAttribute('aria-label', state.sound ? t('soundOn') : t('soundOff'));
+    ui.soundBtn.setAttribute('title', state.sound ? t('soundOn') : t('soundOff'));
+    ui.soundBtn.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
   }
 
   function diagnosis() {
-    if (state.nutrients > 88) return t('burned');
-    if (state.light < 35) return t('dark');
-    if (state.humidity < 30) return t('dry');
-    if (state.humidity > 82) return t('wet');
-    if (state.temperature > 33) return t('heat');
-    if (state.temperature < 14) return t('cold');
-    if (state.nutrients < 22) return t('hungry');
+    const score = environmentScore(SPECIES[state.species]);
+    if (score.fertilizerBurn > 0.18) return t('burned');
+    if (score.shade > 0.25) return t('dark');
+    if (score.drought > 0.22) return t('dry');
+    if (score.waterlogging > 0.2) return t('wet');
+    if (score.heat > 0.2 || score.lightBurn > 0.3) return t('heat');
+    if (score.cold > 0.22) return t('cold');
+    if (score.starvation > 0.24) return t('hungry');
     return t('stable');
   }
 
@@ -915,14 +1223,15 @@ import * as THREE from './vendor/three.module.min.js';
     if (state.speed > 0) {
       const dtDays = dt * state.speed * 0.18;
       advance(dtDays);
-      if (Math.floor(state.day * 3) !== Math.floor((state.day - dtDays) * 3)) rebuildPlant();
+      const visualThreshold = state.speed >= 100 ? 0.028 : state.speed >= 50 ? 0.018 : 0.01;
+      if (Math.abs(state.biomass - lastVisualBiomass) > visualThreshold || stageIndex() !== lastVisualStage) rebuildPlant();
     }
     orbit.yaw = lerp(orbit.yaw, orbit.targetYaw, 0.12);
     orbit.pitch = lerp(orbit.pitch, orbit.targetPitch, 0.12);
     orbit.dist = lerp(orbit.dist, orbit.targetDist, 0.12);
     const cp = Math.cos(orbit.pitch);
-    camera.position.set(Math.sin(orbit.yaw) * cp * orbit.dist, 1.65 + Math.sin(orbit.pitch) * orbit.dist, Math.cos(orbit.yaw) * cp * orbit.dist);
-    camera.lookAt(0, 2.0, 0);
+    camera.position.set(Math.sin(orbit.yaw) * cp * orbit.dist, 1.7 + Math.sin(orbit.pitch) * orbit.dist, Math.cos(orbit.yaw) * cp * orbit.dist);
+    camera.lookAt(0, 2.3, 0);
     root.rotation.y = Math.sin(state.day * 0.08) * 0.015;
     potGroup.rotation.y = Math.sin(state.day * 0.04) * 0.018;
     plantGroup.rotation.z = Math.sin(state.day * 0.11) * 0.018;
