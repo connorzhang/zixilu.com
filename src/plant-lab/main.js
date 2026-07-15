@@ -273,8 +273,8 @@ import * as THREE from './vendor/three.module.min.js';
   sun.shadow.camera.top = 8;
   sun.shadow.camera.bottom = -8;
   const growLight = new THREE.SpotLight(0xffe8aa, 8, 10, Math.PI / 6.2, 0.62, 1.2);
-  growLight.position.set(0, 4.65, 0.85);
-  growLight.target.position.set(0, 1.25, 0);
+  growLight.position.set(4.15, 5.38, -2.78);
+  growLight.target.position.set(0, 1.55, 0);
   growLight.castShadow = true;
   growLight.shadow.mapSize.set(1024, 1024);
   const bounce = new THREE.DirectionalLight(0xa6d7ff, 0.55);
@@ -385,13 +385,15 @@ import * as THREE from './vendor/three.module.min.js';
     addSoilPebbles(potGroup);
     lab.add(potGroup);
 
-    const lampBody = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.12, 0.58), materials.metal);
-    lampBody.position.set(0, 4.72, 0.68);
+    const lampBody = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.58, 0.18, 48), materials.metal);
+    lampBody.position.set(4.15, 5.48, -3.28);
+    lampBody.rotation.x = Math.PI / 2;
     lampBody.castShadow = true;
     lab.add(lampBody);
 
-    lampBulb = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.035, 0.4), materials.lamp);
-    lampBulb.position.set(0, 4.62, 0.68);
+    lampBulb = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.39, 0.045, 48), materials.lamp);
+    lampBulb.position.set(4.15, 5.48, -3.18);
+    lampBulb.rotation.x = Math.PI / 2;
     lab.add(lampBulb);
   }
 
