@@ -180,7 +180,7 @@
   }
 
   const toScreen = (n) => ({ x: (n.x - cam.x) * cam.s + canvas.width / dpr() / 2, y: (n.y - cam.y) * cam.s + canvas.height / dpr() / 2 });
-  const dpr = () => Math.min(devicePixelRatio || 1, 2);
+  const dpr = () => Math.min(devicePixelRatio || 1, 1.5); /* 星图全是辉光，1.5 足够，省 ~44% 填充率 */
 
   function resize() {
     const w = overlay.clientWidth, h = overlay.clientHeight;
@@ -193,6 +193,52 @@
       par: 0.06 + Math.random() * 0.22, /* 视差系数：制造纵深 */
     }));
     if (!nebulae.length) initNebulae();
+  }
+
+  /* ---------- 光晕精灵缓存：drawImage 替代逐节点 shadowBlur（贵 5-10×） ---------- */
+  const glowCache = new Map();
+  function glowSprite(color) {
+    let s = glowCache.get(color);
+    if (!s) {
+      const S = 64;
+      s = document.createElement('canvas');
+      s.width = S; s.height = S;
+      const g = s.getContext('2d');
+      const grad = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+      const hex = /^#[0-9a-f]{6}$/i.test(color) ? color : '#ffd166';
+      grad.addColorStop(0, hex + 'aa');
+      grad.addColorStop(0.35, hex + '55');
+      grad.addColorStop(1, hex + '00');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, S, S);
+      glowCache.set(color, s);
+    }
+    return s;
+  }
+  function drawGlow(x, y, color, radius) {
+    const d = radius * 2.4;
+    ctx.drawImage(glowSprite(color), x - d / 2, y - d / 2, d, d);
+  }
+
+  /* ---------- emoji 精灵缓存：色彩字形光栅化极贵（~0.25ms/次），缓存后 drawImage 免费 ---------- */
+  const emojiCache = new Map();
+  function emojiSprite(ch) {
+    let s = emojiCache.get(ch);
+    if (!s) {
+      const S = 64;
+      s = document.createElement('canvas');
+      s.width = S; s.height = S;
+      const g = s.getContext('2d');
+      g.font = `${Math.round(S * 0.72)}px serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(ch, S / 2, S / 2 + 2);
+      emojiCache.set(ch, s);
+    }
+    return s;
+  }
+  function drawEmoji(ch, x, y, fontPx) {
+    const d = fontPx * 1.39; /* 与精灵内 0.72 字号比例互补，视觉尺寸等同原 fillText */
+    ctx.drawImage(emojiSprite(ch), x - d / 2, y - d / 2, d, d);
   }
 
   /* ---------- 宇宙背景：星云 / 流星 / 跃迁 ---------- */
@@ -435,10 +481,8 @@
         ctx.translate(x, y);
         ctx.rotate(Math.atan2(to.y - p.y, to.x - p.x) + Math.PI / 4); /* 🚀 朝向东北 */
         ctx.globalAlpha = Math.min(1, 4 * t, 4 * (1 - t));
-        ctx.font = '16px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('🚀', 0, 0);
+        drawEmoji('🚀', 0, 0, 16);
         ctx.restore();
-        ctx.textBaseline = 'alphabetic';
       }
       ctx.globalAlpha = 1;
     }
@@ -450,10 +494,9 @@
         const w = overlay.clientWidth;
         const x = ufo.dir > 0 ? -40 + (w + 80) * t : w + 40 - (w + 80) * t;
         const y = ufo.y + Math.sin(t * 13) * 18;
-        ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.globalAlpha = 0.95;
-        ctx.fillText('🛸', x, y);
-        ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
+        drawEmoji('🛸', x, y, 22);
+        ctx.globalAlpha = 1;
       }
     }
   }
@@ -794,10 +837,9 @@
 
       if (n.type === 'tag') {
         const glow = reducedMotion ? 0.75 : 0.6 + 0.4 * Math.sin(tSec * 1.4 + n.phase);
-        ctx.shadowColor = TAG_COLOR; ctx.shadowBlur = dim ? 0 : (n === tagFocus ? 30 : 12 * glow);
+        if (!dim) drawGlow(p.x, p.y, TAG_COLOR, r + (n === tagFocus ? 30 : 12 * glow));
         ctx.fillStyle = TAG_FILL;
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
         const wantLabel = layout === 'knowledge'
           ? (ego ? ego.has(n) : (showAllLabels || n.degree >= 2 || cam.s > 0.5))
           : (showAllLabels || n.degree >= 2 || focusSet?.has(n));
@@ -810,15 +852,11 @@
         const muted = layout === 'knowledge' && !ego && !dim
           && n !== focus && !(focusSet?.has(n));
         if (muted) ctx.globalAlpha = 0.3;
-        ctx.shadowColor = col; ctx.shadowBlur = (dim || muted) ? 0 : (n === focus ? 22 : 12);
+        if (!dim && !muted) drawGlow(p.x, p.y, col, r + (n === focus ? 22 : 12));
         ctx.fillStyle = col;
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
         if (!muted) {
-          ctx.font = `${Math.round(r * 1.25)}px serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(n.course.icon || '📘', p.x, p.y + 1);
-          ctx.textBaseline = 'alphabetic';
+          drawEmoji(n.course.icon || '📘', p.x, p.y + 1, Math.round(r * 1.25));
         }
         if (!dim && !muted && (showAllLabels || focusSet?.has(n))) {
           drawLabel(n.course.title?.[lang()] || n.course.id, p.x, p.y + r + 15, '#ffffff', '700');
@@ -841,7 +879,9 @@
       }
     }
     spawnAmbient(now);
-    step();
+    /* 力导向休眠：星云布局静止后跳过 O(n²) 物理，交互/过滤会重新点燃 alpha */
+    const asleep = layout === 'nebula' && alpha <= 0.021 && !dragNode && warp === 0;
+    if (!asleep) step();
     draw(now);
     raf = requestAnimationFrame(loop);
   }
