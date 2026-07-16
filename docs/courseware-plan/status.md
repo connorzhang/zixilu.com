@@ -31,7 +31,7 @@ CoolLearn 应该是一组孩子打开就想玩的交互课件，而不是题库�
 
 - 主站课程浏览：`index.html`、`assets/js/app.js` 支持学段、年级、分类、搜索、双语、主题、强调色与置顶课件。
 - 静态构建发布：`scripts/build.mjs` 校验 `course.json`、压缩资源、生成 `courseware/index.json`；GitHub Pages workflow 在 `main` 推送后构建发布。
-- 课件源码库：当前 `src/` 下有 35 个课件目录，其中小学规划内按 ID 直接完成 29 个。
+- 课件源码库：当前 `src/` 下有 40 个课件目录，其中小学规划内按 ID 直接完成 34 个。
 - 小学课件规划：`docs/courseware-plan/` 覆盖数学、编程、逻辑、科学 84 个小学目标课件。
 - 课件模板：`docs/courseware-template/` 提供双语、主题、静态独立课件起点。
 - 行为分析：`docs/analytics.md`、`scripts/track.js`、`cloudflare/analytics/` 提供可选埋点链路。
@@ -69,8 +69,8 @@ Agent 每次完成计划项后必须同步更新：
 | 数学 | 32 | 12 | 20 | P0 已完成 |
 | 编程 | 15 | 6 | 9 | P0 已完成 |
 | 逻辑 | 15 | 6 | 9 | P0 已完成；`magic-cube` 为规划外补充 |
-| 科学 | 22 | 9 | 13 | `plant-lab` 可能对应 `plant-xray`，但 ID/标题未对齐 |
-| 合计 | 84 | 33 | 51 | 另有 6 个规划外已上线课件 |
+| 科学 | 22 | 10 | 12 | `plant-lab` 可能对应 `plant-xray`，但 ID/标题未对齐 |
+| 合计 | 84 | 34 | 50 | 另有 6 个规划外已上线课件 |
 
 ## 已完成（规划内）
 
@@ -109,6 +109,7 @@ Agent 每次完成计划项后必须同步更新：
 
 ### 科学
 
+- [x] 神秘盒子 `mystery-box`
 - [x] 太阳系漫游 `solar-explorer`
 - [x] 磁力冰球 `magnet-hockey`
 - [x] 云朵工厂 `cloud-factory`
@@ -170,7 +171,6 @@ Agent 每次完成计划项后必须同步更新：
 
 ### 科学
 
-- [ ] 神秘盒子 `mystery-box`
 - [ ] 植物透视园 `plant-xray`
 - [ ] 变形旅馆 `metamorph-hotel`
 - [ ] 小小港湾 `tiny-harbor`
