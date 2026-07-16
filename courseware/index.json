@@ -1,5 +1,263 @@
 {
-  "generatedAt": "2026-07-16T01:24:16.496Z",
+  "generatedAt": "2026-07-16T02:29:14.721Z",
+  "tags": {
+    "3D": {
+      "en": "3D",
+      "kind": "form"
+    },
+    "三视图": {
+      "en": "Three Views",
+      "kind": "knowledge"
+    },
+    "乘法": {
+      "en": "Multiplication",
+      "kind": "knowledge"
+    },
+    "人体": {
+      "en": "Human Body",
+      "kind": "knowledge"
+    },
+    "估算": {
+      "en": "Estimation",
+      "kind": "knowledge"
+    },
+    "体积": {
+      "en": "Volume",
+      "kind": "knowledge"
+    },
+    "光合作用": {
+      "en": "Photosynthesis",
+      "kind": "knowledge"
+    },
+    "函数": {
+      "en": "Functions",
+      "kind": "knowledge"
+    },
+    "分子运动": {
+      "en": "Particle Model",
+      "kind": "knowledge"
+    },
+    "分数": {
+      "en": "Fractions",
+      "kind": "knowledge"
+    },
+    "分类": {
+      "en": "Classification",
+      "kind": "knowledge"
+    },
+    "加减法": {
+      "en": "Addition & Subtraction",
+      "kind": "knowledge"
+    },
+    "单摆": {
+      "en": "Pendulum",
+      "kind": "knowledge"
+    },
+    "周长": {
+      "en": "Perimeter",
+      "kind": "knowledge"
+    },
+    "圆": {
+      "en": "Circles",
+      "kind": "knowledge"
+    },
+    "地球运动": {
+      "en": "Earth's Motion",
+      "kind": "knowledge"
+    },
+    "天文": {
+      "en": "Astronomy",
+      "kind": "knowledge"
+    },
+    "天气": {
+      "en": "Weather",
+      "kind": "knowledge"
+    },
+    "太阳系": {
+      "en": "Solar System",
+      "kind": "knowledge"
+    },
+    "宇宙": {
+      "en": "Space & Cosmos",
+      "kind": "knowledge"
+    },
+    "实验": {
+      "en": "Experiment",
+      "kind": "form"
+    },
+    "小数": {
+      "en": "Decimals",
+      "kind": "knowledge"
+    },
+    "平面图形": {
+      "en": "2D Shapes",
+      "kind": "knowledge"
+    },
+    "循环": {
+      "en": "Loops",
+      "kind": "knowledge"
+    },
+    "找规律": {
+      "en": "Patterns",
+      "kind": "knowledge"
+    },
+    "投影": {
+      "en": "Projection",
+      "kind": "knowledge"
+    },
+    "排序算法": {
+      "en": "Sorting",
+      "kind": "knowledge"
+    },
+    "推理": {
+      "en": "Reasoning",
+      "kind": "knowledge"
+    },
+    "数位": {
+      "en": "Place Value",
+      "kind": "knowledge"
+    },
+    "数独": {
+      "en": "Sudoku",
+      "kind": "knowledge"
+    },
+    "数的认识": {
+      "en": "Numbers & Counting",
+      "kind": "knowledge"
+    },
+    "时间": {
+      "en": "Time & Clocks",
+      "kind": "knowledge"
+    },
+    "星座": {
+      "en": "Constellations",
+      "kind": "knowledge"
+    },
+    "月球": {
+      "en": "The Moon",
+      "kind": "knowledge"
+    },
+    "月相": {
+      "en": "Moon Phases",
+      "kind": "knowledge"
+    },
+    "条件判断": {
+      "en": "Conditionals",
+      "kind": "knowledge"
+    },
+    "植物": {
+      "en": "Plants",
+      "kind": "knowledge"
+    },
+    "水循环": {
+      "en": "Water Cycle",
+      "kind": "knowledge"
+    },
+    "海龟绘图": {
+      "en": "Turtle Graphics",
+      "kind": "knowledge"
+    },
+    "消化系统": {
+      "en": "Digestive System",
+      "kind": "knowledge"
+    },
+    "溶液": {
+      "en": "Solutions",
+      "kind": "knowledge"
+    },
+    "物质三态": {
+      "en": "States of Matter",
+      "kind": "knowledge"
+    },
+    "生态": {
+      "en": "Ecology",
+      "kind": "knowledge"
+    },
+    "电路": {
+      "en": "Circuits",
+      "kind": "knowledge"
+    },
+    "益智游戏": {
+      "en": "Puzzle Game",
+      "kind": "form"
+    },
+    "磁铁": {
+      "en": "Magnets",
+      "kind": "knowledge"
+    },
+    "空间想象": {
+      "en": "Spatial Reasoning",
+      "kind": "knowledge"
+    },
+    "立体图形": {
+      "en": "3D Shapes",
+      "kind": "knowledge"
+    },
+    "策略": {
+      "en": "Strategy",
+      "kind": "knowledge"
+    },
+    "算法": {
+      "en": "Algorithms",
+      "kind": "knowledge"
+    },
+    "编程启蒙": {
+      "en": "Coding Basics",
+      "kind": "knowledge"
+    },
+    "营养": {
+      "en": "Nutrition",
+      "kind": "knowledge"
+    },
+    "观察": {
+      "en": "Observation",
+      "kind": "knowledge"
+    },
+    "计量单位": {
+      "en": "Units & Measurement",
+      "kind": "knowledge"
+    },
+    "调试": {
+      "en": "Debugging",
+      "kind": "knowledge"
+    },
+    "运算": {
+      "en": "Arithmetic",
+      "kind": "knowledge"
+    },
+    "递归": {
+      "en": "Recursion",
+      "kind": "knowledge"
+    },
+    "酸碱": {
+      "en": "Acids & Bases",
+      "kind": "knowledge"
+    },
+    "重力": {
+      "en": "Gravity",
+      "kind": "knowledge"
+    },
+    "集合": {
+      "en": "Sets",
+      "kind": "knowledge"
+    },
+    "面积": {
+      "en": "Area",
+      "kind": "knowledge"
+    },
+    "音乐": {
+      "en": "Music",
+      "kind": "form"
+    },
+    "顺序执行": {
+      "en": "Sequencing",
+      "kind": "knowledge"
+    },
+    "魔方": {
+      "en": "Rubik's Cube",
+      "kind": "knowledge"
+    }
+  },
   "courses": [
     {
       "id": "welcome",
@@ -17,25 +275,36 @@
         "junior",
         "senior"
       ],
+      "grades": [],
       "tags": [
-        "三维",
-        "欢迎",
         "宇宙",
-        "星空",
-        "音乐",
-        "诗",
-        "宇宙尺度",
-        "3d",
-        "three.js",
-        "welcome",
-        "space",
-        "cosmos",
-        "music",
-        "poem"
+        "天文",
+        "3D",
+        "音乐"
       ],
       "icon": "🚀",
       "pinned": true,
       "order": 0,
+      "keywords": [
+        "Space & Cosmos",
+        "space",
+        "cosmos",
+        "星空",
+        "光年",
+        "light year",
+        "宇宙尺度",
+        "Astronomy",
+        "astronomy",
+        "3D",
+        "3d",
+        "三维",
+        "three.js",
+        "Music",
+        "music",
+        "节奏",
+        "rhythm",
+        "music coding"
+      ],
       "path": "courseware/welcome/index.html"
     },
     {
@@ -52,19 +321,26 @@
       "levels": [
         "primary"
       ],
+      "grades": [],
       "tags": [
         "分数",
-        "小数",
-        "百分数",
-        "等值分数",
-        "披萨",
-        "fraction",
-        "decimal",
-        "percent",
-        "pizza"
+        "小数"
       ],
       "icon": "🍕",
       "order": 10,
+      "keywords": [
+        "Fractions",
+        "fraction",
+        "fractions",
+        "等值分数",
+        "equivalent fractions",
+        "百分数",
+        "percent",
+        "percentage",
+        "Decimals",
+        "decimal",
+        "decimals"
+      ],
       "path": "courseware/fraction-lab/index.html"
     },
     {
@@ -81,18 +357,36 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1"
+      ],
       "tags": [
         "加减法",
-        "凑十法",
-        "数的分解",
-        "一年级",
-        "addition",
-        "make ten",
-        "number bonds",
-        "grade 1"
+        "运算",
+        "数的认识"
       ],
       "icon": "✨",
       "order": 11,
+      "keywords": [
+        "Addition & Subtraction",
+        "addition",
+        "subtraction",
+        "凑十法",
+        "make ten",
+        "数的分解",
+        "number bonds",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Numbers & Counting",
+        "百数表",
+        "hundred chart",
+        "数序",
+        "number order",
+        "100以内的数",
+        "counting"
+      ],
       "path": "courseware/number-fireflies/index.html"
     },
     {
@@ -109,18 +403,28 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g2"
+      ],
       "tags": [
         "乘法",
-        "乘法口诀",
-        "交换律",
-        "二年级",
-        "multiplication",
-        "arrays",
-        "times tables",
-        "grade 2"
+        "运算"
       ],
       "icon": "🍎",
       "order": 12,
+      "keywords": [
+        "Multiplication",
+        "multiplication",
+        "times tables",
+        "乘法口诀",
+        "arrays",
+        "交换律",
+        "commutative",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算"
+      ],
       "path": "courseware/orchard-orders/index.html"
     },
     {
@@ -137,18 +441,29 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g3"
+      ],
       "tags": [
         "周长",
         "面积",
-        "长方形",
-        "三年级",
-        "perimeter",
-        "area",
-        "rectangle",
-        "grade 3"
+        "平面图形"
       ],
       "icon": "🐹",
       "order": 13,
+      "keywords": [
+        "Perimeter",
+        "perimeter",
+        "圆的周长",
+        "circumference",
+        "Area",
+        "area",
+        "圆的面积",
+        "2D Shapes",
+        "2d shapes",
+        "长方形",
+        "rectangle"
+      ],
       "path": "courseware/hamster-fence/index.html"
     },
     {
@@ -166,22 +481,37 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g4",
+        "g5"
+      ],
       "tags": [
-        "大数",
-        "小数",
-        "十进制",
         "数位",
+        "小数",
         "计量单位",
-        "估算",
-        "四年级",
-        "五年级",
-        "place value",
-        "powers of ten",
-        "decimals",
-        "estimation"
+        "估算"
       ],
       "icon": "🔭",
       "order": 14,
+      "keywords": [
+        "Place Value",
+        "place value",
+        "十进制",
+        "大数",
+        "powers of ten",
+        "Decimals",
+        "decimal",
+        "decimals",
+        "Units & Measurement",
+        "units",
+        "measurement",
+        "单位换算",
+        "unit conversion",
+        "cubic units",
+        "Estimation",
+        "estimation",
+        "estimate"
+      ],
       "path": "courseware/zoom-ten/index.html"
     },
     {
@@ -199,20 +529,29 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g6"
+      ],
       "tags": [
         "圆",
-        "圆周率",
-        "圆的周长",
-        "圆的面积",
-        "六年级",
-        "circle",
-        "pi",
-        "circumference",
-        "area",
-        "grade 6"
+        "周长",
+        "面积"
       ],
       "icon": "🎡",
       "order": 15,
+      "keywords": [
+        "Circles",
+        "circle",
+        "圆周率",
+        "pi",
+        "Perimeter",
+        "perimeter",
+        "圆的周长",
+        "circumference",
+        "Area",
+        "area",
+        "圆的面积"
+      ],
       "path": "courseware/rolling-park/index.html"
     },
     {
@@ -229,20 +568,40 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1",
+        "g2"
+      ],
       "tags": [
         "立体图形",
         "平面图形",
         "投影",
-        "空间想象",
-        "一年级",
-        "二年级",
-        "3d shapes",
-        "2d shapes",
-        "projection",
-        "spatial reasoning"
+        "空间想象"
       ],
       "icon": "🔦",
       "order": 16,
+      "keywords": [
+        "3D Shapes",
+        "3d shapes",
+        "长方体",
+        "圆柱",
+        "cylinder",
+        "圆锥",
+        "cone",
+        "旋转体",
+        "solids of revolution",
+        "voxels",
+        "2D Shapes",
+        "2d shapes",
+        "长方形",
+        "rectangle",
+        "Projection",
+        "projection",
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维"
+      ],
       "path": "courseware/shadow-theater/index.html"
     },
     {
@@ -259,20 +618,42 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g2",
+        "g3",
+        "g4"
+      ],
       "tags": [
         "三视图",
-        "观察物体",
         "空间想象",
         "立体图形",
-        "二年级",
-        "三年级",
-        "四年级",
-        "three views",
-        "spatial reasoning",
-        "voxels"
+        "3D"
       ],
       "icon": "📷",
       "order": 17,
+      "keywords": [
+        "Three Views",
+        "three views",
+        "观察物体",
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "3D Shapes",
+        "3d shapes",
+        "长方体",
+        "圆柱",
+        "cylinder",
+        "圆锥",
+        "cone",
+        "旋转体",
+        "solids of revolution",
+        "voxels",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
       "path": "courseware/voxel-studio/index.html"
     },
     {
@@ -290,20 +671,40 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g5"
+      ],
       "tags": [
         "体积",
-        "容积",
-        "长方体",
-        "排水法",
-        "单位换算",
-        "五年级",
-        "volume",
-        "capacity",
-        "displacement",
-        "cubic units"
+        "立体图形",
+        "计量单位"
       ],
       "icon": "🐠",
       "order": 18,
+      "keywords": [
+        "Volume",
+        "volume",
+        "容积",
+        "capacity",
+        "排水法",
+        "displacement",
+        "3D Shapes",
+        "3d shapes",
+        "长方体",
+        "圆柱",
+        "cylinder",
+        "圆锥",
+        "cone",
+        "旋转体",
+        "solids of revolution",
+        "voxels",
+        "Units & Measurement",
+        "units",
+        "measurement",
+        "单位换算",
+        "unit conversion",
+        "cubic units"
+      ],
       "path": "courseware/volume-aquarium/index.html"
     },
     {
@@ -321,20 +722,38 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g6"
+      ],
       "tags": [
-        "圆柱",
-        "圆锥",
+        "立体图形",
         "体积",
-        "旋转体",
-        "六年级",
-        "cylinder",
-        "cone",
-        "volume",
-        "solids of revolution",
-        "grade 6"
+        "圆"
       ],
       "icon": "🍦",
       "order": 19,
+      "keywords": [
+        "3D Shapes",
+        "3d shapes",
+        "长方体",
+        "圆柱",
+        "cylinder",
+        "圆锥",
+        "cone",
+        "旋转体",
+        "solids of revolution",
+        "voxels",
+        "Volume",
+        "volume",
+        "容积",
+        "capacity",
+        "排水法",
+        "displacement",
+        "Circles",
+        "circle",
+        "圆周率",
+        "pi"
+      ],
       "path": "courseware/icecream-geometry/index.html"
     },
     {
@@ -352,20 +771,24 @@
         "junior",
         "senior"
       ],
+      "grades": [],
       "tags": [
-        "函数",
-        "二次函数",
-        "抛物线",
-        "正弦",
-        "图像",
-        "function",
-        "quadratic",
-        "parabola",
-        "sine",
-        "graph"
+        "函数"
       ],
       "icon": "📈",
       "order": 20,
+      "keywords": [
+        "Functions",
+        "function",
+        "二次函数",
+        "quadratic",
+        "抛物线",
+        "parabola",
+        "正弦",
+        "sine",
+        "图像",
+        "graph"
+      ],
       "path": "courseware/function-grapher/index.html"
     },
     {
@@ -382,22 +805,31 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1",
+        "g2"
+      ],
       "tags": [
-        "百数表",
-        "数位",
-        "数序",
-        "100以内的数",
-        "一年级",
-        "二年级",
-        "hundred chart",
-        "place value",
-        "number order",
-        "grade 1",
-        "grade 2"
+        "数的认识",
+        "数位"
       ],
       "icon": "🚇",
       "order": 20,
       "badge": "new",
+      "keywords": [
+        "Numbers & Counting",
+        "百数表",
+        "hundred chart",
+        "数序",
+        "number order",
+        "100以内的数",
+        "counting",
+        "Place Value",
+        "place value",
+        "十进制",
+        "大数",
+        "powers of ten"
+      ],
       "path": "courseware/hundred-metro/index.html"
     },
     {
@@ -414,24 +846,27 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1",
+        "g2"
+      ],
       "tags": [
-        "认识钟表",
-        "整时",
-        "半时",
-        "时间",
-        "作息",
-        "一年级",
-        "二年级",
-        "telling time",
-        "clock",
-        "hours",
-        "minutes",
-        "grade 1",
-        "grade 2"
+        "时间"
       ],
       "icon": "🕰️",
       "order": 21,
       "badge": "new",
+      "keywords": [
+        "Time & Clocks",
+        "telling time",
+        "clock",
+        "认识钟表",
+        "整时",
+        "半时",
+        "hours",
+        "minutes",
+        "作息"
+      ],
       "path": "courseware/clock-town/index.html"
     },
     {
@@ -449,19 +884,32 @@
         "primary",
         "junior"
       ],
+      "grades": [],
       "tags": [
         "植物",
-        "生长",
         "光合作用",
         "生态",
-        "实验",
-        "biology",
-        "plants",
-        "photosynthesis",
-        "simulation"
+        "实验"
       ],
       "icon": "🌻",
       "order": 29,
+      "keywords": [
+        "Plants",
+        "plants",
+        "生长",
+        "growth",
+        "Photosynthesis",
+        "photosynthesis",
+        "Ecology",
+        "ecology",
+        "biology",
+        "生物",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
       "path": "courseware/plant-lab/index.html"
     },
     {
@@ -479,20 +927,33 @@
         "junior",
         "senior"
       ],
+      "grades": [],
       "tags": [
         "单摆",
-        "周期",
         "重力",
-        "振动",
         "月球",
-        "pendulum",
-        "period",
-        "gravity",
-        "oscillation",
-        "moon"
+        "实验"
       ],
       "icon": "🪀",
       "order": 30,
+      "keywords": [
+        "Pendulum",
+        "pendulum",
+        "周期",
+        "period",
+        "振动",
+        "oscillation",
+        "Gravity",
+        "gravity",
+        "The Moon",
+        "moon",
+        "lunar",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
       "path": "courseware/pendulum-lab/index.html"
     },
     {
@@ -510,20 +971,33 @@
         "junior",
         "senior"
       ],
+      "grades": [],
       "tags": [
         "酸碱",
-        "指示剂",
-        "石蕊",
-        "酚酞",
         "溶液",
-        "acid",
-        "base",
-        "ph",
-        "indicator",
-        "litmus"
+        "实验"
       ],
       "icon": "🧪",
       "order": 40,
+      "keywords": [
+        "Acids & Bases",
+        "acid",
+        "base",
+        "ph",
+        "指示剂",
+        "indicator",
+        "石蕊",
+        "litmus",
+        "酚酞",
+        "Solutions",
+        "solution",
+        "solutions",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
       "path": "courseware/ph-lab/index.html"
     },
     {
@@ -541,19 +1015,30 @@
         "primary",
         "junior"
       ],
+      "grades": [],
       "tags": [
-        "编程",
-        "海龟",
-        "logo",
         "循环",
-        "图形",
-        "coding",
-        "turtle",
-        "loop",
-        "graphics"
+        "海龟绘图",
+        "编程启蒙"
       ],
       "icon": "🐢",
       "order": 50,
+      "keywords": [
+        "Loops",
+        "loop",
+        "loops",
+        "嵌套循环",
+        "nested loops",
+        "Turtle Graphics",
+        "turtle",
+        "logo",
+        "turtle graphics",
+        "海龟",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程"
+      ],
       "path": "courseware/turtle-studio/index.html"
     },
     {
@@ -570,19 +1055,26 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1",
+        "g2"
+      ],
       "tags": [
         "顺序执行",
-        "指令",
-        "编程启蒙",
-        "一年级",
-        "二年级",
-        "sequencing",
-        "instructions",
-        "coding basics",
-        "grade 1"
+        "编程启蒙"
       ],
       "icon": "🍳",
       "order": 51,
+      "keywords": [
+        "Sequencing",
+        "sequencing",
+        "指令",
+        "instructions",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程"
+      ],
       "path": "courseware/robot-breakfast/index.html"
     },
     {
@@ -599,20 +1091,33 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g2",
+        "g3"
+      ],
       "tags": [
         "循环",
-        "嵌套循环",
         "编程启蒙",
-        "节奏",
-        "二年级",
-        "三年级",
-        "loops",
-        "nested loops",
-        "rhythm",
-        "music coding"
+        "音乐"
       ],
       "icon": "🥁",
       "order": 52,
+      "keywords": [
+        "Loops",
+        "loop",
+        "loops",
+        "嵌套循环",
+        "nested loops",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程",
+        "Music",
+        "music",
+        "节奏",
+        "rhythm",
+        "music coding"
+      ],
       "path": "courseware/loop-band/index.html"
     },
     {
@@ -629,19 +1134,28 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
       "tags": [
         "条件判断",
-        "if-else",
-        "逻辑运算",
-        "三年级",
-        "四年级",
-        "conditionals",
-        "if else",
-        "boolean logic",
-        "grade 3"
+        "编程启蒙"
       ],
       "icon": "🦁",
       "order": 53,
+      "keywords": [
+        "Conditionals",
+        "conditionals",
+        "if-else",
+        "if else",
+        "逻辑运算",
+        "boolean logic",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程"
+      ],
       "path": "courseware/iffy-zoo/index.html"
     },
     {
@@ -658,22 +1172,26 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5"
+      ],
       "tags": [
-        "调试",
-        "单步执行",
-        "程序阅读",
-        "预测输出",
-        "三年级",
-        "四年级",
-        "五年级",
-        "debugging",
-        "step through",
-        "read code",
-        "grade 3"
+        "调试"
       ],
       "icon": "🏥",
       "order": 54,
       "badge": "new",
+      "keywords": [
+        "Debugging",
+        "debugging",
+        "单步执行",
+        "step through",
+        "程序阅读",
+        "read code",
+        "预测输出"
+      ],
       "path": "courseware/bug-hospital/index.html"
     },
     {
@@ -691,20 +1209,29 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
       "tags": [
         "排序算法",
-        "冒泡排序",
-        "选择排序",
-        "插入排序",
-        "算法",
-        "五年级",
-        "六年级",
-        "sorting",
-        "bubble sort",
-        "algorithms"
+        "算法"
       ],
       "icon": "🐧",
       "order": 54,
+      "keywords": [
+        "Sorting",
+        "sorting",
+        "冒泡排序",
+        "bubble sort",
+        "选择排序",
+        "selection sort",
+        "插入排序",
+        "insertion sort",
+        "Algorithms",
+        "algorithms",
+        "algorithm"
+      ],
       "path": "courseware/sort-olympics/index.html"
     },
     {
@@ -721,24 +1248,37 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1",
+        "g2"
+      ],
       "tags": [
-        "五感",
         "观察",
-        "证据",
-        "推理",
-        "特征",
-        "一年级",
-        "二年级",
-        "five senses",
-        "observation",
-        "evidence",
-        "inference",
-        "grade 1",
-        "grade 2"
+        "推理"
       ],
       "icon": "📦",
       "order": 59,
       "badge": "new",
+      "keywords": [
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference"
+      ],
       "path": "courseware/mystery-box/index.html"
     },
     {
@@ -756,20 +1296,31 @@
         "primary",
         "junior"
       ],
+      "grades": [],
       "tags": [
         "太阳系",
-        "行星",
         "天文",
-        "宇宙",
-        "轨道",
-        "solar system",
-        "planets",
-        "astronomy",
-        "space",
-        "orbit"
+        "宇宙"
       ],
       "icon": "🪐",
       "order": 60,
+      "keywords": [
+        "Solar System",
+        "solar system",
+        "行星",
+        "planets",
+        "轨道",
+        "orbit",
+        "Astronomy",
+        "astronomy",
+        "Space & Cosmos",
+        "space",
+        "cosmos",
+        "星空",
+        "光年",
+        "light year",
+        "宇宙尺度"
+      ],
       "path": "courseware/solar-explorer/index.html"
     },
     {
@@ -786,20 +1337,33 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
       "tags": [
         "水循环",
-        "蒸发",
-        "凝结",
-        "降水",
         "天气",
-        "三年级",
-        "四年级",
-        "water cycle",
-        "evaporation",
-        "weather"
+        "实验"
       ],
       "icon": "☁️",
       "order": 61,
+      "keywords": [
+        "Water Cycle",
+        "water cycle",
+        "蒸发",
+        "evaporation",
+        "凝结",
+        "condensation",
+        "降水",
+        "Weather",
+        "weather",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
       "path": "courseware/cloud-factory/index.html"
     },
     {
@@ -816,22 +1380,37 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5"
+      ],
       "tags": [
         "物质三态",
         "分子运动",
-        "熔化",
-        "沸腾",
-        "凝固",
-        "粒子模型",
-        "三年级",
-        "四年级",
-        "五年级",
-        "states of matter",
-        "particles",
-        "temperature"
+        "实验"
       ],
       "icon": "🪩",
       "order": 62,
+      "keywords": [
+        "States of Matter",
+        "states of matter",
+        "熔化",
+        "melting",
+        "沸腾",
+        "boiling",
+        "凝固",
+        "temperature",
+        "Particle Model",
+        "particles",
+        "粒子模型",
+        "molecular motion",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
       "path": "courseware/molecule-disco/index.html"
     },
     {
@@ -849,23 +1428,35 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
       "tags": [
         "电路",
-        "串联",
-        "并联",
-        "导体",
-        "绝缘体",
-        "短路",
-        "四年级",
-        "五年级",
-        "六年级",
-        "circuits",
-        "series",
-        "parallel",
-        "conductors"
+        "实验"
       ],
       "icon": "🐭",
       "order": 63,
+      "keywords": [
+        "Circuits",
+        "circuits",
+        "串联",
+        "series",
+        "并联",
+        "parallel",
+        "短路",
+        "导体",
+        "conductors",
+        "绝缘体",
+        "insulators",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
       "path": "courseware/electric-mouse/index.html"
     },
     {
@@ -883,24 +1474,35 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
       "tags": [
-        "昼夜交替",
-        "自转",
-        "公转",
-        "四季",
-        "地轴倾斜",
-        "极昼极夜",
-        "时差",
-        "四年级",
-        "五年级",
-        "六年级",
-        "day and night",
-        "seasons",
-        "axial tilt",
-        "earth"
+        "地球运动",
+        "天文"
       ],
       "icon": "🌍",
       "order": 64,
+      "keywords": [
+        "Earth's Motion",
+        "自转",
+        "rotation",
+        "公转",
+        "revolution",
+        "昼夜交替",
+        "day and night",
+        "四季",
+        "seasons",
+        "地轴倾斜",
+        "axial tilt",
+        "极昼极夜",
+        "时差",
+        "earth",
+        "Astronomy",
+        "astronomy"
+      ],
       "path": "courseware/earth-dj/index.html"
     },
     {
@@ -917,22 +1519,45 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5",
+        "g6"
+      ],
       "tags": [
         "月相",
         "月球",
-        "公转",
-        "农历",
-        "天文",
-        "三年级",
-        "四年级",
-        "五年级",
-        "六年级",
-        "moon phases",
-        "lunar cycle",
-        "astronomy"
+        "地球运动",
+        "天文"
       ],
       "icon": "🌕",
       "order": 65,
+      "keywords": [
+        "Moon Phases",
+        "moon phases",
+        "lunar cycle",
+        "农历",
+        "The Moon",
+        "moon",
+        "lunar",
+        "Earth's Motion",
+        "自转",
+        "rotation",
+        "公转",
+        "revolution",
+        "昼夜交替",
+        "day and night",
+        "四季",
+        "seasons",
+        "地轴倾斜",
+        "axial tilt",
+        "极昼极夜",
+        "时差",
+        "earth",
+        "Astronomy",
+        "astronomy"
+      ],
       "path": "courseware/wolf-calendar/index.html"
     },
     {
@@ -950,21 +1575,36 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
       "tags": [
         "星座",
-        "北极星",
-        "导航",
-        "星空运动",
-        "光年",
-        "五年级",
-        "六年级",
-        "constellations",
-        "polaris",
-        "navigation",
-        "stars"
+        "天文",
+        "宇宙"
       ],
       "icon": "⭐",
       "order": 66,
+      "keywords": [
+        "Constellations",
+        "constellations",
+        "北极星",
+        "polaris",
+        "导航",
+        "navigation",
+        "星空运动",
+        "stars",
+        "Astronomy",
+        "astronomy",
+        "Space & Cosmos",
+        "space",
+        "cosmos",
+        "星空",
+        "光年",
+        "light year",
+        "宇宙尺度"
+      ],
       "path": "courseware/star-sailor/index.html"
     },
     {
@@ -981,21 +1621,28 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5"
+      ],
       "tags": [
-        "消化系统",
         "人体",
-        "器官",
-        "营养",
-        "三年级",
-        "四年级",
-        "五年级",
-        "digestive system",
-        "human body",
-        "organs",
-        "nutrition"
+        "消化系统",
+        "营养"
       ],
       "icon": "🚣",
       "order": 67,
+      "keywords": [
+        "Human Body",
+        "human body",
+        "器官",
+        "organs",
+        "Digestive System",
+        "digestive system",
+        "Nutrition",
+        "nutrition"
+      ],
       "path": "courseware/body-rafting/index.html"
     },
     {
@@ -1012,20 +1659,30 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g2",
+        "g3"
+      ],
       "tags": [
         "磁铁",
-        "磁极",
-        "磁场",
-        "同极相斥",
-        "异极相吸",
-        "二年级",
-        "三年级",
-        "magnets",
-        "magnetic field",
-        "physics"
+        "实验"
       ],
       "icon": "🏒",
       "order": 68,
+      "keywords": [
+        "Magnets",
+        "magnets",
+        "磁极",
+        "磁场",
+        "magnetic field",
+        "同极相斥",
+        "异极相吸",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
       "path": "courseware/magnet-hockey/index.html"
     },
     {
@@ -1044,20 +1701,33 @@
         "junior",
         "senior"
       ],
+      "grades": [],
       "tags": [
-        "逻辑",
         "递归",
-        "益智",
-        "游戏",
+        "算法",
         "策略",
-        "logic",
-        "recursion",
-        "puzzle",
-        "game",
-        "strategy"
+        "益智游戏"
       ],
       "icon": "🗼",
       "order": 70,
+      "keywords": [
+        "Recursion",
+        "recursion",
+        "Algorithms",
+        "algorithms",
+        "algorithm",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
       "path": "courseware/hanoi-tower/index.html"
     },
     {
@@ -1076,23 +1746,34 @@
         "junior",
         "senior"
       ],
+      "grades": [],
       "tags": [
         "魔方",
-        "空间思维",
-        "逻辑",
+        "空间想象",
         "3D",
-        "益智",
-        "游戏",
-        "rubiks cube",
-        "spatial",
-        "logic",
-        "puzzle",
-        "3d",
-        "game"
+        "益智游戏"
       ],
       "icon": "🧊",
       "order": 71,
       "badge": "new",
+      "keywords": [
+        "Rubik's Cube",
+        "rubiks cube",
+        "rubik's cube",
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "3D",
+        "3d",
+        "三维",
+        "three.js",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
       "path": "courseware/magic-cube/index.html"
     },
     {
@@ -1110,23 +1791,37 @@
         "primary",
         "junior"
       ],
+      "grades": [],
       "tags": [
         "数独",
-        "逻辑",
         "推理",
-        "益智",
-        "游戏",
-        "动物",
-        "sudoku",
-        "logic",
-        "reasoning",
-        "puzzle",
-        "game",
-        "animals"
+        "益智游戏"
       ],
       "icon": "🧩",
       "order": 72,
       "badge": "new",
+      "keywords": [
+        "Sudoku",
+        "sudoku",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
       "path": "courseware/sudoku-zoo/index.html"
     },
     {
@@ -1143,19 +1838,36 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1",
+        "g2"
+      ],
       "tags": [
         "找规律",
-        "模式识别",
-        "逻辑启蒙",
-        "一年级",
-        "二年级",
-        "patterns",
-        "pattern recognition",
-        "logic",
-        "grade 1"
+        "推理"
       ],
       "icon": "🐛",
       "order": 73,
+      "keywords": [
+        "Patterns",
+        "patterns",
+        "模式识别",
+        "pattern recognition",
+        "逻辑启蒙",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference"
+      ],
       "path": "courseware/pattern-caterpillar/index.html"
     },
     {
@@ -1173,20 +1885,37 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
       "tags": [
-        "演绎推理",
-        "排除法",
-        "逻辑网格",
-        "四年级",
-        "五年级",
-        "六年级",
-        "deduction",
-        "logic grid",
-        "elimination",
-        "puzzle"
+        "推理",
+        "益智游戏"
       ],
       "icon": "🕵️",
       "order": 74,
+      "keywords": [
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
       "path": "courseware/detective-board/index.html"
     },
     {
@@ -1203,23 +1932,29 @@
       "levels": [
         "primary"
       ],
+      "grades": [
+        "g1",
+        "g2",
+        "g3"
+      ],
       "tags": [
-        "维恩图",
         "集合",
-        "分类",
-        "交集",
-        "一年级",
-        "二年级",
-        "三年级",
-        "Venn diagram",
-        "sets",
-        "sorting",
-        "intersection",
-        "logic"
+        "分类"
       ],
       "icon": "🛸",
       "order": 74,
       "badge": "new",
+      "keywords": [
+        "Sets",
+        "sets",
+        "维恩图",
+        "venn diagram",
+        "交集",
+        "intersection",
+        "Classification",
+        "classification",
+        "categorize"
+      ],
       "path": "courseware/venn-port/index.html"
     },
     {
@@ -1237,20 +1972,44 @@
         "primary",
         "junior"
       ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
       "tags": [
-        "博弈策略",
-        "逆向推理",
-        "尼姆游戏",
-        "四年级",
-        "五年级",
-        "六年级",
-        "game theory",
-        "nim",
-        "backward reasoning",
-        "strategy"
+        "策略",
+        "推理",
+        "益智游戏"
       ],
       "icon": "🦊",
       "order": 75,
+      "keywords": [
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
       "path": "courseware/fox-stones/index.html"
     }
   ]

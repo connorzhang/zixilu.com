@@ -49,7 +49,8 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 | `title` / `description` | 必须是 `{ "zh": "...", "en": "..." }` 双语对 |
 | `category` | `featured` `math` `physics` `chemistry` `programming` `science` `logic` 之一 |
 | `levels` | `primary` `junior` `senior` 的非空子集 |
-| `tags` | 数组,中英文关键词都放 |
+| `grades` | 可选,`g1`–`g12` 的数组,年级筛选与搜索用 |
+| `tags` | 数组,必须使用 `src/taxonomy.json` 里的 canonical 标签(中文键);英文与同义词通过词表 aliases 自动展开为搜索关键词 |
 | `icon` | 必填,emoji |
 | `order` | 可选,数字小的在前 |
 | `pinned` | 可选,全站唯一,已被 `welcome` 占用 |

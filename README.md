@@ -57,7 +57,8 @@ coollearn/
   "description": { "zh": "一句话介绍", "en": "One-line intro" },
   "category": "math",
   "levels": ["primary", "junior"],
-  "tags": ["关键词", "keyword"],
+  "grades": ["g4", "g5"],
+  "tags": ["分数", "小数"],
   "icon": "🎓",
   "order": 80
 }
@@ -68,6 +69,8 @@ coollearn/
 | `id` | 与目录名一致 |
 | `category` | `math` `physics` `chemistry` `programming` `science` `logic` `featured` 之一 |
 | `levels` | `primary` `junior` `senior` 的子集 |
+| `grades` | `g1`–`g12` 的数组(可选,年级筛选用) |
+| `tags` | 必须使用 `src/taxonomy.json` 词表中的 canonical 标签 |
 | `icon` | 卡片封面 emoji |
 | `order` | 排序权重(小的在前,可选) |
 | `pinned` | `true` 置顶(全站唯一,已被 welcome 使用,可选) |
