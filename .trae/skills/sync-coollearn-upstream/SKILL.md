@@ -15,7 +15,7 @@ description: "自动同步 CoolLearn 上游新课件，保留本地自习路品�
 ```bash
 git remote -v
 # 如果没有 upstream，则执行：
-git remote add upstream https://github.com/jamiesun/coollearn.git
+git remote add upstream https://github.com/talkincode/kidslab.git
 ```
 
 ### 2. 获取并合并上游更新 (Fetch & Merge)
