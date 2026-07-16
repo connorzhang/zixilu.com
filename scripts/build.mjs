@@ -11,6 +11,7 @@
  */
 import { transform } from 'esbuild';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -180,6 +181,26 @@ async function main() {
   };
   await writeFile(path.join(OUT, 'index.json'), JSON.stringify(manifest, null, 2) + '\n');
   ok(`courseware/index.json  共 ${courses.length} 个课件`);
+
+  await bustAssets();
+}
+
+/**
+ * Cache-busting：按内容 hash 重写根 index.html 的资源引用（?v=xxxxxxxx）。
+ * CDN/浏览器可能缓存旧 CSS/JS 数小时，改版后 HTML 与资源版本撕裂会导致布局错乱；
+ * 内容指纹保证引用变则必然拉新文件。幂等：重复构建产出一致。
+ */
+async function bustAssets() {
+  const page = path.join(ROOT, 'index.html');
+  let html = await readFile(page, 'utf8');
+  const before = html;
+  for (const asset of ['assets/css/app.css', 'assets/js/app.js', 'assets/js/starmap.js']) {
+    const v = createHash('md5').update(await readFile(path.join(ROOT, asset))).digest('hex').slice(0, 8);
+    html = html.replaceAll(new RegExp(`${asset.replaceAll('/', '\\/')}(\\?v=[0-9a-f]+)?`, 'g'), () => `${asset}?v=${v}`);
+    if (!html.includes(`${asset}?v=${v}`)) fail(`index.html 未找到对 ${asset} 的引用，cache-busting 失效`);
+  }
+  if (html !== before) await writeFile(page, html);
+  ok('index.html 资源引用已注入内容指纹（cache-busting）');
 }
 
 main().catch((e) => { fail(e.message); process.exit(1); });

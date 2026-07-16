@@ -467,7 +467,7 @@
   el.search.value = state.q;
   applyChrome();
 
-  fetch('courseware/index.json')
+  fetch('courseware/index.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((m) => { state.courses = m.courses || []; update(); })
     .catch(() => {

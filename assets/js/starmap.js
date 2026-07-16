@@ -65,7 +65,7 @@
 
   async function loadGraph() {
     if (manifest) return;
-    const r = await fetch('courseware/index.json');
+    const r = await fetch('courseware/index.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     manifest = await r.json();
 
