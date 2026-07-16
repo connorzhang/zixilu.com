@@ -5,12 +5,12 @@
 <h1 align="center">自习路 ZiXiLu</h1>
 
 <p align="center">
-  为小学到高中学生打造的探索知识的每一步<br/>
+  紫犀鹿陪你探索知识的每一步<br/>
   Every step of exploring knowledge
 </p>
 
 <p align="center">
-  <a href="https://jamiesun.github.io/zixilu/"><b>🚀 在线访问 Live Site</b></a>
+  <a href="https://zixilu.com/"><b>🚀 在线访问 Live Site</b></a>
 </p>
 
 ---
@@ -151,3 +151,5 @@ npm run preview   # http://localhost:8080
 - **课件内容**（教学设计、文案、图形等创作素材）：[CC BY 4.0](LICENSE-CONTENT.md) — 自由使用与传播，惟须署名
 
 > Code is [MIT](LICENSE) licensed. Courseware content (lesson designs, copy, artwork) is licensed under [CC BY 4.0](LICENSE-CONTENT.md) — free to use and share with attribution.
+> 
+> 本项目由 **[自习路 ZiXiLu](https://zixilu.com/)** 品牌化运营并维护，内容与框架基于原作者 **[jamiesun/coollearn](https://github.com/jamiesun/coollearn)** (CC BY 4.0) 构建与同步。
