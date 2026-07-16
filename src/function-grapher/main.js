@@ -7,17 +7,17 @@
 
   const I18N = {
     zh: {
-      back: '返回平台', title: '函数变形记', langBtn: 'EN', doc: '函数变形记 · CoolLearn',
+      back: '返回平台', title: '函数变形记', langBtn: 'EN', doc: '函数变形记 · ZiXiLu',
       types: { linear: '一次函数', quadratic: '二次函数', inverse: '反比例', sine: '正弦函数' },
       params: { a: '旋钮 a', b: '旋钮 b', c: '旋钮 c', k: '旋钮 k' },
     },
     en: {
-      back: 'Back to platform', title: 'Function Shapeshifter', langBtn: '中', doc: 'Function Shapeshifter · CoolLearn',
+      back: 'Back to platform', title: 'Function Shapeshifter', langBtn: '中', doc: 'Function Shapeshifter · ZiXiLu',
       types: { linear: 'Linear', quadratic: 'Quadratic', inverse: 'Inverse', sine: 'Sine' },
       params: { a: 'Knob a', b: 'Knob b', c: 'Knob c', k: 'Knob k' },
     },
   };
-  let lang = localStorage.getItem('coollearn.lang') || 'zh';
+  let lang = localStorage.getItem('zixilu.lang') || 'zh';
   if (!I18N[lang]) lang = 'zh';
 
   const PRESETS = {
@@ -232,7 +232,7 @@
 
   $('#langBtn').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('coollearn.lang', lang);
+    localStorage.setItem('zixilu.lang', lang);
     applyLang();
     renderTabs();
     renderSliders();

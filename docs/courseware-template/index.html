@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>✏️ 课件名 · CoolLearn</title>
+  <title>✏️ 课件名 · ZiXiLu</title>
   <link rel="stylesheet" href="style.css" />
   <script>
     /* 防闪烁：进 body 前先定好主题与语言（与主站同一套 localStorage 键） */
     (() => {
       try {
-        const t = localStorage.getItem('coollearn.theme')
+        const t = localStorage.getItem('zixilu.theme')
           || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = t;
-        const l = localStorage.getItem('coollearn.lang')
+        const l = localStorage.getItem('zixilu.lang')
           || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
         document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
       } catch { /* 隐私模式下静默降级 */ }

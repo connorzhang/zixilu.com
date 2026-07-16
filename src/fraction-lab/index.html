@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>分数披萨店 · CoolLearn</title>
+  <title>分数披萨店 · ZiXiLu</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="stylesheet" href="style.css" />
   <script>
     (() => {
       try {
-        const theme = localStorage.getItem('coollearn.theme')
+        const theme = localStorage.getItem('zixilu.theme')
           || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
-        const lang = localStorage.getItem('coollearn.lang') || 'zh';
+        const lang = localStorage.getItem('zixilu.lang') || 'zh';
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       } catch {}
     })();

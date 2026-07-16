@@ -1,5 +1,5 @@
 /* ============================================================
-   欢迎来到酷学 · 从一盏灯到宇宙
+   欢迎来到自习路 · 从一盏灯到宇宙
    —— 六幕宇宙拉远之旅：台灯 → 城市 → 地球 → 太阳系 → 银河 → 宇宙
    固定相机 + 分幕指数缩放模拟推拉镜头，3.2s 交叉溶解，74s 循环。
    ============================================================ */
@@ -34,10 +34,10 @@ const STAGE_META = [
 
 const I18N = {
   zh: {
-    docTitle: '欢迎来到酷学 · 从一盏灯到宇宙',
+    docTitle: '欢迎来到自习路 · 从一盏灯到宇宙',
     back: '返回平台',
-    kicker: 'K12 · 互动课件学习乐园',
-    title: '酷学',
+    kicker: '探索知识的每一步',
+    title: '自习路',
     cta: '进入课程乐园 →',
     credit: '为 6–18 岁的好奇心而造',
     nogl: '你的浏览器暂不支持 WebGL，但学习的星辰依然为你闪耀 ✨',
@@ -48,10 +48,10 @@ const I18N = {
     journeyAria: '宇宙旅程', jumpTo: '前往：',
   },
   en: {
-    docTitle: 'Welcome to CoolLearn · From a Lamp to the Cosmos',
+    docTitle: 'Welcome to ZiXiLu · From a Lamp to the Cosmos',
     back: 'Back to platform',
-    kicker: 'K12 · Interactive Courseware Playground',
-    title: 'CoolLearn',
+    kicker: 'Every step of exploring',
+    title: 'ZiXiLu',
     cta: 'Enter the playground →',
     credit: 'Built for curious minds aged 6–18',
     nogl: 'Your browser lacks WebGL, but the stars of learning still shine for you ✨',
@@ -80,8 +80,8 @@ const langBtn = $('langBtn');
 const titleEl = $('title');
 
 /* ---------- 状态 ---------- */
-const LS_LANG = 'coollearn.lang';
-const LS_MUSIC = 'coollearn.welcome.music';
+const LS_LANG = 'zixilu.lang';
+const LS_MUSIC = 'zixilu.welcome.music';
 let lang = localStorage.getItem(LS_LANG) === 'en' ? 'en' : 'zh';
 let musicStarted = false;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

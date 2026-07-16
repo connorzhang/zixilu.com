@@ -2,7 +2,7 @@ import * as THREE from './vendor/three.module.min.js';
 (() => {
   'use strict'; const I18N = {
     zh: {
-doc: '消化道漂流记 · CoolLearn', back: '返回平台', title: '消化道漂流记', eyebrow: '人体消化系统 · 轨道漂流体验', heroTitle: '把自己缩小，坐上皮划艇随一口饭出发！', tip0: '按住屏幕左/右半边或拖动，让小艇躲浪、收集营养金币。', foodRice: '米饭', foodCandy: '糖果', foodFat: '肥肉',
+doc: '消化道漂流记 · ZiXiLu', back: '返回平台', title: '消化道漂流记', eyebrow: '人体消化系统 · 轨道漂流体验', heroTitle: '把自己缩小，坐上皮划艇随一口饭出发！', tip0: '按住屏幕左/右半边或拖动，让小艇躲浪、收集营养金币。', foodRice: '米饭', foodCandy: '糖果', foodFat: '肥肉',
 steady: '稳一点', unsteady: '浪一点', soundOn: '声音开', soundOff: '静音', start: '开始漂流', restart: '再漂一次', chewBtn: '咀嚼！', tapBtn: '跟拍！', dodgeBtn: '抓稳！', collectBtn: '收金币', absorbBtn: '吸水！', finishBtn: '冲刺！',
 nogl: '你的浏览器暂不支持 WebGL，但消化道图鉴仍可学习。', codexTitle: '器官图鉴', codexHint: '每穿过一段河道，就解锁一张知识卡。', locked: '漂到这里解锁', coins: (n) => `营养金币 ${n} 枚`, stars: (n) => `任务星级 ${n}/18`, finishTitle: '漂流完成！😆',
 finishDesc: (coins, stars, food) => `你驾驶 ${food} 号小艇穿过 6 段消化道，收集 ${coins} 枚营养金币，得到 ${stars}/18 颗星。`, organMouth: '口腔 / Mouth', organEsophagus: '食道 / Esophagus', organStomach: '胃 / Stomach',
@@ -12,7 +12,7 @@ toastStart: '缩小完成！消化道河流开放 🚣', toastChew: '咔嚓！�
 toastMagic: '魔法时刻：营养金币被吸进绒毛旁的血流，开始送往全身 ✨', toastWater: '咻——身体把水分回收啦。', toastExit: '黑屏、冲水声、你懂的 😆', candyBonus: '糖果剧本：糖在口腔就开始被吸收，小艇一路狂飙！', fatBonus: '肥肉剧本：胃里堵船，多转一圈，胆汁小人来救场！', riceBonus: '米饭剧本：淀粉先在口腔遇见唾液，慢慢变甜。',
 mouthDo: '牙齿切碎食物，唾液把食物打湿，淀粉开始分解。', mouthFun: '趣味数字：人一生大约会分泌几万升唾液。', esoDo: '食道不是靠重力，而是靠一圈圈肌肉蠕动把食物送下去。', esoFun: '趣味数字：食物通常几秒钟就能滑到胃。', stomachDo: '胃搅拌食物，胃酸和酶把蛋白质拆成更小的部分。', stomachFun: '彩蛋：胃壁有黏液保护层，所以不会把自己消化掉。',
 smallDo: '小肠绒毛大大增加表面积，营养从这里进入血液。', smallFun: '趣味数字：小肠大约 5–7 米，是吸收主力。', largeDo: '大肠主要回收水分和盐分，让剩余残渣慢慢变干。', largeFun: '趣味数字：这里住着许多帮忙的肠道细菌。', exitDo: '未吸收的残渣最终离开身体，旅程结束。', exitFun: '含蓄知识点：消化系统有入口，也有出口。', }, en: {
-doc: 'Digestive Rafting · CoolLearn', back: 'Back to platform', title: 'Digestive Rafting', eyebrow: 'Human digestive system · rail-rafting experience',
+doc: 'Digestive Rafting · ZiXiLu', back: 'Back to platform', title: 'Digestive Rafting', eyebrow: 'Human digestive system · rail-rafting experience',
       heroTitle: 'Shrink down and raft away with one bite of food!',
 tip0: 'Hold the left/right half of the screen or drag to dodge waves and collect nutrient coins.', foodRice: 'Rice', foodCandy: 'Candy', foodFat: 'Fat',
       steady: 'Steady', unsteady: 'Wilder', soundOn: 'Sound on', soundOff: 'Muted',
@@ -38,7 +38,7 @@ esoFun: 'Fun number: food usually reaches the stomach in just a few seconds.', s
       smallFun: 'Fun number: the small intestine is about 5–7 meters long and does most absorption.',
 largeDo: 'The large intestine mainly recovers water and salts, drying the leftovers.', largeFun: 'Fun number: many helpful gut bacteria live here.',
       exitDo: 'Unabsorbed leftovers finally leave the body. Journey complete.', exitFun: 'Polite science point: the digestive system has an entrance and an exit.', }, };
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' }; const store = {
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' }; const store = {
     get: (k) => { try { return localStorage.getItem(k);
     } catch { return null;
     } }, set: (k, v) => { try { localStorage.setItem(k, v);

@@ -1,5 +1,5 @@
 /* ============================================================
-   酷学 CoolLearn — 平台逻辑
+   自习路 ZiXiLu — 平台逻辑
    levels / categories / search / i18n / themes / collapse
    ============================================================ */
 (() => {
@@ -7,12 +7,12 @@
 
   /* ---------- 常量 ---------- */
   const LS = {
-    lang: 'coollearn.lang',
-    theme: 'coollearn.theme',
-    accent: 'coollearn.accent',
-    level: 'coollearn.level',
-    grade: 'coollearn.grade',
-    collapsed: 'coollearn.sidebar',
+    lang: 'zixilu.lang',
+    theme: 'zixilu.theme',
+    accent: 'zixilu.accent',
+    level: 'zixilu.level',
+    grade: 'zixilu.grade',
+    collapsed: 'zixilu.sidebar',
   };
 
   const LEVELS = ['primary', 'junior', 'senior'];
@@ -64,9 +64,9 @@
   /* ---------- 文案 ---------- */
   const I18N = {
     zh: {
-      siteName: '酷学',
-      siteSub: 'CoolLearn',
-      docTitle: '酷学 CoolLearn · 互动课件学习乐园',
+      siteName: '自习路',
+      siteSub: '探索知识的每一步',
+      docTitle: '自习路 ZiXiLu · 探索知识的每一步',
       secLevel: '学段',
       secGrade: '年级',
       secCats: '分类',
@@ -97,9 +97,9 @@
       },
     },
     en: {
-      siteName: 'CoolLearn',
-      siteSub: '酷学 · K12',
-      docTitle: 'CoolLearn · Interactive Courseware Playground',
+      siteName: 'ZiXiLu',
+      siteSub: 'Every step of exploring',
+      docTitle: 'ZiXiLu · Every Step of Exploring Knowledge',
       secLevel: 'Stage',
       secGrade: 'Grade',
       secCats: 'Subjects',

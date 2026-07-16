@@ -4,21 +4,21 @@
 
   const I18N = {
     zh: {
-      back: '返回平台', title: '单摆实验室', langBtn: 'EN', doc: '单摆实验室 · CoolLearn',
+      back: '返回平台', title: '单摆实验室', langBtn: 'EN', doc: '单摆实验室 · ZiXiLu',
       planet: '选择星球', length: '摆长 L', theory: '理论周期 2π√(L/g)', measured: '实测周期',
       pause: '暂停', play: '继续', reset: '重置', dragHint: '🖐 拖动摆球，松手开始摆动',
       bigAngle: '💡 摆角很大时，实测周期会比公式略长 —— 公式只在小角度下准确！',
       planets: { earth: '地球', moon: '月球', mars: '火星', jupiter: '木星' },
     },
     en: {
-      back: 'Back to platform', title: 'Pendulum Lab', langBtn: '中', doc: 'Pendulum Lab · CoolLearn',
+      back: 'Back to platform', title: 'Pendulum Lab', langBtn: '中', doc: 'Pendulum Lab · ZiXiLu',
       planet: 'Pick a planet', length: 'Length L', theory: 'Theory 2π√(L/g)', measured: 'Measured period',
       pause: 'Pause', play: 'Play', reset: 'Reset', dragHint: '🖐 Drag the bob, release to swing',
       bigAngle: '💡 At large angles the measured period runs longer than the formula — it only holds for small swings!',
       planets: { earth: 'Earth', moon: 'Moon', mars: 'Mars', jupiter: 'Jupiter' },
     },
   };
-  let lang = localStorage.getItem('coollearn.lang') || 'zh';
+  let lang = localStorage.getItem('zixilu.lang') || 'zh';
   if (!I18N[lang]) lang = 'zh';
 
   const PLANETS = [
@@ -249,7 +249,7 @@
   }
   $('#langBtn').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('coollearn.lang', lang);
+    localStorage.setItem('zixilu.lang', lang);
     applyLang();
   });
 

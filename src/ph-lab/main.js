@@ -4,7 +4,7 @@
 
   const I18N = {
     zh: {
-      back: '返回平台', title: '酸碱魔法水', langBtn: 'EN', doc: '酸碱魔法水 · CoolLearn',
+      back: '返回平台', title: '酸碱魔法水', langBtn: 'EN', doc: '酸碱魔法水 · ZiXiLu',
       secSub: '往烧杯里加点什么？', secPh: '或者直接调节 pH', secInd: '换一种指示剂',
       acid: '← 酸性', base: '碱性 →',
       tagAcid: '酸性', tagNeutral: '中性', tagBase: '碱性',
@@ -21,7 +21,7 @@
       },
     },
     en: {
-      back: 'Back to platform', title: 'Acid-Base Magic Water', langBtn: '中', doc: 'Acid-Base Magic Water · CoolLearn',
+      back: 'Back to platform', title: 'Acid-Base Magic Water', langBtn: '中', doc: 'Acid-Base Magic Water · ZiXiLu',
       secSub: 'Pour something into the beaker', secPh: 'Or tune the pH directly', secInd: 'Switch the indicator',
       acid: '← Acidic', base: 'Basic →',
       tagAcid: 'Acidic', tagNeutral: 'Neutral', tagBase: 'Basic',
@@ -38,7 +38,7 @@
       },
     },
   };
-  let lang = localStorage.getItem('coollearn.lang') || 'zh';
+  let lang = localStorage.getItem('zixilu.lang') || 'zh';
   if (!I18N[lang]) lang = 'zh';
 
   const SUBS = [
@@ -166,7 +166,7 @@
   }
   $('#langBtn').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('coollearn.lang', lang);
+    localStorage.setItem('zixilu.lang', lang);
     applyLang();
   });
 

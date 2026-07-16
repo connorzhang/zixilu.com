@@ -1,5 +1,5 @@
 /* ============================================================
-   仓鼠围栏 · CoolLearn 双语/主题模板
+   仓鼠围栏 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '仓鼠围栏 · CoolLearn',
+      doc: '仓鼠围栏 · ZiXiLu',
       back: '返回平台', title: '仓鼠围栏',
       tip0: '拖动大手柄改变长和宽；周长刚好用完、面积达到目标，仓鼠才会开心开园。',
       level: '关卡', budget: '栅栏预算', used: '已用', area: '面积', happy: '幸福度', open: '开园！',
@@ -32,7 +32,7 @@
       labels: { width: '长', height: '宽', wall: '现成墙', goal: '目标', drag: '拖我', party: '派对！', fixed: '固定面积' },
     },
     en: {
-      doc: 'Hamster Fence · CoolLearn',
+      doc: 'Hamster Fence · ZiXiLu',
       back: 'Back to platform', title: 'Hamster Fence',
       tip0: 'Drag the big handles to change length and width. Use exactly the fence and hit the area goal to open.',
       level: 'Level', budget: 'Fence budget', used: 'Used', area: 'Area', happy: 'Happiness', open: 'Open park!',
@@ -57,7 +57,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

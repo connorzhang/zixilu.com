@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 /* ============================================================
-   立体影子剧场 · CoolLearn 双语/主题模板
+   立体影子剧场 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -10,7 +10,7 @@ import * as THREE from './vendor/three.module.min.js';
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '立体影子剧场 · CoolLearn',
+      doc: '立体影子剧场 · ZiXiLu',
       back: '返回平台',
       title: '立体影子剧场',
       tip0: '固定光源会把积木影子投到幕布上；拖动旋转积木，观察影子形状。',
@@ -26,7 +26,7 @@ import * as THREE from './vendor/three.module.min.js';
       circle: '圆', square: '正方形', rect: '长方形', tri: '三角形', house: '小房子',
     },
     en: {
-      doc: 'Shadow Shape Theater · CoolLearn',
+      doc: 'Shadow Shape Theater · ZiXiLu',
       back: 'Back to platform',
       title: 'Shadow Shape Theater',
       tip0: 'A fixed light casts the block onto the curtain; drag to rotate the block and watch its shadow.',
@@ -43,7 +43,7 @@ import * as THREE from './vendor/three.module.min.js';
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

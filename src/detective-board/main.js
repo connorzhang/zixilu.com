@@ -1,5 +1,5 @@
 /* ============================================================
-   侦探线索板 · CoolLearn 双语/主题模板
+   侦探线索板 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '侦探线索板 · CoolLearn',
+      doc: '侦探线索板 · ZiXiLu',
       back: '返回平台',
       title: '侦探线索板',
       tip0: '先点右侧亮起的线索卡，再照中间提示在棋盘上钉图钉。',
@@ -32,7 +32,7 @@
       wrongFalse: '这张卡看起来还能成立，别急着说它假。',
     },
     en: {
-      doc: 'Detective Clue Board · CoolLearn',
+      doc: 'Detective Clue Board · ZiXiLu',
       back: 'Back to platform',
       title: 'Detective Clue Board',
       tip0: 'Start with the glowing clue card, then follow the center prompt to pin the board.',
@@ -57,7 +57,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

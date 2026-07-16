@@ -1,4 +1,4 @@
-# AGENT.md — 酷学 CoolLearn
+# AGENT.md — 自习路 ZiXiLu
 
 AI 编码代理工作指南。本项目是纯静态的 K12 互动课件平台，无后端、无框架运行时，由 GitHub Pages 托管。
 
@@ -32,7 +32,7 @@ scripts/serve.mjs   # 预览服务器
 
 ## 添加新课件
 
-1. 从模板起步:复制 `docs/courseware-template/` 四个文件到 `src/<courseware-id>/`(目录名即 `id`),模板已内置双语(`coollearn.lang`)与深浅主题(`coollearn.theme`)机制,用法见 `docs/courseware-template/README.md`
+1. 从模板起步:复制 `docs/courseware-template/` 四个文件到 `src/<courseware-id>/`(目录名即 `id`),模板已内置双语(`zixilu.lang`)与深浅主题(`zixilu.theme`)机制,用法见 `docs/courseware-template/README.md`
 2. 编写 `index.html` + 样式脚本
 3. 添加 `course.json`(schema 见下),运行 `npm run build` 校验
 
@@ -54,7 +54,7 @@ scripts/serve.mjs   # 预览服务器
 
 - **完全独立**:每个课件自带全部资源,只用相对路径,不引用其他课件或主站 assets
 - **无构建依赖**:源码即浏览器可运行的原生 HTML/CSS/JS(ES Module 可用);第三方库以本地 vendor 文件引入(参考 `src/welcome/vendor/`),不用 CDN
-- **中英双语**:界面文案提供 zh/en,读写 `localStorage: coollearn.lang` 与主站同步语言偏好
+- **中英双语**:界面文案提供 zh/en,读写 `localStorage: zixilu.lang` 与主站同步语言偏好
 - **主题适配**:遵循深浅主题;主站配色变量见 `assets/css/app.css`
 - **面向 K12**:交互直观、文案友好,适合小学到高中学生;质量底线见下方「质量规约」
 

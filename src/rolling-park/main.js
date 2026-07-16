@@ -1,5 +1,5 @@
 /* ============================================================
-   🎡 滚轮乐园 · CoolLearn 双语/主题模板
+   🎡 滚轮乐园 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '🎡 滚轮乐园 · CoolLearn', back: '返回平台', title: '滚轮乐园',
+      doc: '🎡 滚轮乐园 · ZiXiLu', back: '返回平台', title: '滚轮乐园',
       eyebrow: '圆的周长与面积', hero: '把 π 亲手滚出来',
       tip0: '车轮蘸了颜料：拖动它或点「滚一圈」，看看滚一圈能画出多长的线。',
       tabRoll: 'A 滚出 π', tabArea: 'B 拼出面积', tabChallenge: 'C 算路程',
@@ -40,7 +40,7 @@
       chDist: (x) => `一共 ≈ ${x} 米`, chFinish: (x) => `终点 ${x} 米`,
     },
     en: {
-      doc: '🎡 Rolling Wheel Park · CoolLearn', back: 'Back to platform', title: 'Rolling Wheel Park',
+      doc: '🎡 Rolling Wheel Park · ZiXiLu', back: 'Back to platform', title: 'Rolling Wheel Park',
       eyebrow: 'Circumference & area of a circle', hero: 'Roll out π with your own hands',
       tip0: 'The wheel is dipped in paint: drag it or tap “Roll one turn” and see how long a line one turn draws.',
       tabRoll: 'A Roll out π', tabArea: 'B Build area', tabChallenge: 'C Distance quiz',
@@ -73,7 +73,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

@@ -1,8 +1,8 @@
 {
-  "name": "coollearn",
+  "name": "zixilu",
   "version": "1.0.0",
   "private": true,
-  "description": "酷学 CoolLearn — K12 互动课件学习平台 / Interactive courseware platform for K12 students",
+  "description": "自习路 ZiXiLu — K12 探索知识的每一步 / Every step of exploring knowledge",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

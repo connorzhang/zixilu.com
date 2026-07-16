@@ -5,7 +5,7 @@ import * as THREE from './vendor/three.module.min.js';
 
   const I18N = {
     zh: {
-      doc: '星海水手 · CoolLearn', back: '返回平台', title: '星海水手', tip0: '站在船上拖动天空环顾；按航海日志完成 6 个星空任务。', nogl: '你的浏览器暂不支持 WebGL，海上的星光暂时收帆。', start: '开始任务', fast: '按住快进', monthLabel: '月份轮盘', helmTip: '拖动船头方向盘，让箭头对准北极星。',
+      doc: '星海水手 · ZiXiLu', back: '返回平台', title: '星海水手', tip0: '站在船上拖动天空环顾；按航海日志完成 6 个星空任务。', nogl: '你的浏览器暂不支持 WebGL，海上的星光暂时收帆。', start: '开始任务', fast: '按住快进', monthLabel: '月份轮盘', helmTip: '拖动船头方向盘，让箭头对准北极星。',
       chapters: ['连星成图', '寻找北极星', '掉头向北', '星轨快进', '季节星空', '光年信使'],
       texts: ['依次点击北斗七星，连成勺子；接着点亮仙后座 W。', '从北斗勺口两星“天璇→天枢”往外拖一条线，拉到 5 倍距离命中北极星。', '船迷航了。拖动方向盘，把船头箭头对准北极星方向。', '按住快进：星空绕天轴旋转，长曝光星轨会画出同心圆，圆心就是北极星。', '转动月份轮盘：冬季猎户座登场，夏季逐渐隐没；北斗始终绕北极星转。', '点击正确答案，收下来自星光过去的消息。'],
       ok: ['北斗亮起来了！再连仙后座 W。', '星图完成：大熊座和仙后座会帮你认路。', '命中北极星！它几乎在天北极旁，所以看起来不动。', '船头向北！古代水手靠它定方向。', '看见了吗？所有星轨围着北极星画圆弧。', '季节会改变夜晚能看见的星座。', '光年是光走一年的距离，不是时间单位。任务完成！'],
@@ -13,7 +13,7 @@ import * as THREE from './vendor/three.module.min.js';
       quiz: [['天狼星 8.6 光年，意思是？', ['它的光走到我们眼里约 8.6 年', '它离我们 8.6 天', '它每年移动 8.6 米'], 0], ['北极星约 433 光年，所以我们看到的是？', ['约 433 年前出发的光', '明天的北极星', '月球反光'], 0], ['光年是什么单位？', ['距离', '时间', '温度'], 0]],
     },
     en: {
-      doc: 'Star Sailor · CoolLearn', back: 'Back to platform', title: 'Star Sailor', tip0: 'Stand on the boat, drag to look around, and finish 6 navigation log missions.', nogl: 'Your browser does not support WebGL; the starlight cannot sail today.', start: 'Start mission', fast: 'Hold fast-forward', monthLabel: 'Month wheel', helmTip: 'Drag the helm so the bow arrow points to Polaris.',
+      doc: 'Star Sailor · ZiXiLu', back: 'Back to platform', title: 'Star Sailor', tip0: 'Stand on the boat, drag to look around, and finish 6 navigation log missions.', nogl: 'Your browser does not support WebGL; the starlight cannot sail today.', start: 'Start mission', fast: 'Hold fast-forward', monthLabel: 'Month wheel', helmTip: 'Drag the helm so the bow arrow points to Polaris.',
       chapters: ['Connect stars', 'Find Polaris', 'Turn north', 'Star-trail magic', 'Season sky', 'Light-year messenger'],
       texts: ['Click the seven Big Dipper stars in order; then light the Cassiopeia W.', 'Drag a line from Merak to Dubhe and extend it five times to hit Polaris.', 'The boat is lost. Drag the helm and point the bow toward Polaris.', 'Hold fast-forward: the sky spins around the celestial axis and long-exposure trails circle Polaris.', 'Turn the month wheel: Orion appears in winter and hides in summer; the Dipper circles Polaris.', 'Choose correct answers and receive messages from old starlight.'],
       ok: ['The Dipper is lit! Now connect the Cassiopeia W.', 'Star maps complete: Great Bear and Cassiopeia can guide you.', 'Polaris found! It is almost on the north celestial pole, so it barely moves.', 'Bow north! Ancient sailors used it for direction.', 'See? All trails arc around Polaris.', 'Seasons change which constellations are visible at night.', 'A light-year is distance, not a time unit. Mission complete!'],
@@ -22,7 +22,7 @@ import * as THREE from './vendor/three.module.min.js';
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   let lang = store.get(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en');
   if (!I18N[lang]) lang = 'zh';

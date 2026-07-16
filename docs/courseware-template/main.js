@@ -1,5 +1,5 @@
 /* ============================================================
-   ✏️ 课件名 · CoolLearn 双语/主题模板
+   ✏️ 课件名 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,21 +8,21 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '✏️ 课件名 · CoolLearn',
+      doc: '✏️ 课件名 · ZiXiLu',
       back: '返回平台',
       title: '✏️ 课件名',
       tip0: '✏️ 一句 30 秒能看懂的上手提示',
       /* ✏️ 静态文案 key…；动态文案用函数：score: (n) => `得分 ${n}` */
     },
     en: {
-      doc: '✏️ Course Title · CoolLearn',
+      doc: '✏️ Course Title · ZiXiLu',
       back: 'Back to platform',
       title: '✏️ Course Title',
       tip0: '✏️ A one-line hint anyone gets in 30 seconds',
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

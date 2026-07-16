@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 /* ============================================================
-   方块摄影棚 · CoolLearn 双语/主题模板
+   方块摄影棚 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -10,7 +10,7 @@ import * as THREE from './vendor/three.module.min.js';
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '方块摄影棚 · CoolLearn', back: '返回平台', title: '方块摄影棚',
+      doc: '方块摄影棚 · ZiXiLu', back: '返回平台', title: '方块摄影棚',
       tip0: '拖动观察雕塑，点机器人相机预测照片。', modeBuild: '搭出雕塑', modePredict: '预测照片', free: '自由搭建',
       nogl: '你的浏览器暂不支持 WebGL，先用三视图卡片练习 ✨', front: '正面', top: '上面', side: '侧面', photos: '照片',
       hammer: (on) => `锤子：${on ? '开' : '关'}`, clear: '清空', next: '下一关', load: '载入', makeCode: '生成谜题码',
@@ -22,7 +22,7 @@ import * as THREE from './vendor/three.module.min.js';
       magicTitle: '照片会骗人，要三张才够！', magicText: '两座不同雕塑，正面照片一模一样；加上上面和侧面，秘密才完整。',
     },
     en: {
-      doc: 'Voxel Photo Studio · CoolLearn', back: 'Back to platform', title: 'Voxel Photo Studio',
+      doc: 'Voxel Photo Studio · ZiXiLu', back: 'Back to platform', title: 'Voxel Photo Studio',
       tip0: 'Drag to inspect the sculpture, then tap a robot camera to predict its photo.', modeBuild: 'Build the sculpture', modePredict: 'Predict photos', free: 'Free build',
       nogl: 'Your browser does not support WebGL, so use the view cards first ✨', front: 'Front', top: 'Top', side: 'Side', photos: 'Photos',
       hammer: (on) => `Hammer: ${on ? 'on' : 'off'}`, clear: 'Clear', next: 'Next level', load: 'Load', makeCode: 'Make puzzle code',
@@ -35,7 +35,7 @@ import * as THREE from './vendor/three.module.min.js';
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },
@@ -533,7 +533,7 @@ import * as THREE from './vendor/three.module.min.js';
     if (!voxels.size) { showToast(t('codeEmpty'), 'bad'); sfx.bad(); return; }
     const code = encode(); codeInput.value = code; codeInput.select();
     navigator.clipboard?.writeText(code).catch(() => {});
-    store.set('coollearn.voxel.code', code); showToast(t('codeMade'), 'good');
+    store.set('zixilu.voxel.code', code); showToast(t('codeMade'), 'good');
   });
   document.getElementById('loadCode').addEventListener('click', () => {
     try {
@@ -562,7 +562,7 @@ import * as THREE from './vendor/three.module.min.js';
       levelBadge.textContent = freeTarget ? t('freeSolveName') : t('freeName');
       modeBtn.textContent = t('modePredict');
       codeInput.placeholder = t('codeHint');
-      const saved = store.get('coollearn.voxel.code');
+      const saved = store.get('zixilu.voxel.code');
       if (saved && !codeInput.value) codeInput.value = saved;
     }
     hammerBtn.textContent = t('hammer')(hammer);

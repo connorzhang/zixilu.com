@@ -24,4 +24,4 @@ createServer((req, res) => {
   if (!existsSync(file)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('404 Not Found'); return; }
   res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
   createReadStream(file).pipe(res);
-}).listen(PORT, () => console.log(`▶ CoolLearn 预览: http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`▶ ZiXiLu 预览: http://localhost:${PORT}`));

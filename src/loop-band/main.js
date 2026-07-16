@@ -1,5 +1,5 @@
 /* ============================================================
-   循环乐队 · CoolLearn 双语/主题模板
+   循环乐队 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '循环乐队 · CoolLearn',
+      doc: '循环乐队 · ZiXiLu',
       back: '返回平台',
       title: '循环乐队',
       tip0: '拖进音符和循环块，听一听，折叠重复的节奏。',
@@ -25,7 +25,7 @@
       note_boom: '咚', note_clap: '哒', note_shake: '沙', note_bass: '嗡', note_bell: '叮', note_rest: '休', loop: '重复',
     },
     en: {
-      doc: 'Loop Band · CoolLearn',
+      doc: 'Loop Band · ZiXiLu',
       back: 'Back to platform',
       title: 'Loop Band',
       tip0: 'Drag notes and loops, listen, then fold repeating rhythms.',
@@ -43,7 +43,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },
@@ -114,7 +114,7 @@
   ];
   const BUG_SCORE = [{ type: 'loop', n: 3, children: [{ type: 'loop', n: 2, children: [{ type: 'note', sound: 'boom' }, { type: 'note', sound: 'clap' }] }, { type: 'note', sound: 'shake' }] }];
   const BUG_TARGET = Array.from({ length: 4 }, () => 'boom clap boom clap shake'.split(' ')).flat();
-  const SONG_KEY = 'coollearn.loopband.songs.v1';
+  const SONG_KEY = 'zixilu.loopband.songs.v1';
 
   const $ = (s) => document.querySelector(s);
   const palette = $('#palette');
@@ -135,7 +135,7 @@
   let selectedPath = 'root';
   let blockId = 1;
   let activeMap = new Map();
-  let soundOn = store.get('coollearn.loopband.sound') !== 'off';
+  let soundOn = store.get('zixilu.loopband.sound') !== 'off';
   let audioCtx = null;
   let noiseBuffer = null;
   let scheduler = null;
@@ -503,7 +503,7 @@
     targetBtn.addEventListener('click', () => startPlay(targetEvents(), true));
     $('#checkBtn').addEventListener('click', () => checkScore());
     $('#clearBtn').addEventListener('click', () => { score = []; selectedPath = 'root'; stopPlay(); render(); });
-    muteBtn.addEventListener('click', () => { soundOn = !soundOn; store.set('coollearn.loopband.sound', soundOn ? 'on' : 'off'); render(); });
+    muteBtn.addEventListener('click', () => { soundOn = !soundOn; store.set('zixilu.loopband.sound', soundOn ? 'on' : 'off'); render(); });
     $('#saveBtn').addEventListener('click', () => { const songs = getSongs(); songs.unshift(clone(score)); setSongs(songs); updateStatus(t('saved')); render(); });
     $('#songSlots').addEventListener('click', (e) => { const b = e.target.closest('[data-load]'); if (!b) return; score = ensureIds(clone(getSongs()[Number(b.dataset.load)] || [])); updateStatus(t('loaded')); render(); });
     $('#modalBtn').addEventListener('click', (e) => {

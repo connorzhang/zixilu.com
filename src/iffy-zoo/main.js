@@ -1,5 +1,5 @@
 /* ============================================================
-   🦁 如果动物园 · CoolLearn 双语/主题模板
+   🦁 如果动物园 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '🦁 如果动物园 · CoolLearn',
+      doc: '🦁 如果动物园 · ZiXiLu',
       back: '返回平台', title: '如果动物园', tip0: '先读动物徽章，再让规则从上往下排队检查。',
       level: '关卡', fed: '已喂饱', fast: '快速营业', rules: '规则机', addRule: '加规则', queue: '巡游队伍', openZoo: '▶️ 营业', reset: '重来', next: '下一关 →', replay: '再巡游一次',
       if: '如果', then: '→ 投', else: '否则 → 投', and: '且', or: '或', ruleLimit: (n) => `最多 ${n} 条规则`,
@@ -21,7 +21,7 @@
       up: '上移', down: '下移', del: '删除', duplicate: '复制',
     },
     en: {
-      doc: '🦁 The If-Zoo · CoolLearn',
+      doc: '🦁 The If-Zoo · ZiXiLu',
       back: 'Back to platform', title: 'The If-Zoo', tip0: 'Read the badges, then let rules check from top to bottom.',
       level: 'Level', fed: 'Fed', fast: 'Fast run', rules: 'Rule machine', addRule: 'Add rule', queue: 'Parade queue', openZoo: '▶️ Open', reset: 'Reset', next: 'Next level →', replay: 'Parade again',
       if: 'IF', then: '→ feed', else: 'ELSE → feed', and: 'AND', or: 'OR', ruleLimit: (n) => `max ${n} rules`,
@@ -35,7 +35,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

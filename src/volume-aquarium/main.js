@@ -6,7 +6,7 @@ import * as THREE from './vendor/three.module.min.js';
   /* ============================== i18n ============================== */
   const I18N = {
     zh: {
-      doc: '体积水族馆 · CoolLearn', back: '返回平台', title: '体积水族馆',
+      doc: '体积水族馆 · ZiXiLu', back: '返回平台', title: '体积水族馆',
       eyebrow: '五年级 · 体积与容积',
       tipBuild: '你是水族馆小馆长！给鱼儿盖大小合适的新家吧。',
       tipDisplace: '尺子量不了的东西，水可以帮你量——试试看！',
@@ -49,7 +49,7 @@ import * as THREE from './vendor/three.module.min.js';
       whaleMsg: '真的鲸鲨要住几百万升的水！先用 长×宽×高 估一个大概，科学家也是这么干的。',
     },
     en: {
-      doc: 'Volume Aquarium · CoolLearn', back: 'Back to platform', title: 'Volume Aquarium',
+      doc: 'Volume Aquarium · ZiXiLu', back: 'Back to platform', title: 'Volume Aquarium',
       eyebrow: 'Grade 5 · Volume & Capacity',
       tipBuild: "You're the aquarium keeper! Build each fish a home that's just big enough.",
       tipDisplace: "A ruler can't measure a lumpy rock — but water can. Try it!",
@@ -93,7 +93,7 @@ import * as THREE from './vendor/three.module.min.js';
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   let lang = store.get(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en');
   if (!I18N[lang]) lang = 'zh';

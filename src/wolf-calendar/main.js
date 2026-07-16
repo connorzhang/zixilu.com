@@ -5,7 +5,7 @@ import * as THREE from './vendor/three.module.min.js';
 
   const I18N = {
     zh: {
-      doc: '月相狼历 · CoolLearn', back: '返回平台', title: '月相狼历', tip0: '拖动月球绕地球走，右侧圆窗会显示地球上看到的月相。',
+      doc: '月相狼历 · ZiXiLu', back: '返回平台', title: '月相狼历', tip0: '拖动月球绕地球走，右侧圆窗会显示地球上看到的月相。',
       nogl: '你的浏览器暂不支持 WebGL，但狼人仍会抬头看月亮 ✨', check: '让狼人查看', next: '下一单', tiltOff: '轨道倾角：关', tiltOn: '轨道倾角：开', calendarOpen: '进入月历终极关',
       whyTitle: '为什么不是每月都有日食/月食？', tiltExplainOff: '打开“轨道倾角”，会看到月球通常从太阳视线的上方或下方经过；只有节点附近排成直线才可能日食或月食。', tiltExplainOn: '现在轨道倾斜了 5°（演示中放大显示）：新月常从太阳上方/下方掠过，所以不会每月日食。',
       magicTitle: '圆缺是位置魔术！', magicText: '月球到日地之间时，朝向我们的半面是暗的，所以看到新月。', calendarTitle: '月历排程终极关', calendarTip: '把 4 张活动卡拖到合适农历日期；拖动时月球会自动演示当天月相。',
@@ -20,7 +20,7 @@ import * as THREE from './vendor/three.module.min.js';
       activities: [['concert', '嚎叫音乐会', 15], ['chips', '买薯片', 1], ['party', '半脸聚会', 8], ['doctor', '看医生', 23]],
     },
     en: {
-      doc: 'Werewolf Moon Calendar · CoolLearn', back: 'Back to platform', title: 'Werewolf Moon Calendar', tip0: 'Drag the Moon around Earth; the round window shows the phase seen from Earth.',
+      doc: 'Werewolf Moon Calendar · ZiXiLu', back: 'Back to platform', title: 'Werewolf Moon Calendar', tip0: 'Drag the Moon around Earth; the round window shows the phase seen from Earth.',
       nogl: 'Your browser does not support WebGL, but the wolf can still watch the Moon ✨', check: 'Ask the wolf', next: 'Next order', tiltOff: 'Orbit tilt: off', tiltOn: 'Orbit tilt: on', calendarOpen: 'Final calendar challenge',
       whyTitle: 'Why not an eclipse every month?', tiltExplainOff: 'Turn on orbit tilt: the Moon usually passes above or below the Sun line. Only near nodes can eclipses happen.', tiltExplainOn: 'The orbit is tilted 5° (exaggerated here): most new moons pass above/below the Sun, so no monthly eclipse.',
       magicTitle: 'Phases are position magic!', magicText: 'When the Moon is between Sun and Earth, the half facing us is dark: a new moon.', calendarTitle: 'Final Moon Calendar', calendarTip: 'Drag 4 activity cards to lunar dates; the Moon demonstrates that day as you drag.',
@@ -36,7 +36,7 @@ import * as THREE from './vendor/three.module.min.js';
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   let lang = store.get(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en');
   if (!I18N[lang]) lang = 'zh';

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-07-11T10:32:31.153Z",
+  "generatedAt": "2026-07-16T11:19:05.893Z",
   "courses": [
     {
       "id": "welcome",
       "title": {
-        "zh": "欢迎来到酷学 · 从一盏灯到宇宙",
-        "en": "Welcome to CoolLearn · From a Lamp to the Cosmos"
+        "zh": "欢迎来到自习路 · 从一盏灯到宇宙",
+        "en": "Welcome to ZiXiLu · From a Lamp to the Cosmos"
       },
       "description": {
         "zh": "一场 Three.js 宇宙拉远之旅：从书桌上的一盏灯，穿过城市与地球，抵达银河与宇宙深处。四行诗与轻史诗配乐随尺度生长，点击底部圆点可在六个尺度间穿梭。",

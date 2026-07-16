@@ -3,8 +3,8 @@
 新课件的标准起步模板。复制本目录四个文件到 `src/<courseware-id>/`，改 `course.json`，在标注了
 `✏️` 的位置填入你的玩法即可。模板解决了每个课件都必须做对的三件事：
 
-1. **中英双语**：`I18N` 字典 + `data-t` 属性，读写 `localStorage: coollearn.lang`，与主站即时同步；
-2. **深浅主题**：两套 CSS token（对齐主站 `assets/css/app.css`），读写 `localStorage: coollearn.theme`，
+1. **中英双语**：`I18N` 字典 + `data-t` 属性，读写 `localStorage: zixilu.lang`，与主站即时同步；
+2. **深浅主题**：两套 CSS token（对齐主站 `assets/css/app.css`），读写 `localStorage: zixilu.theme`，
    跟随系统偏好，Canvas 通过 `cssVar()` 取色、监听 `themechange` 事件重绘；
 3. **平台外壳**：返回主站的顶栏、语言/主题切换按钮、移动端 viewport 与触屏事件基线。
 

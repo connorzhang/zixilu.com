@@ -1,4 +1,4 @@
-/* 欢迎来到酷学 · 从一盏灯到宇宙 —— Cosmic Zoom Welcome */
+/* 欢迎来到自习路 · 从一盏灯到宇宙 —— Cosmic Zoom Welcome */
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
@@ -50,18 +50,17 @@ body {
 /* ---- 中心舞台 ---- */
 .stage {
   position: fixed; inset: 0; z-index: 4;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center;
-  padding: 0 20px;
+  display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+  text-align: right;
+  padding: 0 40px 140px 0;
   pointer-events: none;
 }
 .stage > * { pointer-events: auto; }
 .stage::before {
   content: "";
-  position: absolute; left: 50%; top: 50%;
-  width: min(92vw, 760px); height: min(78vh, 560px);
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(3, 2, 14, 0.5), transparent 78%);
+  position: absolute; right: 0; bottom: 0;
+  width: min(80vw, 660px); height: min(78vh, 560px);
+  background: radial-gradient(ellipse at 100% 100%, rgba(3, 2, 14, 0.65), transparent 75%);
   pointer-events: none;
 }
 .stage > * { position: relative; }
@@ -79,7 +78,7 @@ body {
 
 .title {
   margin: 0;
-  font-size: clamp(56px, 11.5vw, 132px);
+  font-size: clamp(48px, 9vw, 100px);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: 2px;
@@ -87,22 +86,22 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 8px 34px rgba(255, 93, 143, 0.3)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 8px 34px rgba(255, 93, 143, 0.2)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
   animation: fade-up 1s 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
-.title.title--en { font-size: clamp(42px, 8.5vw, 96px); letter-spacing: 0; }
+.title.title--en { font-size: clamp(36px, 7vw, 76px); letter-spacing: 0; }
 
 /* ---- 四行诗 ---- */
 .poem { margin: 20px 0 0; }
 .poem__line {
   margin: 0;
   font-family: "Kaiti SC", "STKaiti", "KaiTi", "FZKaiTi", "Noto Serif SC", Georgia, serif;
-  font-size: clamp(15px, 2.2vw, 21px);
+  font-size: clamp(14px, 1.8vw, 18px);
   font-weight: 600;
-  line-height: 2;
-  letter-spacing: 2.5px;
+  line-height: 2.2;
+  letter-spacing: 2px;
   color: #b9aede;
-  opacity: 0.58;
+  opacity: 0.35;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
   transition: opacity 0.9s ease, color 0.9s ease, text-shadow 0.9s ease, transform 0.9s ease;
   animation: fade-up 1s cubic-bezier(0.2, 0.9, 0.3, 1) both;
@@ -112,14 +111,14 @@ body {
 .poem__line:nth-child(3) { animation-delay: 1.08s; }
 .poem__line:nth-child(4) { animation-delay: 1.26s; }
 .poem__line--on {
-  opacity: 1;
+  opacity: 0.85;
   color: #fff6e8;
-  transform: scale(1.03);
-  text-shadow: 0 0 22px rgba(255, 214, 140, 0.55), 0 1px 12px rgba(0, 0, 0, 0.9);
+  transform: scale(1.02);
+  text-shadow: 0 0 16px rgba(255, 214, 140, 0.4), 0 1px 12px rgba(0, 0, 0, 0.9);
 }
 .poem--en .poem__line { letter-spacing: 0.6px; font-style: italic; }
 
-.cta-row { margin-top: 30px; animation: fade-up 1s 1.5s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.cta-row { margin-top: 20px; animation: fade-up 1s 1.5s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .cta {
   display: inline-block;
   padding: 15px 42px;

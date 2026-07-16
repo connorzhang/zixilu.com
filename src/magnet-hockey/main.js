@@ -1,5 +1,5 @@
 /* ============================================================
-   磁力冰球 · CoolLearn 双语/主题模板
+   磁力冰球 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,20 +8,20 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '磁力冰球 · CoolLearn', back: '返回平台', title: '磁力冰球', tip0: '移动手磁铁，翻转 N/S，用吸力和斥力把冰球送进球门。',
+      doc: '磁力冰球 · ZiXiLu', back: '返回平台', title: '磁力冰球', tip0: '移动手磁铁，翻转 N/S，用吸力和斥力把冰球送进球门。',
       eyebrow: 'G2-3 · 看不见的力', heroTitle: '不许碰球，也能进球！', flip: '翻转磁铁', goggles: '磁场眼镜', gogglesOn: '摘下眼镜', reset: '重来', level: '关卡', time: '用时', flips: '翻面', north: 'N 北极', south: 'S 南极', next: '下一关', goalLabel: '球门', ironLabel: '铁板', woodLabel: '木板', fixedLabel: '固定磁铁', goalTitle: '进球啦！',
       l1: '1 推球入门', l2: '2 绕开雪糕桶', l3: '3 木板也挡不住', l4: '4 铁板偷走磁力', l5: '5 弯道固定磁铁', l6: '6 S 型冰道', l7: '7 限时射门', l8: '8 冠军混合赛',
       start: '手磁铁跟随指针。红 N 对红 N 会斥开，红 N 对蓝 S 会吸近。空格/按钮/双击可翻面。', fieldWow: '哇！磁场眼镜打开了：铁屑沿着看不见的磁力线排队，力现形了！', win: (s, f, star) => `进球！用时 ${s}s，翻面 ${f} 次，${star}`, foul: '哔——贴脸碰球犯规！海豹裁判把球捞回来了。', out: '球飞出界啦！海豹裁判摇摇头，重新开球。', blocked: '铁板会把磁力偷走；木板不会，磁力能隔着它作用。', fixed: '固定磁铁会推/拉冰球，试试借它打弧线球。', timeup: '时间到！别急，重开一次找更短路线。',
     },
     en: {
-      doc: 'Magnet Hockey · CoolLearn', back: 'Back to platform', title: 'Magnet Hockey', tip0: 'Move your hand magnet, flip N/S, pull and push the puck into the goal.',
+      doc: 'Magnet Hockey · ZiXiLu', back: 'Back to platform', title: 'Magnet Hockey', tip0: 'Move your hand magnet, flip N/S, pull and push the puck into the goal.',
       eyebrow: 'G2-3 · Invisible forces', heroTitle: 'Score without touching the puck!', flip: 'Flip magnet', goggles: 'Field goggles', gogglesOn: 'Remove goggles', reset: 'Reset', level: 'Level', time: 'Time', flips: 'Flips', north: 'N north', south: 'S south', next: 'Next level', goalLabel: 'GOAL', ironLabel: 'IRON', woodLabel: 'WOOD', fixedLabel: 'fixed', goalTitle: 'Goal!',
       l1: '1 Push to score', l2: '2 Around cones', l3: '3 Wood cannot stop it', l4: '4 Iron steals magnetism', l5: '5 Fixed-magnet curve', l6: '6 S-curve rink', l7: '7 Timed shot', l8: '8 Champion mix',
       start: 'The hand magnet follows your pointer. Red N repels red N; red N attracts blue S. Space/button/double-tap flips it.', fieldWow: 'Wow! Field goggles on: iron filings line up along invisible magnetic field lines!', win: (s, f, star) => `Goal! ${s}s, ${f} flips, ${star}`, foul: 'Tweet! Too close — touching the puck is a foul. Seal referee resets it.', out: 'The puck flew out! Seal referee shakes its head and drops it back.', blocked: 'Iron steals the magnetic force; wood does not, so the force passes through wood.', fixed: 'Fixed magnets can pull or push the puck. Borrow them for a curve shot.', timeup: 'Time up! Reset and hunt for a shorter route.',
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } } };
   let lang = store.get(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en');
   if (!I18N[lang]) lang = 'zh';

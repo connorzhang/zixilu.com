@@ -39,7 +39,7 @@
   /* ================= 文案 ================= */
   const I18N = {
     zh: {
-      back: '返回平台', title: '数独动物园', doc: '数独动物园 · CoolLearn', langBtn: 'EN',
+      back: '返回平台', title: '数独动物园', doc: '数独动物园 · ZiXiLu', langBtn: 'EN',
       pickLevel: '选一座动物园开始冒险', numberMode: '用数字代替小动物（高手模式）',
       levels: '选关', erase: '擦掉', hint: '魔法提示', check: '侦探眼', newGame: '换一题',
       menuHi: '你好呀！我是园长胖达。小动物们排队等着住进笼舍啦，你来当管理员好不好？',
@@ -65,7 +65,7 @@
       remain: '待入住',
     },
     en: {
-      back: 'Back to platform', title: 'Sudoku Zoo', doc: 'Sudoku Zoo · CoolLearn', langBtn: '中',
+      back: 'Back to platform', title: 'Sudoku Zoo', doc: 'Sudoku Zoo · ZiXiLu', langBtn: '中',
       pickLevel: 'Pick a zoo to start your adventure', numberMode: 'Use numbers instead of animals (pro mode)',
       levels: 'Levels', erase: 'Erase', hint: 'Magic hint', check: 'Detective', newGame: 'New puzzle',
       menuHi: "Hi! I'm Director Panda. The animals are lining up for their pens — will you be our keeper?",
@@ -92,14 +92,14 @@
     },
   };
 
-  let lang = localStorage.getItem('coollearn.lang') || 'zh';
+  let lang = localStorage.getItem('zixilu.lang') || 'zh';
   if (!I18N[lang]) lang = 'zh';
   const t = () => I18N[lang];
   const $ = (s) => document.querySelector(s);
   const pick = (arr) => arr[(Math.random() * arr.length) | 0];
 
   /* ================= 存档 ================= */
-  const SAVE_KEY = 'coollearn.sudokuzoo';
+  const SAVE_KEY = 'zixilu.sudokuzoo';
   const save = (() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; } })();
   save.stars = save.stars || {};
   const persist = () => localStorage.setItem(SAVE_KEY, JSON.stringify(save));
@@ -607,7 +607,7 @@
   /* ================= 事件绑定 ================= */
   $('#langBtn').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('coollearn.lang', lang);
+    localStorage.setItem('zixilu.lang', lang);
     applyLang();
   });
   $('#soundBtn').addEventListener('click', () => {

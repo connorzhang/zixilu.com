@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * CoolLearn build — 编译 src/ 下的课件到 courseware/ 并生成清单
+ * ZiXiLu build — 编译 src/ 下的课件到 courseware/ 并生成清单
  *
  *   src/<id>/{course.json,index.html,*.css,*.js,...}
  *     └─ minify ─▶ courseware/<id>/...  +  courseware/index.json

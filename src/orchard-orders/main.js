@@ -1,5 +1,5 @@
 /* ============================================================
-   🍎 果园订单 · CoolLearn 双语/主题模板
+   🍎 果园订单 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '🍎 果园订单 · CoolLearn',
+      doc: '🍎 果园订单 · ZiXiLu',
       back: '返回平台',
       title: '果园订单',
       tip0: '拖拽田地画一个长方形，看看几行几列正好装满订单。',
@@ -37,7 +37,7 @@
       complete: '果园全通关！图鉴继续收集不同种法吧。',
     },
     en: {
-      doc: '🍎 Orchard Orders · CoolLearn',
+      doc: '🍎 Orchard Orders · ZiXiLu',
       back: 'Back to platform', title: 'Orchard Orders',
       tip0: 'Drag a rectangle on the field. Rows times columns should match the order.',
       orderLabel: 'Today’s order', level: 'Order', coins: 'Orchard coins', found: 'Album',
@@ -66,7 +66,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

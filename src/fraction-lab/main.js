@@ -8,7 +8,7 @@
       title: '分数披萨店',
       brandKicker: 'COOLLEARN · MATH KITCHEN',
       langBtn: 'EN',
-      doc: '分数披萨店 · CoolLearn',
+      doc: '分数披萨店 · ZiXiLu',
       themeToDark: '切换到深色主题',
       themeToLight: '切换到浅色主题',
       introKicker: '今日数学菜单',
@@ -48,7 +48,7 @@
       title: 'Fraction Pizzeria',
       brandKicker: 'COOLLEARN · MATH KITCHEN',
       langBtn: '中',
-      doc: 'Fraction Pizzeria · CoolLearn',
+      doc: 'Fraction Pizzeria · ZiXiLu',
       themeToDark: 'Switch to dark theme',
       themeToLight: 'Switch to light theme',
       introKicker: "TODAY'S MATH MENU",
@@ -85,7 +85,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const $ = (selector) => document.querySelector(selector);
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
   const readStore = (key) => {

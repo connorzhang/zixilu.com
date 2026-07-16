@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>📷 方块摄影棚 · CoolLearn</title>
+  <title>📷 方块摄影棚 · ZiXiLu</title>
   <link rel="stylesheet" href="style.css" />
   <script>
     (() => {
       try {
-        const t = localStorage.getItem('coollearn.theme')
+        const t = localStorage.getItem('zixilu.theme')
           || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = t;
-        const l = localStorage.getItem('coollearn.lang')
+        const l = localStorage.getItem('zixilu.lang')
           || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
         document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
       } catch { }

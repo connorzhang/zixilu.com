@@ -1,5 +1,5 @@
 /* ============================================================
-   排序运动会 · CoolLearn 双语/主题模板
+   排序运动会 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '排序运动会 · CoolLearn', back: '返回平台', title: '排序运动会',
+      doc: '排序运动会 · ZiXiLu', back: '返回平台', title: '排序运动会',
       eyebrow: 'G5-6 · 算法比较实验场', heroTitle: '企鹅排队，只准两两比高矮',
       tip0: '先徒手交换，再让三位算法教练同场赛跑。', modeManual: '徒手排', modeCoach: '教练演示', modeRace: '算法赛跑', modeMega: '100 只极限赛',
       compares: '比较', swaps: '交换', stars: '星星', coach: '教练', bubble: '冒泡', selection: '选择', insertion: '插入', startShape: '队伍', random: '乱序', reverse: '倒序', nearly: '几乎有序', predict: '预测冠军', speed: '速度',
@@ -19,7 +19,7 @@
       podium: '颁奖台', champ: '冠军', reset: '已换一队企鹅，裁判准备好了。', finished: '演示结束：观察比较次数，谁更省力？',
     },
     en: {
-      doc: 'Sorting Olympics · CoolLearn', back: 'Back to platform', title: 'Sorting Olympics',
+      doc: 'Sorting Olympics · ZiXiLu', back: 'Back to platform', title: 'Sorting Olympics',
       eyebrow: 'G5-6 · Algorithm comparison arena', heroTitle: 'Penguins line up by comparing two at a time',
       tip0: 'Sort by hand, then race three algorithm coaches.', modeManual: 'Manual sort', modeCoach: 'Coach demo', modeRace: 'Algorithm race', modeMega: '100 penguin sprint',
       compares: 'Compares', swaps: 'Swaps', stars: 'Stars', coach: 'Coach', bubble: 'Bubble', selection: 'Selection', insertion: 'Insertion', startShape: 'Line-up', random: 'Random', reverse: 'Reverse', nearly: 'Nearly sorted', predict: 'Predict winner', speed: 'Speed',
@@ -31,7 +31,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } } };
   let lang = store.get(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en');
   if (!I18N[lang]) lang = 'zh';

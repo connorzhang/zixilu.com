@@ -1,5 +1,5 @@
 /* ============================================================
-   魔方小达人 · CoolLearn
+   魔方小达人 · ZiXiLu
    —— 玩法胶水层：双语/主题（平台约定）+ 游戏状态机 + 参数面板
    ============================================================ */
 import { createCubeApp } from './cube3d.js';
@@ -9,7 +9,7 @@ import { solveLBL } from './solver.js';
 /* ================= 语言 & 主题 · Language & Theme ================= */
 const I18N = {
   zh: {
-    doc: '🧊 魔方小达人 · CoolLearn',
+    doc: '🧊 魔方小达人 · ZiXiLu',
     back: '返回平台',
     title: '魔方小达人',
     hudTime: '时间', hudMoves: '步数', hudBest: '最佳',
@@ -127,7 +127,7 @@ const I18N = {
     notPrime: '（反转）',
   },
   en: {
-    doc: '🧊 Cube Master · CoolLearn',
+    doc: '🧊 Cube Master · ZiXiLu',
     back: 'Back to platform',
     title: 'Cube Master',
     hudTime: 'Time', hudMoves: 'Moves', hudBest: 'Best',
@@ -247,8 +247,8 @@ const I18N = {
 };
 
 const LS = {
-  lang: 'coollearn.lang', theme: 'coollearn.theme',
-  best: 'coollearn.magic-cube.best', guided: 'coollearn.magic-cube.guided',
+  lang: 'zixilu.lang', theme: 'zixilu.theme',
+  best: 'zixilu.magic-cube.best', guided: 'zixilu.magic-cube.guided',
 };
 const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },

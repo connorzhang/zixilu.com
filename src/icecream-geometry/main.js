@@ -6,7 +6,7 @@ import * as THREE from './vendor/three.module.min.js';
   /* ============================== i18n ============================== */
   const I18N = {
     zh: {
-      doc: '冰淇淋几何 · CoolLearn', back: '返回平台', title: '冰淇淋几何', eyebrow: '六年级 · 圆柱 / 圆锥 / 旋转体',
+      doc: '冰淇淋几何 · ZiXiLu', back: '返回平台', title: '冰淇淋几何', eyebrow: '六年级 · 圆柱 / 圆锥 / 旋转体',
       tip0: '欢迎来到冰淇淋工厂！先把纸片转成立体，再揭开圆锥体积“÷3”的秘密。',
       stationLathe: '🌀 旋转成型机', stationTriple: '🍦 三倍之谜', stationShop: '🏪 营业挑战',
       hintOrbit: '🖐️ 拖动空白处旋转 · 滚轮缩放',
@@ -44,7 +44,7 @@ import * as THREE from './vendor/three.module.min.js';
       idleLathe: '💡 试试点下面的“转起来！”，看纸片变立体', idleTriple: '💡 点“接冰淇淋”，开始解开三倍之谜', idleShop: '💡 用右边的公式算一算，再选答案',
     },
     en: {
-      doc: 'Ice Cream Geometry · CoolLearn', back: 'Back to platform', title: 'Ice Cream Geometry', eyebrow: 'Grade 6 · cylinder / cone / solids of revolution',
+      doc: 'Ice Cream Geometry · ZiXiLu', back: 'Back to platform', title: 'Ice Cream Geometry', eyebrow: 'Grade 6 · cylinder / cone / solids of revolution',
       tip0: 'Welcome to the ice cream factory! Spin paper into solids, then uncover the secret of “÷3” in cone volume.',
       stationLathe: '🌀 Spin shaper', stationTriple: '🍦 Triple mystery', stationShop: '🏪 Shop challenge',
       hintOrbit: '🖐️ Drag empty space to orbit · scroll to zoom',
@@ -83,7 +83,7 @@ import * as THREE from './vendor/three.module.min.js';
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
   let lang = store.get(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en'); if (!I18N[lang]) lang = 'zh';
   let theme = store.get(LS.theme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); if (theme !== 'light' && theme !== 'dark') theme = 'light';

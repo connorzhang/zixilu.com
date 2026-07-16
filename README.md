@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" alt="CoolLearn logo" />
+  <img src="assets/logo.svg" width="96" alt="ZiXiLu logo" />
 </p>
 
-<h1 align="center">酷学 CoolLearn</h1>
+<h1 align="center">自习路 ZiXiLu</h1>
 
 <p align="center">
-  为小学到高中学生打造的互动课件学习乐园<br/>
-  An interactive courseware playground for K12 students
+  为小学到高中学生打造的探索知识的每一步<br/>
+  Every step of exploring knowledge
 </p>
 
 <p align="center">
-  <a href="https://jamiesun.github.io/coollearn/"><b>🚀 在线访问 Live Site</b></a>
+  <a href="https://jamiesun.github.io/zixilu/"><b>🚀 在线访问 Live Site</b></a>
 </p>
 
 ---
@@ -20,7 +20,7 @@
 - **纯静态网站** — 无后端、无框架运行时,GitHub Pages 直接托管
 - **左右分栏主界面** — 学段选择(小学 / 初中 / 高中)+ 年级过滤 + 学科分类(数学 / 物理 / 化学 / 编程 / 科学 / 逻辑,小学自动隐藏物理化学)
 - **课件完全独立** — 每个课件一个目录,自带 HTML/CSS/JS,互不依赖
-- **中英双语** — 主站与全部课件共享语言偏好(`localStorage: coollearn.lang`)
+- **中英双语** — 主站与全部课件共享语言偏好(`localStorage: zixilu.lang`)
 - **深浅主题 + 4 种强调色** — 跟随系统,可手动切换
 - **搜索过滤** — 标题 / 描述 / 标签双语实时搜索(按 `/` 聚焦)
 - **侧栏收拢** — 桌面端窄轨模式,移动端抽屉
@@ -29,7 +29,7 @@
 ## 📁 项目结构
 
 ```
-coollearn/
+zixilu/
 ├── index.html              # 主站入口
 ├── assets/                 # 主站样式/脚本/字体/logo
 ├── src/                    # 课件源码(开发目录)
@@ -93,7 +93,7 @@ npm run preview   # http://localhost:8080
 
 | 课件 | 分类 | 学段 |
 |---|---|---|
-| 🚀 欢迎来到酷学 · 从一盏灯到宇宙(Three.js) | 精选·置顶 | 全部 |
+| 🚀 欢迎来到自习路 · 从一盏灯到宇宙(Three.js) | 精选·置顶 | 全部 |
 | 🍕 分数披萨店 | 数学 | 小学 |
 | ✨ 数字萤火虫 | 数学 | 小学 |
 | 🍎 果园订单 | 数学 | 小学 |

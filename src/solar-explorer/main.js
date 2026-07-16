@@ -4,21 +4,21 @@
 
   const I18N = {
     zh: {
-      back: '返回平台', title: '太阳系漫游', langBtn: 'EN', doc: '太阳系漫游 · CoolLearn',
+      back: '返回平台', title: '太阳系漫游', langBtn: 'EN', doc: '太阳系漫游 · ZiXiLu',
       speed: '时间流速', tapHint: '👆 点一颗行星看看它的秘密',
       fDiameter: '直径', fDist: '离太阳', fYear: '绕一圈',
       au: '天文单位', days: (d) => `${d} 天`, years: (y) => `${y} 地球年`,
       sunDist: '它就是中心！',
     },
     en: {
-      back: 'Back to platform', title: 'Solar System Cruise', langBtn: '中', doc: 'Solar System Cruise · CoolLearn',
+      back: 'Back to platform', title: 'Solar System Cruise', langBtn: '中', doc: 'Solar System Cruise · ZiXiLu',
       speed: 'Time speed', tapHint: '👆 Tap a planet to see its secrets',
       fDiameter: 'Diameter', fDist: 'From the Sun', fYear: 'One orbit',
       au: 'AU', days: (d) => `${d} days`, years: (y) => `${y} Earth years`,
       sunDist: 'It IS the center!',
     },
   };
-  let lang = localStorage.getItem('coollearn.lang') || 'zh';
+  let lang = localStorage.getItem('zixilu.lang') || 'zh';
   if (!I18N[lang]) lang = 'zh';
 
   /* orbit: 相对轨道半径 / size: 相对大小 / period: 地球年 */
@@ -219,7 +219,7 @@
   }
   $('#langBtn').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('coollearn.lang', lang);
+    localStorage.setItem('zixilu.lang', lang);
     applyLang();
   });
 

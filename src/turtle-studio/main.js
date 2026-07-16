@@ -4,7 +4,7 @@
 
   const I18N = {
     zh: {
-      back: '返回平台', title: '海龟画室', langBtn: 'EN', doc: '海龟画室 · CoolLearn',
+      back: '返回平台', title: '海龟画室', langBtn: 'EN', doc: '海龟画室 · ZiXiLu',
       run: '运行', clear: '清空画布', docsTitle: '指令小抄',
       errNum: (w) => `「${w}」后面需要一个数字`,
       errUnknown: (w) => `看不懂的指令：「${w}」`,
@@ -29,7 +29,7 @@
       },
     },
     en: {
-      back: 'Back to platform', title: 'Turtle Studio', langBtn: '中', doc: 'Turtle Studio · CoolLearn',
+      back: 'Back to platform', title: 'Turtle Studio', langBtn: '中', doc: 'Turtle Studio · ZiXiLu',
       run: 'Run', clear: 'Clear canvas', docsTitle: 'Cheat sheet',
       errNum: (w) => `“${w}” needs a number after it`,
       errUnknown: (w) => `Unknown command: “${w}”`,
@@ -54,7 +54,7 @@
       },
     },
   };
-  let lang = localStorage.getItem('coollearn.lang') || 'zh';
+  let lang = localStorage.getItem('zixilu.lang') || 'zh';
   if (!I18N[lang]) lang = 'zh';
 
   const ALIASES = {
@@ -302,7 +302,7 @@
     const prev = I18N[lang];
     const wasExample = Object.values(prev.examples).some(([, code]) => code === $('#code').value);
     lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('coollearn.lang', lang);
+    localStorage.setItem('zixilu.lang', lang);
     applyLang();
     if (wasExample || !$('#code').value.trim()) $('#code').value = Object.values(I18N[lang].examples)[2][1];
   });

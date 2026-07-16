@@ -1,5 +1,5 @@
 /* ============================================================
-   规律毛毛虫 · CoolLearn 双语/主题模板
+   规律毛毛虫 · ZiXiLu 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '规律毛毛虫 · CoolLearn', back: '返回平台', title: '规律毛毛虫', tip0: '看、听、动：选下一个，让毛毛虫长大。',
+      doc: '规律毛毛虫 · ZiXiLu', back: '返回平台', title: '规律毛毛虫', tip0: '看、听、动：选下一个，让毛毛虫长大。',
       eyebrow: '零阅读找规律', demo: '👀 演示', garden: '🦋 蝴蝶园', tray: '果盘', modeTitle: '今日规律', think: '让毛毛虫接龙', reset: '重排', next: '下一关',
       visual: '看颜色/形状排队，问号后面吃哪一个？', sound: '点喇叭听：声音也会排队。候选也能点听。', action: '看毛毛虫表演动作队列，再选下一个动作。', dual: '颜色和形状两条规律同时走。', reverse: '彩蛋：你先摆 4-6 个，毛毛虫试着接龙。',
       yes: '咕噜！规律接上啦。', no: '噗——这口不对，再试试。', fullTitle: '吃饱啦，开始结茧！', fullText: '破茧的翅膀，画满了它刚刚吃过的规律。', gardenTitle: '蝴蝶园', gardenText: (n) => `已经收藏 ${n} 只独一无二的规律蝴蝶。`, reverseGood: '它接上了！这真是一个规律。', reverseBad: '它晕圈了：还看不出 1-3 个一组的重复。',
@@ -16,7 +16,7 @@
       red: '红', yellow: '黄', blue: '蓝', green: '绿', circle: '圆', star: '星', square: '方', jump: '跳', spin: '转', sleep: '趴', drum: '咚', clap: '嚓', bell: '叮', speaker: '喇叭',
     },
     en: {
-      doc: 'Pattern Caterpillar · CoolLearn', back: 'Back to platform', title: 'Pattern Caterpillar', tip0: 'See, hear, move: choose the next one and grow the caterpillar.',
+      doc: 'Pattern Caterpillar · ZiXiLu', back: 'Back to platform', title: 'Pattern Caterpillar', tip0: 'See, hear, move: choose the next one and grow the caterpillar.',
       eyebrow: 'No-reading pattern play', demo: '👀 Demo', garden: '🦋 Garden', tray: 'Fruit tray', modeTitle: 'Today’s pattern', think: 'Let it continue', reset: 'Reset', next: 'Next level',
       visual: 'Watch color / shape queues. What comes after the question mark?', sound: 'Tap speaker: sounds make a queue too. Candidates can be heard.', action: 'Watch the caterpillar act a sequence, then choose the next move.', dual: 'Color and shape patterns run together.', reverse: 'Easter egg: you arrange 4-6 items; the caterpillar tries to continue.',
       yes: 'Gulp! The pattern continues.', no: 'Pff — not that one. Try again.', fullTitle: 'Full belly: cocoon time!', fullText: 'The butterfly wings are painted with every pattern it ate.', gardenTitle: 'Butterfly Garden', gardenText: (n) => `${n} unique pattern butterflies collected.`, reverseGood: 'It continued it! That is a pattern.', reverseBad: 'Dizzy: no 1-3 item repeating unit yet.',
@@ -25,7 +25,7 @@
     },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },
@@ -98,13 +98,13 @@
     { key: 'l11', kind: 'visual', pattern: [{ count: 1 }, { count: 2 }, { count: 3 }], choices: [{ count: 1 }, { count: 2 }, { count: 3 }, { count: 4 }], bites: 9, hint: 'visual' },
     { key: 'l12', kind: 'reverse', pattern: [], choices: [{ color: 'red' }, { color: 'yellow' }, { color: 'blue' }, { color: 'green' }], bites: 6, hint: 'reverse' },
   ];
-  const SAVE_KEY = 'coollearn.caterpillar.butterflies';
+  const SAVE_KEY = 'zixilu.caterpillar.butterflies';
 
   let levelIndex = 0;
   let bites = 0;
   let eaten = [];
   let reverseSeq = [];
-  let soundOn = store.get('coollearn.caterpillar.sound') !== 'off';
+  let soundOn = store.get('zixilu.caterpillar.sound') !== 'off';
   let actx = null;
   let noise = null;
   let scheduler = null;
@@ -343,7 +343,7 @@
       const item = currentChoices[Number(b.dataset.choice)]; chooseItem(item, b);
     });
     $('#demoBtn').addEventListener('pointerdown', playDemo);
-    $('#muteBtn').addEventListener('pointerdown', () => { soundOn = !soundOn; store.set('coollearn.caterpillar.sound', soundOn ? 'on' : 'off'); render(); });
+    $('#muteBtn').addEventListener('pointerdown', () => { soundOn = !soundOn; store.set('zixilu.caterpillar.sound', soundOn ? 'on' : 'off'); render(); });
     $('#gardenBtn').addEventListener('pointerdown', () => { const n = getButterflies().length; $('#modalEmoji').textContent = '🦋'; $('#modalTitle').textContent = t('gardenTitle'); $('#modalText').textContent = t('gardenText')(n); $('#modalBtn').textContent = t('next'); $('#modal').hidden = false; drawButterfly((getButterflies()[0] || {}).items || eaten); });
     $('#levelStrip').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-level]'); if (!b) return; levelIndex = Number(b.dataset.level); bites = 0; eaten = []; reverseSeq = []; render(); });
     $('#thinkBtn').addEventListener('pointerdown', thinkReverse);
