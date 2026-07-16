@@ -30,6 +30,9 @@ jobs:
 
       - name: Build courseware
         run: npm run build
+        env:
+          # 仓库变量优先于 package.json 的 coollearn.analyticsEndpoint；均未设置则不注入埋点
+          COOLLEARN_ANALYTICS_ENDPOINT: ${{ vars.COOLLEARN_ANALYTICS_ENDPOINT }}
 
       - name: Stage site
         run: |

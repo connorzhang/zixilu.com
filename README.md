@@ -57,7 +57,8 @@ zixilu/
   "description": { "zh": "一句话介绍", "en": "One-line intro" },
   "category": "math",
   "levels": ["primary", "junior"],
-  "tags": ["关键词", "keyword"],
+  "grades": ["g4", "g5"],
+  "tags": ["分数", "小数"],
   "icon": "🎓",
   "order": 80
 }
@@ -68,6 +69,8 @@ zixilu/
 | `id` | 与目录名一致 |
 | `category` | `math` `physics` `chemistry` `programming` `science` `logic` `featured` 之一 |
 | `levels` | `primary` `junior` `senior` 的子集 |
+| `grades` | `g1`–`g12` 的数组(可选,年级筛选用) |
+| `tags` | 必须使用 `src/taxonomy.json` 词表中的 canonical 标签 |
 | `icon` | 卡片封面 emoji |
 | `order` | 排序权重(小的在前,可选) |
 | `pinned` | `true` 置顶(全站唯一,已被 welcome 使用,可选) |
@@ -96,6 +99,8 @@ npm run preview   # http://localhost:8080
 | 🚀 欢迎来到自习路 · 从一盏灯到宇宙(Three.js) | 精选·置顶 | 全部 |
 | 🍕 分数披萨店 | 数学 | 小学 |
 | ✨ 数字萤火虫 | 数学 | 小学 |
+| 🚇 百数地铁 | 数学 | 小学 |
+| 🕰️ 时钟小镇 | 数学 | 小学 |
 | 🍎 果园订单 | 数学 | 小学 |
 | 🐹 仓鼠围栏 | 数学 | 小学 |
 | 🔭 数字宇宙(Three.js) | 数学 | 小学·初中 |
@@ -111,7 +116,9 @@ npm run preview   # http://localhost:8080
 | 🍳 机器人早餐 | 编程 | 小学 |
 | 🥁 循环乐队 | 编程 | 小学 |
 | 🦁 如果动物园 | 编程 | 小学 |
+| 🏥 虫虫医院 | 编程 | 小学 |
 | 🐧 排序运动会 | 编程 | 小学·初中 |
+| 📦 神秘盒子 | 科学 | 小学 |
 | 🪐 太阳系漫游 | 科学 | 小学·初中 |
 | ☁️ 云朵工厂 | 科学 | 小学 |
 | 🪩 分子迪斯科 | 科学 | 小学 |
@@ -124,11 +131,23 @@ npm run preview   # http://localhost:8080
 | 🗼 汉诺塔挑战 | 逻辑 | 全部 |
 | 🧩 数独动物园 | 逻辑 | 小学·初中 |
 | 🐛 规律毛毛虫 | 逻辑 | 小学 |
+| 🛸 维恩太空港 | 逻辑 | 小学 |
 | 🕵️ 侦探线索板 | 逻辑 | 小学·初中 |
 | 🦊 狐狸的石子 | 逻辑 | 小学·初中 |
 
 > 新课件请从 [`docs/courseware-template/`](docs/courseware-template/) 双语/主题模板起步;课件规划清单见 [`docs/courseware-plan/`](docs/courseware-plan/)。
 
+## 🧭 计划状态与验收
+
+- 小学课件计划的已完成/未实现状态集中维护在 [`docs/courseware-plan/status.md`](docs/courseware-plan/status.md)。
+- 每次完成规划课件后,必须同步更新状态清单、必要的学科规划文档和本 README 的内置课件列表;Agent 规约见 [`AGENT.md`](AGENT.md)。
+- 当前最低自动校验是 `npm run build`;更完整的交互验收缺口记录在状态清单的验收矩阵中。
+
 ## License
 
-[MIT](LICENSE)
+双许可结构：
+
+- **代码**（构建脚本、主站框架、课件程序逻辑）：[MIT](LICENSE)
+- **课件内容**（教学设计、文案、图形等创作素材）：[CC BY 4.0](LICENSE-CONTENT.md) — 自由使用与传播，惟须署名
+
+> Code is [MIT](LICENSE) licensed. Courseware content (lesson designs, copy, artwork) is licensed under [CC BY 4.0](LICENSE-CONTENT.md) — free to use and share with attribution.

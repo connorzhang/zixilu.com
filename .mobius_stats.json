@@ -1,7 +1,7 @@
 {
-  "total_commands": 4,
-  "original_tokens": 1059,
-  "compressed_tokens": 489,
-  "saved_tokens": 570,
-  "total_time_ms": 14428
+  "total_commands": 6,
+  "original_tokens": 3946,
+  "compressed_tokens": 534,
+  "saved_tokens": 3412,
+  "total_time_ms": 16779
 }

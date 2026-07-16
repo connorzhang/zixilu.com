@@ -23,9 +23,14 @@ src/<id>/           # ✏️ 课件源码 —— 在这里开发
   index.html        #    课件入口(必需)
   *.css / *.js      #    课件资源
 courseware/         # ⛔ 构建产物(minify) + index.json —— 不要手改,由 build 生成
+docs/courseware-plan/status.md # 计划状态清单:已完成/未实现/待对齐
 scripts/build.mjs   # 构建/校验逻辑(分类、学段白名单在此)
 scripts/serve.mjs   # 预览服务器
+scripts/track.js    # 埋点脚本源码,构建时内联注入课件(见 docs/analytics.md)
+scripts/report.mjs  # 行为分析终端报表: npm run report
+cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml 自动部署)
 .github/workflows/deploy.yml  # push main → 自动构建发布 Pages
+.github/workflows/deploy-analytics.yml  # cloudflare/analytics 变更 → 自动部署 Worker
 ```
 
 **关键规则:改课件只改 `src/`,然后 `npm run build` 重新生成 `courseware/`,两者一起提交。**
@@ -44,11 +49,39 @@ scripts/serve.mjs   # 预览服务器
 | `title` / `description` | 必须是 `{ "zh": "...", "en": "..." }` 双语对 |
 | `category` | `featured` `math` `physics` `chemistry` `programming` `science` `logic` 之一 |
 | `levels` | `primary` `junior` `senior` 的非空子集 |
-| `tags` | 数组,中英文关键词都放 |
+| `grades` | 可选,`g1`–`g12` 的数组,年级筛选与搜索用 |
+| `tags` | 数组,必须使用 `src/taxonomy.json` 里的 canonical 标签(中文键);英文与同义词通过词表 aliases 自动展开为搜索关键词 |
 | `icon` | 必填,emoji |
 | `order` | 可选,数字小的在前 |
 | `pinned` | 可选,全站唯一,已被 `welcome` 占用 |
 | `badge` | 可选,`"new"` 显示新品角标 |
+
+## 计划清单维护规约
+
+`docs/courseware-plan/status.md` 是当前计划进度的单一入口,负责区分已完成、未实现和已上线但未对齐规划 ID 的课件。
+
+开始开发前:
+
+- 先阅读 `docs/courseware-plan/status.md` 和对应学科清单 `docs/courseware-plan/<subject>.md`
+- 选择未实现项时,以 `status.md` 的未勾选条目为准
+- 如果发现源码已存在但规划 ID 不一致,不要直接勾选;先放入或更新 `status.md` 的"待对齐"说明
+
+完成一个计划项后,同一轮必须同步:
+
+- 将 `status.md` 中对应条目从未实现移动到已完成,并更新汇总计数
+- 如新增或下线课件,同步更新 `README.md` 的内置课件列表
+- 如课程 ID、玩法、优先级或替代关系变了,同步更新对应 `docs/courseware-plan/<subject>.md`
+- 运行 `npm run build`,并提交 `src/` 与重新生成的 `courseware/`
+
+验收矩阵硬性规定:
+
+1. 每个一级功能至少有一条 Happy Path E2E
+2. 每个高风险功能至少覆盖一条失败路径
+3. 每个涉及权限的功能至少验证两种角色
+4. 每个会修改系统状态的操作至少验证一次失败后的恢复或回滚
+5. 每次新增一级业务功能,必须同步新增对应 E2E 并更新 `docs/courseware-plan/status.md` 的验收矩阵
+
+当前仓库尚无 E2E 测试框架;因此未覆盖项必须在验收矩阵中保留为"缺口",不得写成已验证。若本轮无法补齐 E2E,提交说明要明确该验证缺口仍存在。
 
 ## 课件编写约定
 
@@ -57,6 +90,7 @@ scripts/serve.mjs   # 预览服务器
 - **中英双语**:界面文案提供 zh/en,读写 `localStorage: zixilu.lang` 与主站同步语言偏好
 - **主题适配**:遵循深浅主题;主站配色变量见 `assets/css/app.css`
 - **面向 K12**:交互直观、文案友好,适合小学到高中学生;质量底线见下方「质量规约」
+- **行为埋点(可选)**:埋点脚本由构建注入,课件可用可选链调用 `window.cool?.stage('level2')` 汇报阶段、`window.cool?.track('flip')` 汇报核心动作(未注入埋点时自然空操作);给"孩子做了什么"起名而非"点了哪个按钮",每课件 5~10 个即可,详见 `docs/analytics.md`
 
 ## 质量规约(每个课件必须达标)
 
@@ -115,6 +149,7 @@ scripts/serve.mjs   # 预览服务器
 - [ ] 拖拽跟手平滑:指针捕获、有反馈、有吸附/归位,触屏可用(`touch-action: none`)
 - [ ] 首次引导 + 操作反馈 + 卡住轻提示齐备,不遮挡玩法区
 - [ ] 深浅主题切换即时生效(含 Canvas/three.js 重绘),无硬编码颜色
+- [ ] 若完成或新增计划项,已同步更新 `docs/courseware-plan/status.md`、必要的学科规划文档和 README
 
 ## 部署
 

@@ -4,9 +4,13 @@
   "private": true,
   "description": "自习路 ZiXiLu — K12 探索知识的每一步 / Every step of exploring knowledge",
   "type": "module",
+  "coollearn": {
+    "analyticsEndpoint": ""
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
+    "report": "node scripts/report.mjs",
     "vendor": "cp node_modules/three/build/three.module.min.js src/welcome/vendor/three.module.min.js"
   },
   "license": "MIT",

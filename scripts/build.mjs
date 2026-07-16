@@ -4,9 +4,14 @@
  *
  *   src/<id>/{course.json,index.html,*.css,*.js,...}
  *     └─ minify ─▶ courseware/<id>/...  +  courseware/index.json
+ *
+ * 埋点注入：配置了 analytics endpoint 时（env COOLLEARN_ANALYTICS_ENDPOINT
+ * 或 package.json 的 coollearn.analyticsEndpoint），把 scripts/track.js 压缩后
+ * 内联进每个课件的 index.html（详见 docs/analytics.md）；未配置则跳过。
  */
 import { transform } from 'esbuild';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,11 +21,26 @@ const OUT = path.join(ROOT, 'courseware');
 
 const CATEGORIES = ['featured', 'math', 'physics', 'chemistry', 'programming', 'science', 'logic'];
 const LEVELS = ['primary', 'junior', 'senior'];
+const GRADE_RE = /^g([1-9]|1[0-2])$/;
 
 const fail = (msg) => { console.error(`\x1b[31m✗ ${msg}\x1b[0m`); process.exitCode = 1; };
 const ok = (msg) => console.log(`\x1b[32m✓\x1b[0m ${msg}`);
 
-function validate(id, meta) {
+async function loadTaxonomy() {
+  const { tags } = JSON.parse(await readFile(path.join(SRC, 'taxonomy.json'), 'utf8'));
+  const seen = new Map();
+  for (const [canonical, def] of Object.entries(tags)) {
+    for (const a of [canonical, ...(def.aliases || [])]) {
+      const key = a.toLowerCase();
+      if (seen.has(key) && seen.get(key) !== canonical)
+        fail(`taxonomy: 别名 "${a}" 同时属于 "${seen.get(key)}" 和 "${canonical}"`);
+      seen.set(key, canonical);
+    }
+  }
+  return tags;
+}
+
+function validate(id, meta, taxonomy) {
   const errs = [];
   const isPair = (v) => v && typeof v.zh === 'string' && v.zh && typeof v.en === 'string' && v.en;
   if (meta.id !== id) errs.push(`id "${meta.id}" 与目录名 "${id}" 不一致`);
@@ -30,6 +50,9 @@ function validate(id, meta) {
   if (!Array.isArray(meta.levels) || !meta.levels.length || meta.levels.some((l) => !LEVELS.includes(l)))
     errs.push(`levels 必须是 ${LEVELS.join('|')} 的非空子集`);
   if (!Array.isArray(meta.tags)) errs.push('tags 必须是数组');
+  else meta.tags.forEach((t) => { if (!taxonomy[t]) errs.push(`标签 "${t}" 不在 src/taxonomy.json 词表中`); });
+  if (meta.grades !== undefined && (!Array.isArray(meta.grades) || meta.grades.some((g) => !GRADE_RE.test(g))))
+    errs.push('grades 必须是 g1–g12 的数组');
   if (typeof meta.icon !== 'string' || !meta.icon) errs.push('icon 必填 (emoji)');
   return errs;
 }
@@ -42,7 +65,27 @@ async function* walk(dir) {
   }
 }
 
-async function buildCourse(id) {
+async function loadTracker() {
+  const endpoint = process.env.COOLLEARN_ANALYTICS_ENDPOINT ||
+    JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8')).coollearn?.analyticsEndpoint || '';
+  if (!endpoint) return '';
+  const src = await readFile(path.join(ROOT, 'scripts', 'track.js'), 'utf8');
+  const { code } = await transform(src, { loader: 'js', minify: true, charset: 'utf8' });
+  return code.replaceAll('__ANALYTICS_ENDPOINT__', () => endpoint);
+}
+
+/* 注入到每个课件页 <head>：favicon + 「返回星图」悬浮按钮（仅从星图进入时显示） */
+const FAVICON_TAG = '<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">';
+const STARMAP_BACK_TAG = `<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('coollearn.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='coollearn-starmap-back';a.title=zh?'\\u8fd4\\u56de\\u661f\\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>`;
+
+function injectHead(html, tags) {
+  const block = tags.join('\n');
+  if (html.includes('</head>')) return html.replace('</head>', () => `${block}\n</head>`);
+  if (html.includes('</body>')) return html.replace('</body>', () => `${block}\n</body>`);
+  return html + block;
+}
+
+async function buildCourse(id, tracker) {
   const srcDir = path.join(SRC, id);
   const outDir = path.join(OUT, id);
   let saved = 0, total = 0;
@@ -53,7 +96,16 @@ async function buildCourse(id) {
     await mkdir(path.dirname(dest), { recursive: true });
     const ext = path.extname(file);
     const minifiable = (ext === '.js' || ext === '.mjs' || ext === '.css') && !file.endsWith('.min.js') && !file.endsWith('.min.css');
-    if (minifiable) {
+    if (rel === 'index.html') {
+      const html = await readFile(file, 'utf8');
+      const tags = [];
+      if (!/<link[^>]+rel=["'][^"']*icon/i.test(html)) tags.push(FAVICON_TAG);
+      tags.push(STARMAP_BACK_TAG);
+      if (tracker) tags.push(`<script>${tracker.replaceAll('__COURSE_ID__', () => id)}</script>`);
+      const out = injectHead(html, tags);
+      await writeFile(dest, out);
+      total += Buffer.byteLength(out);
+    } else if (minifiable) {
       const code = await readFile(file, 'utf8');
       const { code: min } = await transform(code, {
         loader: ext === '.css' ? 'css' : 'js',
@@ -72,6 +124,7 @@ async function buildCourse(id) {
 }
 
 async function main() {
+  const taxonomy = await loadTaxonomy();
   const dirs = (await readdir(SRC, { withFileTypes: true }))
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
@@ -87,7 +140,7 @@ async function main() {
       console.log(`\x1b[33m∅ src/${id}: 无 course.json，跳过\x1b[0m`);
       continue;
     }
-    const errs = validate(id, meta);
+    const errs = validate(id, meta, taxonomy);
     if (seen.has(meta.id)) errs.push(`id "${meta.id}" 重复`);
     if (errs.length) { errs.forEach((e) => fail(`src/${id}: ${e}`)); continue; }
     seen.add(meta.id);
@@ -104,17 +157,50 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
 
+  const tracker = await loadTracker();
+  console.log(tracker
+    ? `\x1b[32m✓\x1b[0m analytics 埋点已启用（${(tracker.length / 1024).toFixed(1)} KB 内联注入）`
+    : '\x1b[33m∅ analytics 未配置 endpoint，跳过埋点注入\x1b[0m');
+
   for (const c of courses) {
-    const { total, saved } = await buildCourse(c.id);
+    const { total, saved } = await buildCourse(c.id, tracker);
     ok(`courseware/${c.id}  ${(total / 1024).toFixed(1)} KB（压缩节省 ${(saved / 1024).toFixed(1)} KB）`);
   }
 
+  const usedTags = [...new Set(courses.flatMap((c) => c.tags))].sort();
   const manifest = {
     generatedAt: new Date().toISOString(),
-    courses: courses.map((c) => ({ ...c, path: `courseware/${c.id}/index.html` })),
+    /* 使用中的受控标签元数据（英文名 + 类型），供界面与星图使用 */
+    tags: Object.fromEntries(usedTags.map((t) => [t, { en: taxonomy[t].en, kind: taxonomy[t].kind }])),
+    courses: courses.map((c) => ({
+      ...c,
+      /* 词表别名展开为搜索关键词，让 "fraction"、"等值分数" 等仍可搜到 */
+      keywords: [...new Set(c.tags.flatMap((t) => [taxonomy[t].en, ...(taxonomy[t].aliases || [])]))],
+      path: `courseware/${c.id}/index.html`,
+    })),
   };
   await writeFile(path.join(OUT, 'index.json'), JSON.stringify(manifest, null, 2) + '\n');
   ok(`courseware/index.json  共 ${courses.length} 个课件`);
+
+  await bustAssets();
+}
+
+/**
+ * Cache-busting：按内容 hash 重写根 index.html 的资源引用（?v=xxxxxxxx）。
+ * CDN/浏览器可能缓存旧 CSS/JS 数小时，改版后 HTML 与资源版本撕裂会导致布局错乱；
+ * 内容指纹保证引用变则必然拉新文件。幂等：重复构建产出一致。
+ */
+async function bustAssets() {
+  const page = path.join(ROOT, 'index.html');
+  let html = await readFile(page, 'utf8');
+  const before = html;
+  for (const asset of ['assets/css/app.css', 'assets/js/app.js', 'assets/js/starmap.js']) {
+    const v = createHash('md5').update(await readFile(path.join(ROOT, asset))).digest('hex').slice(0, 8);
+    html = html.replaceAll(new RegExp(`${asset.replaceAll('/', '\\/')}(\\?v=[0-9a-f]+)?`, 'g'), () => `${asset}?v=${v}`);
+    if (!html.includes(`${asset}?v=${v}`)) fail(`index.html 未找到对 ${asset} 的引用，cache-busting 失效`);
+  }
+  if (html !== before) await writeFile(page, html);
+  ok('index.html 资源引用已注入内容指纹（cache-busting）');
 }
 
 main().catch((e) => { fail(e.message); process.exit(1); });

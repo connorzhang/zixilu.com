@@ -32,6 +32,7 @@ npm run build   # 必须通过（退出码 0）
 | 触屏 | 交互用 Pointer Events（`pointerdown/move/up`），画布加 `touch-action: none` |
 | 独立性 | 只用相对路径；第三方库放本课件 `vendor/`（three.js 参考 `src/welcome/vendor/`），禁止 CDN |
 | 音频 | WebAudio 必须在首次用户手势里 `resume()`；提供静音开关是加分项 |
+| 埋点（可选） | 关键阶段调 `window.cool?.stage('level2')`、核心动作调 `window.cool?.track('flip')`（埋点由构建注入，务必用可选链，未注入时自然空操作）；详见 `docs/analytics.md` |
 
 ## three.js 课件补充
 

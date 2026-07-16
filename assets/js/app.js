@@ -73,6 +73,7 @@
       searchPh: '搜索课件：分数、单摆、编程……',
       heroTitle: '嗨，小小探索家！',
       tipTheme: '切换深浅主题',
+      tipStarmap: '知识星图 · 换个方式探索',
       tipLang: 'Switch to English',
       tipCollapse: '收起 / 展开侧栏',
       emptyTitle: '没有找到匹配的课件',
@@ -106,6 +107,7 @@
       searchPh: 'Search: fractions, pendulum, coding…',
       heroTitle: 'Hey, little explorer!',
       tipTheme: 'Toggle light / dark theme',
+      tipStarmap: 'Knowledge star map · explore differently',
       tipLang: '切换到中文',
       tipCollapse: 'Collapse / expand sidebar',
       emptyTitle: 'No courseware found',
@@ -139,8 +141,8 @@
     accent: localStorage.getItem(LS.accent) || 'candy',
     level: params.get('level') || localStorage.getItem(LS.level) || 'primary',
     grade: params.get('grade') || localStorage.getItem(LS.grade) || 'all',
-    cat: params.get('cat') || 'all',
-    q: params.get('q') || '',
+    cat: params.get('cat') || sessionStorage.getItem('coollearn.cat') || 'all',
+    q: params.get('q') ?? sessionStorage.getItem('coollearn.q') ?? '',
     courses: [],
   };
   if (!LEVELS.includes(state.level)) state.level = 'primary';
@@ -183,6 +185,8 @@
     localStorage.setItem(LS.accent, state.accent);
     localStorage.setItem(LS.level, state.level);
     localStorage.setItem(LS.grade, state.grade);
+    sessionStorage.setItem('coollearn.cat', state.cat);
+    sessionStorage.setItem('coollearn.q', state.q);
     const p = new URLSearchParams();
     if (state.level !== 'primary') p.set('level', state.level);
     if (state.grade !== 'all') p.set('grade', state.grade);
@@ -324,7 +328,7 @@
     if (!q) return true;
     const hay = [
       c.title?.zh, c.title?.en, c.description?.zh, c.description?.en,
-      ...(c.tags || []), t().cats[c.category] || c.category,
+      ...(c.tags || []), ...(c.keywords || []), t().cats[c.category] || c.category,
       ...Array.from(courseGrades(c)).flatMap((g) => [I18N.zh.grades[g], I18N.en.grades[g], g]),
     ].join(' ').toLowerCase();
     return q.toLowerCase().trim().split(/\s+/).every((w) => hay.includes(w));
@@ -463,7 +467,7 @@
   el.search.value = state.q;
   applyChrome();
 
-  fetch('courseware/index.json')
+  fetch('courseware/index.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((m) => { state.courses = m.courses || []; update(); })
     .catch(() => {

@@ -240,6 +240,11 @@
     preview = null; planted = []; lastFact = null; patience = 100;
     clearInterval(timer);
     timer = setInterval(() => { patience = Math.max(14, patience - 0.7); els.patienceBar.style.width = `${patience}%`; }, 1000);
+    /* 切换到下一张订单时，清掉上一单遗留的提示文案（如“六八48！”），恢复默认操作提示 */
+    clearTimeout(show.timer);
+    els.tip.textContent = t('tip0');
+    els.toast.hidden = true;
+    els.toast.classList.remove('magic');
     render(); renderCells();
   }
   function plant() {
