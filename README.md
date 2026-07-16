@@ -145,4 +145,9 @@ npm run preview   # http://localhost:8080
 
 ## License
 
-[MIT](LICENSE)
+双许可结构：
+
+- **代码**（构建脚本、主站框架、课件程序逻辑）：[MIT](LICENSE)
+- **课件内容**（教学设计、文案、图形等创作素材）：[CC BY 4.0](LICENSE-CONTENT.md) — 自由使用与传播，惟须署名
+
+> Code is [MIT](LICENSE) licensed. Courseware content (lesson designs, copy, artwork) is licensed under [CC BY 4.0](LICENSE-CONTENT.md) — free to use and share with attribution.
