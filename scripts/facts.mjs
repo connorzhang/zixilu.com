@@ -34,7 +34,7 @@ function collectEntries(lines, prefix, errors) {
 
 export function validateFactsDocument(id, document) {
   const errors = [];
-  if (!document.startsWith(`# ${id} 知识断言\n`)) {
+  if (!document.startsWith(`# ${id} 知识断言\n`) && !document.startsWith(`# ${id} 知识断言\r\n`)) {
     errors.push(`标题必须是 "# ${id} 知识断言"`);
   }
 
