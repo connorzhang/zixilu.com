@@ -34,9 +34,9 @@ const STAGE_META = [
 
 const I18N = {
   zh: {
-    docTitle: '欢迎来到自习路 · 从一盏灯到宇宙',
+    docTitle: '欢迎来到自习路 · 紫犀鹿陪你探索知识的每一步',
     back: '返回平台',
-    kicker: '探索知识的每一步',
+    kicker: '紫犀鹿陪你，探索知识的每一步',
     title: '自习路',
     cta: '进入课程乐园 →',
     credit: '为 6–18 岁的好奇心而造',

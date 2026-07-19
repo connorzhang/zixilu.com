@@ -66,7 +66,7 @@
     zh: {
       siteName: '自习路',
       siteSub: '探索知识的每一步',
-      docTitle: '自习路 ZiXiLu · 探索知识的每一步',
+      docTitle: '自习路 ZiXiLu · 紫犀鹿陪你探索知识的每一步',
       secLevel: '学段',
       secGrade: '年级',
       secCats: '分类',
