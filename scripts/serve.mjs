@@ -12,6 +12,7 @@ const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
   '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
 };
@@ -24,4 +25,4 @@ createServer((req, res) => {
   if (!existsSync(file)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('404 Not Found'); return; }
   res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
   createReadStream(file).pipe(res);
-}).listen(PORT, () => console.log(`▶ ZiXiLu 预览: http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`▶ KidsLab 预览: http://localhost:${PORT}`));

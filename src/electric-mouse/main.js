@@ -1,5 +1,5 @@
 /* ============================================================
-   🐭 电工鼠小镇 · ZiXiLu 双语/主题模板
+   🐭 电工鼠小镇 · KidsLab 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '🐭 电工鼠小镇 · ZiXiLu',
+      doc: '🐭 电工鼠小镇 · KidsLab',
       back: '返回平台',
       title: '电工鼠小镇',
       eyebrow: '科学课件 · 电路侦探任务',
@@ -68,7 +68,7 @@
       /* ✏️ 静态文案 key…；动态文案用函数：score: (n) => `得分 ${n}` */
     },
     en: {
-      doc: '🐭 Electric Mouse Town · ZiXiLu',
+      doc: '🐭 Electric Mouse Town · KidsLab',
       back: 'Back to platform',
       title: 'Electric Mouse Town',
       eyebrow: 'Science courseware · Circuit detective missions',
@@ -128,7 +128,7 @@
     },
   };
 
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

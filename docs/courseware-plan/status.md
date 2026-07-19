@@ -1,12 +1,12 @@
-# CoolLearn 计划状态清单
+# KidsLab 计划状态清单
 
-最后核验：2026-07-16
+最后核验：2026-07-19
 
 事实来源：`src/*/course.json`、`docs/courseware-plan/*.md`、`README.md`、`AGENT.md`。本文件负责回答“哪些已完成、哪些未实现、后续 Agent 完成计划后要更新哪里”。
 
 ## 项目概述
 
-CoolLearn 是纯静态 K12 互动课件平台。主站从 `courseware/index.json` 读取课件清单，提供学段、年级、分类、搜索、双语、主题和强调色过滤；每个课件在 `src/<id>/` 下独立开发，再由 `npm run build` 生成 `courseware/<id>/`。
+KidsLab 是纯静态 K12 互动课件平台。主站从 `courseware/index.json` 读取课件清单，提供学段、年级、分类、搜索、双语、主题和强调色过滤；每个课件在 `src/<id>/` 下独立开发，再由 `npm run build` 生成 `courseware/<id>/`。
 
 ```text
 src/<id>/course.json + html/css/js
@@ -23,7 +23,7 @@ index.html + assets/js/app.js 静态展示
 
 ## 项目画像（目标状态）
 
-CoolLearn 应该是一组孩子打开就想玩的交互课件，而不是题库或文档站。每个课件都要把知识点做进玩法机制里，30 秒内能上手，并在移动端、桌面端、深浅主题和中英双语下保持可用。
+KidsLab 应该是一组孩子打开就想玩的交互课件，而不是题库或文档站。每个课件都要把知识点做进玩法机制里，30 秒内能上手，并在移动端、桌面端、深浅主题和中英双语下保持可用。
 
 当“快速上新”和“儿童可玩质量”冲突时，优先保证知识正确、交互不卡死、文字可读和核心玩法闭环；宁可少做一个功能，也不要上线一个会教错或无法完成的课件。
 
@@ -31,14 +31,14 @@ CoolLearn 应该是一组孩子打开就想玩的交互课件，而不是题库�
 
 - 主站课程浏览：`index.html`、`assets/js/app.js` 支持学段、年级、分类、搜索、双语、主题、强调色与置顶课件。
 - 静态构建发布：`scripts/build.mjs` 校验 `course.json`、压缩资源、生成 `courseware/index.json`；GitHub Pages workflow 在 `main` 推送后构建发布。
-- 课件源码库：当前 `src/` 下有 40 个课件目录，其中小学规划内按 ID 直接完成 34 个。
+- 课件源码库：当前 `src/` 下有 43 个课件目录，其中小学规划内按 ID 直接完成 37 个。
 - 小学课件规划：`docs/courseware-plan/` 覆盖数学、编程、逻辑、科学 84 个小学目标课件。
 - 课件模板：`docs/courseware-template/` 提供双语、主题、静态独立课件起点。
 - 行为分析：`docs/analytics.md`、`scripts/track.js`、`cloudflare/analytics/` 提供可选埋点链路。
 
 ## 非目标（铁律）
 
-- 不把 CoolLearn 改成需要后端登录、数据库或服务端渲染的系统。
+- 不把 KidsLab 改成需要后端登录、数据库或服务端渲染的系统。
 - 不让课件依赖其他课件目录、主站运行时或 CDN；课件必须能作为独立静态目录工作。
 - 不手工修改 `courseware/` 作为源码；任何课件变更都应先改 `src/`，再运行构建生成产物。
 - 不用“已经写了代码”替代完成判定；只有源码、构建产物、构建校验和本清单同步完成，才可勾选。
@@ -66,11 +66,11 @@ Agent 每次完成计划项后必须同步更新：
 
 | 学科 | 目标数 | 已完成（按规划 ID） | 未实现 | 备注 |
 | --- | ---: | ---: | ---: | --- |
-| 数学 | 32 | 12 | 20 | P0 已完成 |
-| 编程 | 15 | 6 | 9 | P0 已完成 |
+| 数学 | 32 | 14 | 18 | P0 已完成 |
+| 编程 | 15 | 7 | 8 | P0 已完成 |
 | 逻辑 | 15 | 6 | 9 | P0 已完成；`magic-cube` 为规划外补充 |
 | 科学 | 22 | 10 | 12 | `plant-lab` 可能对应 `plant-xray`，但 ID/标题未对齐 |
-| 合计 | 84 | 34 | 50 | 另有 6 个规划外已上线课件 |
+| 合计 | 84 | 37 | 47 | 另有 6 个规划外已上线课件 |
 
 ## 已完成（规划内）
 
@@ -80,6 +80,7 @@ Agent 每次完成计划项后必须同步更新：
 - [x] 数字萤火虫 `number-fireflies`
 - [x] 百数地铁 `hundred-metro`
 - [x] 时钟小镇 `clock-town`
+- [x] 进位工厂 `carry-factory`
 - [x] 立体影子剧场 `shadow-theater`
 - [x] 果园订单 `orchard-orders`
 - [x] 方块摄影棚 `voxel-studio`
@@ -88,6 +89,7 @@ Agent 每次完成计划项后必须同步更新：
 - [x] 体积水族馆 `volume-aquarium`
 - [x] 滚轮乐园 `rolling-park`
 - [x] 冰淇淋几何 `icecream-geometry`
+- [x] 格子大厦 `grid-tower`
 
 ### 编程
 
@@ -97,6 +99,7 @@ Agent 每次完成计划项后必须同步更新：
 - [x] 如果动物园 `iffy-zoo`
 - [x] 排序运动会 `sort-olympics`
 - [x] 虫虫医院 `bug-hospital`
+- [x] 巫师的罐子 `wizard-jars`
 
 ### 逻辑
 
@@ -124,10 +127,8 @@ Agent 每次完成计划项后必须同步更新：
 
 ### 数学
 
-- [ ] 进位工厂 `carry-factory`
 - [ ] 搭配衣橱 `combo-closet`
 - [ ] 找零售货机 `change-vending`
-- [ ] 格子大厦 `grid-tower`
 - [ ] 角度高尔夫 `angle-golf`
 - [ ] 墨迹怪物 `inkblot-monsters`
 - [ ] 分数节拍屋 `fraction-beats`
@@ -147,7 +148,6 @@ Agent 每次完成计划项后必须同步更新：
 
 ### 编程
 
-- [ ] 巫师的罐子 `wizard-jars`
 - [ ] 惊喜鬼屋 `haunted-events`
 - [ ] 函数厨房 `function-kitchen`
 - [ ] 二进制灯塔 `binary-lighthouse`
@@ -190,7 +190,7 @@ Agent 每次完成计划项后必须同步更新：
 
 | 课件 | 分类 | 学段 | 处理建议 |
 | --- | --- | --- | --- |
-| `welcome` 欢迎来到酷学 · 从一盏灯到宇宙 | featured | primary/junior/senior | 保持置顶，不计入小学学科规划 |
+| `welcome` 欢迎来到KidsLab · 从一盏灯到宇宙 | featured | primary/junior/senior | 保持置顶，不计入小学学科规划 |
 | `plant-lab` 植物生长实验室 | science | primary/junior | 核验是否替代 `plant-xray`；确认后统一 ID/规划文案 |
 | `magic-cube` 魔方小达人 | logic | primary/junior/senior | 作为逻辑扩展课件，若纳入规划需补条目 |
 | `function-grapher` 函数变形记 | math | junior/senior | 初高中扩展，不计入小学规划 |
@@ -225,13 +225,14 @@ Agent 每次完成计划项后必须同步更新：
 4. 每个会修改系统状态的操作至少验证一次失败后的恢复或回滚。
 5. 每次新增一级业务功能，必须同步新增对应的 E2E 并更新本矩阵。
 
-当前仓库尚无 E2E 测试框架，因此矩阵先如实记录缺口。缺口不得被解释为“已验证”；后续新增一级业务功能时，应优先补齐对应 E2E，无法补齐时必须在本矩阵和提交说明中明确保留缺口。
+当前 smoke 层已覆盖主站搜索/分类筛选与全部清单课件的加载验收（`tests/e2e/smoke.spec.js`），新增一级业务功能时应继续补齐对应 E2E；无法补齐时必须在本矩阵和提交说明中明确保留缺口，缺口不得被解释为“已验证”。
 
 | 一级功能 | 风险级别 | Happy Path E2E | 失败路径 | 权限角色覆盖 | 失败恢复/回滚 | 证据（测试路径/用例） |
 | --- | --- | --- | --- | --- | --- | --- |
 | 主站浏览与筛选 | 中 | 缺口 | 缺口 | 不适用：纯静态无角色 | 不适用：只读 UI | `assets/js/app.js`；需补 E2E 覆盖学段/年级/分类/搜索 |
 | 课件构建与 manifest 生成 | 中 | 部分：`npm run build` | 部分：`scripts/build.mjs` 校验非法 `course.json` | 不适用：本地构建无角色 | 部分：构建失败不应写入错误 manifest，需补回归验证 | `scripts/build.mjs`、`.github/workflows/deploy.yml` |
-| 单个课件核心玩法 | 中 | 缺口 | 缺口 | 不适用：纯静态无角色 | 缺口：重开/撤销/错误操作需逐课件确认 | `AGENT.md` 提交前自检；需补每课件 E2E 或交互烟测 |
+| PWA 壳与课件离线缓存 | 高 | 已覆盖：manifest 合法性 + SW 激活预缓存 + cache-on-visit 角标 | 已覆盖：杀死服务器后离线回放已玩课件与主站壳 | 不适用：纯静态无角色 | 已覆盖：断网时 SW 缓存兜底，联网 network-first 自动恢复最新内容 | `tests/e2e/pwa.spec.js` |
+| 单个课件核心玩法 | 中 | 部分：格子大厦与巫师的罐子三关完整闭环 | 部分：两课件均覆盖错误选择后原地重试 | 不适用：纯静态无角色 | 部分：两课件支持重开与错误恢复，其余课件需逐项确认 | `tests/e2e/grid-tower.spec.js`、`tests/e2e/wizard-jars.spec.js`；`AGENT.md` 提交前自检；其余课件需补 E2E 或交互烟测 |
 | 双语、主题、移动端适配 | 中 | 缺口 | 缺口 | 不适用：纯静态无角色 | 不适用：偏好写入 localStorage，无远端状态 | `AGENT.md` 质量规约；需补 1280x800 与 375x667 验收证据 |
 | 行为分析埋点 | 中 | 缺口 | 缺口 | 不适用：无用户身份 | 缺口：endpoint 缺失时应空操作 | `docs/analytics.md`、`scripts/track.js`、`cloudflare/analytics/` |
 | GitHub Pages 发布 | 中 | 部分：workflow 运行 `npm run build` | 缺口 | 不适用：GitHub Actions 权限由仓库配置控制 | 缺口：发布失败回滚依赖 Pages 历史版本 | `.github/workflows/deploy.yml` |

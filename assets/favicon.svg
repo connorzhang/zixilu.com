@@ -1,64 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ZiXiLu logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="KidsLab logo">
   <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f3e8ff"/>
-      <stop offset="1" stop-color="#e0b1cb"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B2650"/>
+      <stop offset="1" stop-color="#141126"/>
     </linearGradient>
-    
-    <!-- Rhino-Deer Skin Gradient -->
-    <linearGradient id="deerSkin" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#c77dff"/>
-      <stop offset="1" stop-color="#9d4edd"/>
+    <linearGradient id="c" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="0.5" stop-color="#FF5D8F"/>
+      <stop offset="1" stop-color="#4CC9F0"/>
     </linearGradient>
-    
-    <!-- Rhino Horn Gradient -->
-    <linearGradient id="hornGrad" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#ffb5a7"/>
-      <stop offset="1" stop-color="#f8edeb"/>
-    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#FFD166" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFD166" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-
-  <!-- Base Rounded Rectangle Background -->
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bgGrad)"/>
-  <rect x="7" y="7" width="114" height="114" rx="27" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
-
-  <!-- Deer Ears -->
-  <path d="M 28 50 C 10 35, 18 20, 38 35 Z" fill="#9d4edd" />
-  <path d="M 100 50 C 118 35, 110 20, 90 35 Z" fill="#9d4edd" />
-  
-  <!-- Ear inner pinkish -->
-  <path d="M 30 46 C 18 36, 24 28, 36 36 Z" fill="#ffb5a7" />
-  <path d="M 98 46 C 110 36, 104 28, 92 36 Z" fill="#ffb5a7" />
-
-  <!-- Rhino Horn -->
-  <path d="M 64 22 C 58 35, 58 45, 64 45 C 70 45, 70 35, 64 22 Z" fill="url(#hornGrad)" />
-  
-  <!-- Head/Face -->
-  <path d="M 35 48 C 35 30, 93 30, 93 48 C 93 85, 75 105, 64 105 C 53 105, 35 85, 35 48 Z" fill="url(#deerSkin)" />
-  
-  <!-- Blush -->
-  <ellipse cx="46" cy="68" rx="7" ry="4" fill="#ffb5a7" opacity="0.6"/>
-  <ellipse cx="82" cy="68" rx="7" ry="4" fill="#ffb5a7" opacity="0.6"/>
-
-  <!-- Eyes -->
-  <circle cx="50" cy="58" r="5" fill="#3c096c" />
-  <circle cx="78" cy="58" r="5" fill="#3c096c" />
-  
-  <!-- Eye Sparkles -->
-  <circle cx="51" cy="56" r="2" fill="#ffffff" />
-  <circle cx="79" cy="56" r="2" fill="#ffffff" />
-
-  <!-- Snout Area -->
-  <path d="M 52 82 C 52 75, 76 75, 76 82 C 76 92, 52 92, 52 82 Z" fill="#e0b1cb" />
-  
-  <!-- Nose -->
-  <ellipse cx="64" cy="80" rx="5" ry="3" fill="#3c096c" />
-  
-  <!-- Mouth (Smile) -->
-  <path d="M 60 85 Q 64 88 68 85" fill="none" stroke="#3c096c" stroke-width="2" stroke-linecap="round" />
-
-  <!-- Star Sparkles for K12 Vibe -->
-  <path d="M22 24 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 z" fill="#FFD166" />
-  <path d="M102 85 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#4CC9F0" />
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
+  <rect x="7" y="7" width="114" height="114" rx="27" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2"/>
+  <ellipse cx="64" cy="64" rx="52" ry="18" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="3.5" stroke-dasharray="1 8" stroke-linecap="round" transform="rotate(-25 64 64)"/>
+  <path d="M 90 42.1 A 34 34 0 1 0 90 85.9" fill="none" stroke="url(#c)" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="108.6" cy="53.1" r="15" fill="url(#glow)"/>
+  <circle cx="108.6" cy="53.1" r="6.5" fill="#FFD166"/>
+  <circle cx="108.6" cy="53.1" r="6.5" fill="none" stroke="#141126" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path d="M31 20 l2.6 6.4 6.4 2.6 -6.4 2.6 -2.6 6.4 -2.6 -6.4 -6.4 -2.6 6.4 -2.6 z" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M98 100 l1.8 4.4 4.4 1.8 -4.4 1.8 -1.8 4.4 -1.8 -4.4 -4.4 -1.8 4.4 -1.8 z" fill="#FF5D8F" opacity="0.95"/>
 </svg>

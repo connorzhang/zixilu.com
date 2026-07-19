@@ -1,5 +1,5 @@
 /* ============================================================
-   魔方小达人 · ZiXiLu 样式
+   魔方小达人 · KidsLab 样式
    规则：颜色只用 var(--token)；新颜色同时进两套主题
    ============================================================ */
 * { box-sizing: border-box; }
@@ -73,7 +73,7 @@ body {
 
 /* ---------- 顶栏 ---------- */
 .bar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   gap: 10px; padding: 12px clamp(12px, 3vw, 26px);
   pointer-events: none;

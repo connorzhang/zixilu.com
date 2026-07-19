@@ -32,7 +32,7 @@
    允许失败、鼓励乱试，失败反馈要好笑而不是挫败（塌桥、爆锅、机器人把黄油整块塞进烤面包机）。孩子先形成直觉，术语最后才轻轻出现。
 
 5. **双语 + 主题适配（工程硬要求）**
-   - 全部界面文案提供 zh/en，读写 `localStorage: zixilu.lang` 与主站同步；
+   - 全部界面文案提供 zh/en，读写 `localStorage: kidslab.lang` 与主站同步；
    - 低年级课件的双语优先靠图标和音效，文字仅作辅助；
    - 遵循主站深浅主题（变量见 `assets/css/app.css`）；
    - 课件完全独立、相对路径、第三方库走本地 vendor（three.js 参考 `src/welcome/vendor/`）。

@@ -2,7 +2,7 @@
 
 回答一个问题：**哪个交互本身好玩**——哪些课件孩子主动回来玩第二次、玩十几分钟不腻、在哪一步退出、有没有把一个动作重复玩 50 次的"循环行为"。
 
-原则：**语义事件 + 计数，不是录屏**。不采热力图/鼠标轨迹（25/34 课件是 canvas，坐标毫无意义），不采任何个人信息，尊重 DNT/GPC 与本地退出开关（`localStorage: coollearn.track = 'off'`）。
+原则：**语义事件 + 计数，不是录屏**。不采热力图/鼠标轨迹（25/34 课件是 canvas，坐标毫无意义），不采任何个人信息，尊重 DNT/GPC 与本地退出开关（`localStorage: kidslab.track = 'off'`）。
 
 ## 架构
 
@@ -12,7 +12,7 @@
    └── scripts/track.js 构建时内联注入（scripts/build.mjs）
 ```
 
-- **埋点脚本** `scripts/track.js`：约 2KB，构建时压缩内联进每个课件的 `index.html`。endpoint 优先取 env `COOLLEARN_ANALYTICS_ENDPOINT`（Pages 构建会读同名仓库变量），否则取 `package.json` 的 `coollearn.analyticsEndpoint`，**均未配置则完全不注入**，构建产物与从前一致。
+- **埋点脚本** `scripts/track.js`：约 2KB，构建时压缩内联进每个课件的 `index.html`。endpoint 优先取 env `KIDSLAB_ANALYTICS_ENDPOINT`（Pages 构建会读同名仓库变量），否则取 `package.json` 的 `kidslab.analyticsEndpoint`，**均未配置则完全不注入**，构建产物与从前一致。
 - **接收端** `cloudflare/analytics/`：约 60 行 Worker，push main 时由 `.github/workflows/deploy-analytics.yml` 自动部署（需一次性配置 `CLOUDFLARE_API_TOKEN` secret），也可本地 wrangler 部署，见其 [README](../cloudflare/analytics/README.md)。免费档 10 万写/天、SQL 1 万查/天、留存 3 个月。
 
 ## 事件字典
@@ -39,7 +39,7 @@ window.cool?.track('score', {value: 3}); // 可带数值；{stage: 'x'} 可覆�
 
 ## Analytics Engine 列映射
 
-dataset：`coollearn_events`；`index1` = 课件 id（采样键）。
+dataset：`kidslab_events`；`index1` = 课件 id（采样键）。
 
 | 列 | 含义 | | 列 | 含义 |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@ npm run report            # 最近 7 天
 npm run report -- 30      # 最近 30 天
 ```
 
-凭据取 env `CLOUDFLARE_API_TOKEN`（需 `Account Analytics: Read`），未设置时回退读 macOS 钥匙串条目 `CLOUDFLARE_COOLLEARN_TOKEN`。
+凭据取 env `CLOUDFLARE_API_TOKEN`（需 `Account Analytics: Read`），未设置时回退读 macOS 钥匙串条目 `CLOUDFLARE_KIDSLAB_TOKEN`。
 
 要自己写查询时，直接调 SQL API：
 
@@ -78,7 +78,7 @@ API Token 需要 `Account Analytics: Read` 权限。计数类聚合一律乘 `_s
 SELECT blob2 AS courseware,
        SUM(_sample_interval) AS opens,
        SUM(IF(double5 >= 2, _sample_interval, 0)) AS repeat_opens
-FROM coollearn_events
+FROM kidslab_events
 WHERE blob1 = 'enter' AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY courseware ORDER BY repeat_opens DESC
 ```
@@ -87,7 +87,7 @@ GROUP BY courseware ORDER BY repeat_opens DESC
 
 ```sql
 SELECT blob2 AS courseware, COUNT(DISTINCT blob3) AS sessions_over_10min
-FROM coollearn_events
+FROM kidslab_events
 WHERE double7 >= 600 AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY courseware ORDER BY sessions_over_10min DESC
 ```
@@ -96,7 +96,7 @@ GROUP BY courseware ORDER BY sessions_over_10min DESC
 
 ```sql
 SELECT blob2 AS courseware, AVG(double7) AS avg_active_s, MAX(double7) AS max_active_s
-FROM coollearn_events
+FROM kidslab_events
 WHERE blob1 = 'leave' AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY courseware ORDER BY avg_active_s DESC
 ```
@@ -107,7 +107,7 @@ GROUP BY courseware ORDER BY avg_active_s DESC
 
 ```sql
 SELECT blob2 AS courseware, blob5 AS stage, SUM(_sample_interval) AS leaves
-FROM coollearn_events
+FROM kidslab_events
 WHERE blob1 = 'leave' AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY courseware, stage ORDER BY leaves DESC
 ```
@@ -118,7 +118,7 @@ GROUP BY courseware, stage ORDER BY leaves DESC
 SELECT blob2 AS courseware, blob5 AS stage,
        COUNT(DISTINCT blob3) AS sessions_reached,
        AVG(double1) / 1000 AS avg_seconds_to_reach
-FROM coollearn_events
+FROM kidslab_events
 WHERE blob1 = 'stage' AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY courseware, stage ORDER BY courseware, avg_seconds_to_reach
 ```
@@ -129,7 +129,7 @@ GROUP BY courseware, stage ORDER BY courseware, avg_seconds_to_reach
 SELECT blob2 AS courseware, blob1 AS action,
        MAX(double3) AS longest_streak,
        SUM(double2 * _sample_interval) AS total_times
-FROM coollearn_events
+FROM kidslab_events
 WHERE blob1 LIKE 'act:%' AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY courseware, action ORDER BY longest_streak DESC LIMIT 20
 ```
@@ -140,7 +140,7 @@ GROUP BY courseware, action ORDER BY longest_streak DESC LIMIT 20
 
 ```sql
 SELECT blob2 AS courseware, blob7 AS pointer, AVG(double7) AS avg_active_s
-FROM coollearn_events
+FROM kidslab_events
 WHERE blob1 = 'leave' AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY courseware, pointer
 ```
@@ -148,5 +148,5 @@ GROUP BY courseware, pointer
 ## 隐私边界（面向儿童，从严）
 
 - 设备 id 是浏览器本地生成的随机串，无法关联真实身份；不采 IP（Worker 只落国家码）、不采 UA、不采坐标、不录屏。
-- 尊重 `DNT: 1` 与 Global Privacy Control；家长/学校可设 `localStorage.setItem('coollearn.track', 'off')` 一键退出。
+- 尊重 `DNT: 1` 与 Global Privacy Control；家长/学校可设 `localStorage.setItem('kidslab.track', 'off')` 一键退出。
 - 数据仅 3 个月留存，用于课件迭代，不用于画像。

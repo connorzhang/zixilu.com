@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * ZiXiLu build — 编译 src/ 下的课件到 courseware/ 并生成清单
+ * KidsLab build — 编译 src/ 下的课件到 courseware/ 并生成清单
  *
  *   src/<id>/{course.json,index.html,*.css,*.js,...}
  *     └─ minify ─▶ courseware/<id>/...  +  courseware/index.json
  *
- * 埋点注入：配置了 analytics endpoint 时（env COOLLEARN_ANALYTICS_ENDPOINT
- * 或 package.json 的 coollearn.analyticsEndpoint），把 scripts/track.js 压缩后
+ * 埋点注入：配置了 analytics endpoint 时（env KIDSLAB_ANALYTICS_ENDPOINT
+ * 或 package.json 的 kidslab.analyticsEndpoint），把 scripts/track.js 压缩后
  * 内联进每个课件的 index.html（详见 docs/analytics.md）；未配置则跳过。
  */
 import { transform } from 'esbuild';
@@ -14,6 +14,7 @@ import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promi
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateFactsCoverage, validateFactsDocument } from './facts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
@@ -38,6 +39,38 @@ async function loadTaxonomy() {
     }
   }
   return tags;
+}
+
+async function validateKnowledgeAssertions(courses) {
+  const documented = new Set();
+  for (const { id } of courses) {
+    try {
+      const document = await readFile(path.join(SRC, id, 'facts.md'), 'utf8');
+      documented.add(id);
+      for (const error of validateFactsDocument(id, document)) {
+        fail(`src/${id}/facts.md: ${error}`);
+      }
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+
+  const legacyEntries = JSON.parse(
+    await readFile(path.join(ROOT, 'scripts', 'facts-legacy.json'), 'utf8'),
+  );
+  if (!Array.isArray(legacyEntries) || legacyEntries.some((id) => typeof id !== 'string' || !id)) {
+    throw new TypeError('scripts/facts-legacy.json 必须是非空课件 id 的数组');
+  }
+  const legacy = new Set(legacyEntries);
+  if (legacy.size !== legacyEntries.length) fail('scripts/facts-legacy.json 存在重复课件 id');
+  for (const error of validateFactsCoverage(
+    courses.map(({ id }) => id),
+    documented,
+    legacy,
+  )) {
+    fail(`knowledge assertions: ${error}`);
+  }
+  if (!process.exitCode) ok(`知识断言 ${documented.size} 个已审计，${legacy.size} 个存量待补`);
 }
 
 function validate(id, meta, taxonomy) {
@@ -65,9 +98,15 @@ async function* walk(dir) {
   }
 }
 
+async function loadSdk() {
+  const src = await readFile(path.join(ROOT, 'scripts', 'sdk', 'core.js'), 'utf8');
+  const { code } = await transform(src, { loader: 'js', minify: true, charset: 'utf8' });
+  return code;
+}
+
 async function loadTracker() {
-  const endpoint = process.env.COOLLEARN_ANALYTICS_ENDPOINT ||
-    JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8')).coollearn?.analyticsEndpoint || '';
+  const endpoint = process.env.KIDSLAB_ANALYTICS_ENDPOINT ||
+    JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8')).kidslab?.analyticsEndpoint || '';
   if (!endpoint) return '';
   const src = await readFile(path.join(ROOT, 'scripts', 'track.js'), 'utf8');
   const { code } = await transform(src, { loader: 'js', minify: true, charset: 'utf8' });
@@ -76,7 +115,8 @@ async function loadTracker() {
 
 /* 注入到每个课件页 <head>：favicon + 「返回星图」悬浮按钮（仅从星图进入时显示） */
 const FAVICON_TAG = '<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">';
-const STARMAP_BACK_TAG = `<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('coollearn.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='coollearn-starmap-back';a.title=zh?'\\u8fd4\\u56de\\u661f\\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>`;
+const SDK_SOURCE_TAG_RE = /<script\b(?=[^>]*\bdata-kidslab-sdk\b)[^>]*><\/script>\s*/gi;
+const STARMAP_BACK_TAG = `<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\\u8fd4\\u56de\\u661f\\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>`;
 
 function injectHead(html, tags) {
   const block = tags.join('\n');
@@ -85,21 +125,24 @@ function injectHead(html, tags) {
   return html + block;
 }
 
-async function buildCourse(id, tracker) {
+async function buildCourse(id, sdk, tracker) {
   const srcDir = path.join(SRC, id);
   const outDir = path.join(OUT, id);
   let saved = 0, total = 0;
   for await (const file of walk(srcDir)) {
     const rel = path.relative(srcDir, file);
     if (rel === '.DS_Store' || rel.endsWith('.DS_Store')) continue;
+    if (rel === 'facts.md') continue;
     const dest = path.join(outDir, rel);
     await mkdir(path.dirname(dest), { recursive: true });
     const ext = path.extname(file);
     const minifiable = (ext === '.js' || ext === '.mjs' || ext === '.css') && !file.endsWith('.min.js') && !file.endsWith('.min.css');
     if (rel === 'index.html') {
-      const html = await readFile(file, 'utf8');
+      const html = (await readFile(file, 'utf8')).replace(SDK_SOURCE_TAG_RE, '');
+      if (html.includes('data-kidslab-sdk')) throw new Error(`src/${id}: SDK 源码标签未能内联替换`);
       const tags = [];
       if (!/<link[^>]+rel=["'][^"']*icon/i.test(html)) tags.push(FAVICON_TAG);
+      tags.push(`<script>${sdk.replaceAll('__COURSE_ID__', () => id)}</script>`);
       tags.push(STARMAP_BACK_TAG);
       if (tracker) tags.push(`<script>${tracker.replaceAll('__COURSE_ID__', () => id)}</script>`);
       const out = injectHead(html, tags);
@@ -146,7 +189,8 @@ async function main() {
     seen.add(meta.id);
     courses.push(meta);
   }
-  if (process.exitCode) throw new Error('course.json 校验未通过');
+  await validateKnowledgeAssertions(courses);
+  if (process.exitCode) throw new Error('构建前校验未通过');
   if (courses.filter((c) => c.pinned).length > 1) throw new Error('pinned 课件只能有一个');
 
   courses.sort((a, b) =>
@@ -157,13 +201,14 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
 
-  const tracker = await loadTracker();
+  const [sdk, tracker] = await Promise.all([loadSdk(), loadTracker()]);
+  ok(`platform SDK 已启用（${(sdk.length / 1024).toFixed(1)} KB 内联注入）`);
   console.log(tracker
     ? `\x1b[32m✓\x1b[0m analytics 埋点已启用（${(tracker.length / 1024).toFixed(1)} KB 内联注入）`
     : '\x1b[33m∅ analytics 未配置 endpoint，跳过埋点注入\x1b[0m');
 
   for (const c of courses) {
-    const { total, saved } = await buildCourse(c.id, tracker);
+    const { total, saved } = await buildCourse(c.id, sdk, tracker);
     ok(`courseware/${c.id}  ${(total / 1024).toFixed(1)} KB（压缩节省 ${(saved / 1024).toFixed(1)} KB）`);
   }
 
@@ -182,7 +227,8 @@ async function main() {
   await writeFile(path.join(OUT, 'index.json'), JSON.stringify(manifest, null, 2) + '\n');
   ok(`courseware/index.json  共 ${courses.length} 个课件`);
 
-  await bustAssets();
+  const assetVersions = await bustAssets();
+  await emitServiceWorker(assetVersions);
 }
 
 /**
@@ -194,13 +240,69 @@ async function bustAssets() {
   const page = path.join(ROOT, 'index.html');
   let html = await readFile(page, 'utf8');
   const before = html;
+  const versions = {};
   for (const asset of ['assets/css/app.css', 'assets/js/app.js', 'assets/js/starmap.js']) {
     const v = createHash('md5').update(await readFile(path.join(ROOT, asset))).digest('hex').slice(0, 8);
+    versions[asset] = v;
     html = html.replaceAll(new RegExp(`${asset.replaceAll('/', '\\/')}(\\?v=[0-9a-f]+)?`, 'g'), () => `${asset}?v=${v}`);
     if (!html.includes(`${asset}?v=${v}`)) fail(`index.html 未找到对 ${asset} 的引用，cache-busting 失效`);
   }
   if (html !== before) await writeFile(page, html);
   ok('index.html 资源引用已注入内容指纹（cache-busting）');
+  return versions;
+}
+
+/**
+ * 生成根目录 sw.js（入库构建产物）：以 scripts/sw.js 为模板，注入
+ * 预缓存清单与版本号（预缓存内容整体 hash）。幂等：内容不变则产物一致。
+ * courseware/index.json 参与预缓存但不参与版本计算——它在运行时走
+ * network-first 持续刷新，若纳入版本会因 generatedAt 时间戳导致每次构建
+ * 都产生无意义的缓存换代。
+ */
+async function emitServiceWorker(assetVersions) {
+  const shellFiles = [
+    'index.html',
+    'assets/fonts/baloo2-latin.woff2',
+    'assets/logo.svg',
+    'assets/favicon.svg',
+    'manifest.webmanifest',
+    'assets/icons/icon-192.png',
+    'assets/icons/icon-512.png',
+    'assets/icons/icon-maskable-512.png',
+    'assets/icons/apple-touch-icon.png',
+  ];
+  const precache = [
+    './',
+    ...Object.entries(assetVersions).map(([asset, v]) => `${asset}?v=${v}`),
+    ...shellFiles.slice(1),
+    'courseware/index.json',
+  ];
+
+  const hash = createHash('md5');
+  hash.update(precache.join('\n'));
+  for (const rel of [...shellFiles, ...Object.keys(assetVersions)]) {
+    const file = path.join(ROOT, rel);
+    try {
+      hash.update(await readFile(file));
+    } catch {
+      throw new Error(`sw.js 预缓存文件缺失: ${rel}`);
+    }
+  }
+  await stat(path.join(OUT, 'index.json')); // 预缓存引用，仅校验存在
+  const version = hash.digest('hex').slice(0, 12);
+
+  const template = await readFile(path.join(ROOT, 'scripts', 'sw.js'), 'utf8');
+  const source = template
+    .replaceAll('__CACHE_VERSION__', () => version)
+    .replaceAll('__PRECACHE__', () => JSON.stringify(precache));
+  const { code } = await transform(source, {
+    loader: 'js',
+    minify: true,
+    charset: 'utf8',
+    banner: `/* KidsLab SW ${version} — 构建产物，源码见 scripts/sw.js，勿手改 */`,
+  });
+  await writeFile(path.join(ROOT, 'sw.js'), code + '\n');
+  ok(`sw.js 已生成（版本 ${version}，预缓存 ${precache.length} 项）`);
 }
 
 main().catch((e) => { fail(e.message); process.exit(1); });

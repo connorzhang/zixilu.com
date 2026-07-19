@@ -3,7 +3,7 @@
 
   const I18N = {
     zh: {
-      doc: '🕰️ 时钟小镇 · CoolLearn',
+      doc: '🕰️ 时钟小镇 · KidsLab',
       back: '返回平台',
       title: '时钟小镇',
       order: '居民订单',
@@ -54,7 +54,7 @@
       ],
     },
     en: {
-      doc: '🕰️ Clock Town · CoolLearn',
+      doc: '🕰️ Clock Town · KidsLab',
       back: 'Back',
       title: 'Clock Town',
       order: 'Town order',
@@ -115,7 +115,7 @@
     { target: 1260, start: 1215, period: 'night', scene: 'night', face: '👵', emoji: '🌙💤', activity: 'bedtime' },
   ];
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
     set: (key, value) => { try { localStorage.setItem(key, value); } catch {} },
@@ -366,6 +366,7 @@
 
   function showWin() {
     const last = state.level === ORDERS.length - 1;
+    if (last) window.cool?.complete?.();
     els.winClock.textContent = timeLabel(order().target, false);
     els.winEmoji.textContent = last ? '🕰️🌟' : order().emoji;
     els.winTitle.textContent = last ? t('finalTitle') : copy().win;

@@ -1,5 +1,5 @@
 /**
- * CoolLearn 埋点 tracker —— 构建时由 scripts/build.mjs 压缩并内联注入课件 index.html。
+ * KidsLab 埋点 tracker —— 构建时由 scripts/build.mjs 压缩并内联注入课件 index.html。
  *
  * 目标：回答「哪个交互本身好玩」——复玩率、久玩不腻、停留时长、退出点、循环行为。
  * 手段：语义事件 + 计数，不采集坐标、不录屏、不存任何个人信息。
@@ -14,7 +14,7 @@
  *   window.cool?.track('flip')               // 汇报语义动作 → 重复次数/循环行为
  *   window.cool?.track('score', {value: 3})  // 可附带数值
  *
- * 隐私守卫：尊重 DNT / GPC / localStorage coollearn.track === 'off'，命中任一则整体空转。
+ * 隐私守卫：尊重 DNT / GPC / localStorage kidslab.track === 'off'，命中任一则整体空转。
  * 设备 id 是本地生成的随机串，与真实身份无关；上报仅含事件名/计数/时长。
  *
  * 占位符 ANALYTICS_ENDPOINT / COURSE_ID（双下划线包裹）由 build.mjs 替换；未配置 endpoint 时不注入。
@@ -24,14 +24,22 @@
   const ENDPOINT = '__ANALYTICS_ENDPOINT__';
   const COURSE = '__COURSE_ID__';
   const w = window;
-  const noop = { track() {}, stage() {} };
+  const cool = w.cool || {};
+  const persistStage = typeof cool.stage === 'function' ? cool.stage.bind(cool) : () => {};
 
   let optOut = false;
   try {
     optOut = navigator.doNotTrack === '1' || !!navigator.globalPrivacyControl ||
-      localStorage.getItem('coollearn.track') === 'off';
+      localStorage.getItem('kidslab.track') === 'off';
   } catch { /* 忽略 */ }
-  if (w.cool || !ENDPOINT || ENDPOINT.charAt(0) === '_' || optOut) { w.cool = w.cool || noop; return; }
+  if (!ENDPOINT || ENDPOINT.charAt(0) === '_' || optOut) {
+    if (typeof cool.track !== 'function') cool.track = () => {};
+    if (typeof cool.stage !== 'function') cool.stage = () => {};
+    w.cool = cool;
+    return;
+  }
+  if (cool.__analyticsReady) return;
+  cool.__analyticsReady = true;
 
   const now = () => Date.now();
   const rid = () => {
@@ -44,18 +52,18 @@
   };
 
   // 匿名设备 id（本地随机串）+ 本课件在此设备的累计游玩次数 → 复玩率
-  let did = ls.get('coollearn.did');
-  if (!did) { did = rid(); ls.set('coollearn.did', did); }
+  let did = ls.get('kidslab.did');
+  if (!did) { did = rid(); ls.set('kidslab.did', did); }
   let visits = 1;
   try {
-    const map = JSON.parse(ls.get('coollearn.visits') || '{}');
+    const map = JSON.parse(ls.get('kidslab.visits') || '{}');
     visits = (map[COURSE] || 0) + 1;
     map[COURSE] = visits;
-    ls.set('coollearn.visits', JSON.stringify(map));
+    ls.set('kidslab.visits', JSON.stringify(map));
   } catch { /* 忽略 */ }
 
   const sid = rid();
-  const lang = ls.get('coollearn.lang') ||
+  const lang = ls.get('kidslab.lang') ||
     ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
   let pointer = 'mouse';
   try { if (matchMedia('(pointer: coarse)').matches) pointer = 'touch'; } catch { /* 忽略 */ }
@@ -121,7 +129,7 @@
   addEventListener('pagehide', onHide);
 
   // ---- 课件可选 API ----
-  w.cool = {
+  Object.assign(cool, {
     track(name, opts) {
       if (typeof name !== 'string' || !name || acts >= 500) return;
       name = name.slice(0, 48);
@@ -142,10 +150,12 @@
       }
     },
     stage(name) {
+      persistStage(name);
       if (typeof name !== 'string' || !name || name === stage) return;
       stage = name.slice(0, 48);
       streakName = ''; streak = 0;
       push('stage', stage, {});
     },
-  };
+  });
+  w.cool = cool;
 })();

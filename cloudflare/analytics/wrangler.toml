@@ -1,4 +1,4 @@
-name = "coollearn-analytics"
+name = "kidslab-analytics"
 main = "worker.js"
 compatibility_date = "2026-07-01"
 
@@ -12,7 +12,7 @@ routes = [
 # 事件写入 Workers Analytics Engine（免费档：10 万写/天、SQL 查询 1 万次/天、留存 3 个月）
 [[analytics_engine_datasets]]
 binding = "EVENTS"
-dataset = "coollearn_events"
+dataset = "kidslab_events"
 
 [vars]
 # 逗号分隔的来源白名单；留空则接受任意来源（beacon 端点本就是公开的，白名单只挡低成本滥用）

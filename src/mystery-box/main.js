@@ -3,7 +3,7 @@
 
   const I18N = {
     zh: {
-      doc: '📦 神秘盒子 · CoolLearn',
+      doc: '📦 神秘盒子 · KidsLab',
       back: '返回平台',
       title: '神秘盒子',
       caseFile: '五感侦探档案',
@@ -65,7 +65,7 @@
       objects: ['刺猬', '菠萝', '铃铛', '钥匙', '橡皮鸭', '布老鼠', '橙子', '松果'],
     },
     en: {
-      doc: '📦 Mystery Box · CoolLearn',
+      doc: '📦 Mystery Box · KidsLab',
       back: 'Back',
       title: 'Mystery Box',
       caseFile: 'Senses detective file',
@@ -146,7 +146,7 @@
     shadow: { button: 'shadow', icon: '🔦', clueIcon: { round: '●', crown: '♛', dome: '◠', teeth: '〽️', duck: '🦆', ears: '⌁', ball: '⚫', cone: '▲' } },
   };
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
     set: (key, value) => { try { localStorage.setItem(key, value); } catch {} },
@@ -420,6 +420,7 @@
       els.win.hidden = false;
     }, 680);
     window.cool?.stage(`solved_round_${state.round}`);
+    window.cool?.complete?.();
     window.cool?.track('solve', { clues: state.used.size, stars: state.stars });
   }
 

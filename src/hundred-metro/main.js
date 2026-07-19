@@ -3,7 +3,7 @@
 
   const I18N = {
     zh: {
-      doc: '🚇 百数地铁 · CoolLearn',
+      doc: '🚇 百数地铁 · KidsLab',
       back: '返回平台',
       title: '百数地铁',
       passenger: '乘客任务',
@@ -40,7 +40,7 @@
       stationLabel: (n) => `${n} 站`,
     },
     en: {
-      doc: '🚇 Hundred-Chart Metro · CoolLearn',
+      doc: '🚇 Hundred-Chart Metro · KidsLab',
       back: 'Back',
       title: 'Hundred Metro',
       passenger: 'Passenger mission',
@@ -87,7 +87,7 @@
     { start: 11, target: 99, rider: '🧓', zh: '参加百站庆典', en: 'for the 100-stop party' },
   ];
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme', progress: 'coollearn.hundredmetro' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme', progress: 'kidslab.hundredmetro' };
   const store = {
     get: (key) => { try { return localStorage.getItem(key); } catch { return null; } },
     set: (key, value) => { try { localStorage.setItem(key, value); } catch {} },
@@ -330,6 +330,7 @@
     confetti(stars === 3 ? 34 : 18);
     setTimeout(() => { els.win.hidden = false; }, 380);
     window.cool?.stage(`route_${state.level + 1}_complete`);
+    if (state.level === MISSIONS.length - 1) window.cool?.complete?.();
   }
 
   function confetti(count) {

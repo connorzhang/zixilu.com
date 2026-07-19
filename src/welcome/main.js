@@ -1,5 +1,5 @@
 /* ============================================================
-   欢迎来到自习路 · 从一盏灯到宇宙
+   欢迎来到KidsLab · 从一盏灯到宇宙
    —— 六幕宇宙拉远之旅：台灯 → 城市 → 地球 → 太阳系 → 银河 → 宇宙
    固定相机 + 分幕指数缩放模拟推拉镜头，3.2s 交叉溶解，74s 循环。
    ============================================================ */
@@ -34,10 +34,10 @@ const STAGE_META = [
 
 const I18N = {
   zh: {
-    docTitle: '欢迎来到自习路 · 紫犀鹿陪你探索知识的每一步',
+    docTitle: '欢迎来到KidsLab · 从一盏灯到宇宙',
     back: '返回平台',
-    kicker: '紫犀鹿陪你，探索知识的每一步',
-    title: '自习路',
+    kicker: 'K12 · 互动课件学习乐园',
+    title: 'KidsLab',
     cta: '进入课程乐园 →',
     credit: '为 6–18 岁的好奇心而造',
     nogl: '你的浏览器暂不支持 WebGL，但学习的星辰依然为你闪耀 ✨',
@@ -48,10 +48,10 @@ const I18N = {
     journeyAria: '宇宙旅程', jumpTo: '前往：',
   },
   en: {
-    docTitle: 'Welcome to ZiXiLu · From a Lamp to the Cosmos',
+    docTitle: 'Welcome to KidsLab · From a Lamp to the Cosmos',
     back: 'Back to platform',
-    kicker: 'Every step of exploring',
-    title: 'ZiXiLu',
+    kicker: 'K12 · Interactive Courseware Playground',
+    title: 'KidsLab',
     cta: 'Enter the playground →',
     credit: 'Built for curious minds aged 6–18',
     nogl: 'Your browser lacks WebGL, but the stars of learning still shine for you ✨',
@@ -77,12 +77,12 @@ const hintText = $('hintText');
 const musicBtn = $('musicBtn');
 const musicState = $('musicState');
 const langBtn = $('langBtn');
+const themeBtn = $('themeBtn');
 const titleEl = $('title');
 
 /* ---------- 状态 ---------- */
-const LS_LANG = 'zixilu.lang';
-const LS_MUSIC = 'zixilu.welcome.music';
-let lang = localStorage.getItem(LS_LANG) === 'en' ? 'en' : 'zh';
+const LS_MUSIC = 'kidslab.welcome.music';
+let lang = window.cool.preferences.lang;
 let musicStarted = false;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const music = createMusic();
@@ -330,10 +330,21 @@ function applyLang() {
   for (const fn of langHooks) fn(lang);
 }
 
-langBtn.addEventListener('click', () => {
-  lang = lang === 'zh' ? 'en' : 'zh';
-  localStorage.setItem(LS_LANG, lang);
-  applyLang();
+function applyTheme() {
+  const dark = window.cool.preferences.theme === 'dark';
+  themeBtn.textContent = dark ? '☀️' : '🌙';
+  if (renderer) renderer.toneMappingExposure = dark ? 1.05 : 0.9;
+}
+
+langBtn.addEventListener('click', () => window.cool.preferences.toggleLang());
+themeBtn.addEventListener('click', () => window.cool.preferences.toggleTheme());
+window.cool.preferences.subscribe(({ kind }) => {
+  if (kind === 'lang') {
+    lang = window.cool.preferences.lang;
+    applyLang();
+  } else {
+    applyTheme();
+  }
 });
 
 /* ---------- 视差 ---------- */
@@ -393,6 +404,7 @@ document.addEventListener('visibilitychange', () => {
 
 /* ---------- 启动 ---------- */
 buildJourney();
+applyTheme();
 if (renderer) {
   initGL();
   applyLang();

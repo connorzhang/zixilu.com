@@ -5,7 +5,7 @@ import * as THREE from './vendor/three.module.min.js';
 
   const I18N = {
     zh: {
-      doc: '植物生长实验室 · CoolLearn',
+      doc: '植物生长实验室 · KidsLab',
       back: '返回平台',
       title: '植物生长实验室',
       day: '实验日',
@@ -49,7 +49,7 @@ import * as THREE from './vendor/three.module.min.js';
       dayValue: (d) => `${d.toFixed(1)}`,
     },
     en: {
-      doc: 'Plant Growth Lab · CoolLearn',
+      doc: 'Plant Growth Lab · KidsLab',
       back: 'Back to platform',
       title: 'Plant Growth Lab',
       day: 'Lab day',
@@ -155,7 +155,7 @@ import * as THREE from './vendor/three.module.min.js';
   };
 
   const SPEEDS = [0, 1, 10, 50, 200];
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme', sound: 'coollearn.plantLab.sound' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme', sound: 'kidslab.plantLab.sound' };
   const $ = (id) => document.getElementById(id);
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;

@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 
 /* ============================================================
-   数字宇宙 · ZiXiLu 双语/主题模板
+   数字宇宙 · KidsLab 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -10,7 +10,7 @@ import * as THREE from './vendor/three.module.min.js';
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '数字宇宙 · ZiXiLu',
+      doc: '数字宇宙 · KidsLab',
       back: '返回平台',
       title: '数字宇宙',
       tip0: '滚轮 / 捏合 / 点击宇宙电梯：每一层都是 ×10，数位就是宇宙的楼层。',
@@ -74,7 +74,7 @@ import * as THREE from './vendor/three.module.min.js';
       ],
     },
     en: {
-      doc: 'The Number Universe · ZiXiLu',
+      doc: 'The Number Universe · KidsLab',
       back: 'Back to platform',
       title: 'The Number Universe',
       tip0: 'Wheel / pinch / tap the universe elevator: every floor is ×10, place value becomes distance.',
@@ -139,7 +139,7 @@ import * as THREE from './vendor/three.module.min.js';
     },
   };
 
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },
@@ -195,8 +195,8 @@ import * as THREE from './vendor/three.module.min.js';
   const stage = $('stage');
   const labelsLayer = $('labels');
   const slider = $('zoomSlider');
-  const SAVE_KEY = 'zixilu.zoomten.stamps';
-  const SOUND_KEY = 'zixilu.zoomten.sound';
+  const SAVE_KEY = 'kidslab.zoomten.stamps';
+  const SOUND_KEY = 'kidslab.zoomten.sound';
   const STATION_EXP = [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 16, 21];
   const STATION_ICONS = ['👁️', '🐞', '🌸', '🧒', '🌳', '🏟️', '🏘️', '🏙️', '⛰️', '🗺️', '🌍', '🌙', '☀️', '🪐', '✨', '🌌'];
   const placeNamesZh = ['个', '十', '百', '千', '万', '十万', '百万', '千万', '亿', '十亿', '百亿', '千亿'];

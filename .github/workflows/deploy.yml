@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy site
 
 on:
   push:
@@ -28,16 +28,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build courseware
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Build courseware for tests
+        run: npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run smoke tests
+        run: npm run test:e2e
+
+      - name: Build deploy courseware
         run: npm run build
         env:
-          # 仓库变量优先于 package.json 的 coollearn.analyticsEndpoint；均未设置则不注入埋点
-          COOLLEARN_ANALYTICS_ENDPOINT: ${{ vars.COOLLEARN_ANALYTICS_ENDPOINT }}
+          # 发布产物可选注入 analytics；测试始终使用无网络依赖的构建
+          KIDSLAB_ANALYTICS_ENDPOINT: ${{ vars.KIDSLAB_ANALYTICS_ENDPOINT }}
 
       - name: Stage site
         run: |
           mkdir -p _site
-          cp -r index.html assets courseware _site/
+          cp -r index.html manifest.webmanifest sw.js assets courseware _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5
@@ -46,7 +58,12 @@ jobs:
         with:
           path: _site
 
-  deploy:
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+
+  deploy-github-pages:
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -55,3 +72,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  deploy-cloudflare-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _site
+
+      - name: Ensure Cloudflare Pages project exists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # 幂等：项目已存在时忽略创建失败
+        run: npx wrangler@3 pages project create kidslab-app --production-branch=main || true
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy _site --project-name=kidslab-app --branch=${{ github.ref_name }} --commit-dirty=true

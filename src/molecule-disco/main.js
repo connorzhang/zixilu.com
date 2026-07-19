@@ -1,5 +1,5 @@
 /* ============================================================
-   🪩 分子迪斯科 · ZiXiLu 双语/主题模板
+   🪩 分子迪斯科 · KidsLab 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '分子迪斯科 · ZiXiLu', back: '返回平台', title: '分子迪斯科',
+      doc: '分子迪斯科 · KidsLab', back: '返回平台', title: '分子迪斯科',
       tip0: '拖动唱片滑杆：慢歌排方阵，快歌流动，拉满就飞成气体。',
       eyebrow: 'DJ 温度台 · 微观/宏观同步', heroTitle: '把分子舞客调成固、液、气',
       challenge: '当前挑战', energy: '平均动能', plateau: '相变平台', micro: '左：微观舞池', macro: '右：宏观观众席', sync: '同一个温度驱动两屏',
@@ -28,7 +28,7 @@
       c7: '干冰升华惊呼', c7d: '切到干冰，升温越过 -78°C，方阵直接起飞。',
     },
     en: {
-      doc: 'Molecule Disco · ZiXiLu', back: 'Back to platform', title: 'Molecule Disco',
+      doc: 'Molecule Disco · KidsLab', back: 'Back to platform', title: 'Molecule Disco',
       tip0: 'Drag the record slider: slow song lattice, faster liquid, max speed gas.',
       eyebrow: 'DJ temperature deck · micro/macro sync', heroTitle: 'Mix molecules into solid, liquid and gas',
       challenge: 'Current challenge', energy: 'Average kinetic energy', plateau: 'Phase plateau', micro: 'Left: micro dance floor', macro: 'Right: macro audience', sync: 'One temperature drives both panels',
@@ -49,7 +49,7 @@
     },
   };
 
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

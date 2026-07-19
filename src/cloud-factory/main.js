@@ -1,5 +1,5 @@
 /* ============================================================
-   ☁️ 云朵工厂 · ZiXiLu 双语/主题模板
+   ☁️ 云朵工厂 · KidsLab 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '云朵工厂 · ZiXiLu',
+      doc: '云朵工厂 · KidsLab',
       back: '返回平台',
       title: '云朵工厂',
       tip0: '调太阳蒸发湖水，开上升气流造云，再按降水按钮完成订单。',
@@ -53,7 +53,7 @@
       orderCycle: '一滴水的旅行', orderCycleD: '启动跟踪镜头，完整看见蒸发、凝结、降水、径流。',
     },
     en: {
-      doc: 'Cloud Factory · ZiXiLu',
+      doc: 'Cloud Factory · KidsLab',
       back: 'Back to platform', title: 'Cloud Factory',
       tip0: 'Heat the lake, lift vapor into clouds, then press precipitation to fill each order.',
       eyebrow: 'Sky company · particle simulation', heroTitle: 'Send one drop on a journey',
@@ -98,7 +98,7 @@
     },
   };
 
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

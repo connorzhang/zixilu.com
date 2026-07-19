@@ -1,5 +1,5 @@
 /* ============================================================
-   自习路 ZiXiLu — 平台逻辑
+   KidsLab — 平台逻辑
    levels / categories / search / i18n / themes / collapse
    ============================================================ */
 (() => {
@@ -7,12 +7,35 @@
 
   /* ---------- 常量 ---------- */
   const LS = {
-    lang: 'zixilu.lang',
-    theme: 'zixilu.theme',
-    accent: 'zixilu.accent',
-    level: 'zixilu.level',
-    grade: 'zixilu.grade',
-    collapsed: 'zixilu.sidebar',
+    lang: 'kidslab.lang',
+    theme: 'kidslab.theme',
+    accent: 'kidslab.accent',
+    level: 'kidslab.level',
+    grade: 'kidslab.grade',
+    collapsed: 'kidslab.sidebar',
+  };
+  const PROGRESS_PREFIX = 'kidslab.progress.';
+  const local = {
+    get(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(key, value); return true; } catch { return false; }
+    },
+    remove(key) {
+      try { localStorage.removeItem(key); return true; } catch { return false; }
+    },
+    keys() {
+      try { return Object.keys(localStorage); } catch { return []; }
+    },
+  };
+  const session = {
+    get(key) {
+      try { return sessionStorage.getItem(key); } catch { return null; }
+    },
+    set(key, value) {
+      try { sessionStorage.setItem(key, value); return true; } catch { return false; }
+    },
   };
 
   const LEVELS = ['primary', 'junior', 'senior'];
@@ -64,9 +87,9 @@
   /* ---------- 文案 ---------- */
   const I18N = {
     zh: {
-      siteName: '自习路',
-      siteSub: '探索知识的每一步',
-      docTitle: '自习路 ZiXiLu · 紫犀鹿陪你探索知识的每一步',
+      siteName: 'KidsLab',
+      siteSub: 'K12 Playground',
+      docTitle: 'KidsLab · 互动课件学习乐园',
       secLevel: '学段',
       secGrade: '年级',
       secCats: '分类',
@@ -84,6 +107,11 @@
       count: (n) => `共 ${n} 个课件`,
       total: (n) => `· ${n} 个课件`,
       pinned: '精选',
+      played: '玩过',
+      completed: '已完成',
+      offline: '可离线',
+      clearProgress: '清除本机进度',
+      clearProgressConfirm: '清除全部本机课件进度？语言和主题设置会保留。',
       gradeAll: '全部年级',
       loadErr: '课件清单加载失败，请先运行 npm run build 并通过 npm run preview 访问。',
       levels: { primary: '小学', junior: '初中', senior: '高中' },
@@ -98,9 +126,9 @@
       },
     },
     en: {
-      siteName: 'ZiXiLu',
-      siteSub: 'Every step of exploring',
-      docTitle: 'ZiXiLu · Every Step of Exploring Knowledge',
+      siteName: 'KidsLab',
+      siteSub: 'K12 Playground',
+      docTitle: 'KidsLab · Interactive Courseware Playground',
       secLevel: 'Stage',
       secGrade: 'Grade',
       secCats: 'Subjects',
@@ -118,6 +146,11 @@
       count: (n) => `${n} courseware${n === 1 ? '' : 's'}`,
       total: (n) => `· ${n} items`,
       pinned: 'Featured',
+      played: 'Played',
+      completed: 'Completed',
+      offline: 'Offline OK',
+      clearProgress: 'Clear local progress',
+      clearProgressConfirm: 'Clear all local course progress? Language and theme settings will stay unchanged.',
       gradeAll: 'All grades',
       loadErr: 'Failed to load the manifest. Run `npm run build` then `npm run preview`.',
       levels: { primary: 'Primary', junior: 'Middle', senior: 'High' },
@@ -136,13 +169,13 @@
   /* ---------- 状态 ---------- */
   const params = new URLSearchParams(location.search);
   const state = {
-    lang: params.get('lang') || localStorage.getItem(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en'),
-    theme: localStorage.getItem(LS.theme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
-    accent: localStorage.getItem(LS.accent) || 'candy',
-    level: params.get('level') || localStorage.getItem(LS.level) || 'primary',
-    grade: params.get('grade') || localStorage.getItem(LS.grade) || 'all',
-    cat: params.get('cat') || sessionStorage.getItem('coollearn.cat') || 'all',
-    q: params.get('q') ?? sessionStorage.getItem('coollearn.q') ?? '',
+    lang: params.get('lang') || local.get(LS.lang) || (navigator.language?.startsWith('zh') ? 'zh' : 'en'),
+    theme: local.get(LS.theme) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+    accent: local.get(LS.accent) || 'candy',
+    level: params.get('level') || local.get(LS.level) || 'primary',
+    grade: params.get('grade') || local.get(LS.grade) || 'all',
+    cat: params.get('cat') || session.get('kidslab.cat') || 'all',
+    q: params.get('q') ?? session.get('kidslab.q') ?? '',
     courses: [],
   };
   if (!LEVELS.includes(state.level)) state.level = 'primary';
@@ -161,7 +194,7 @@
     gradeSec: $('#gradeSec'), gradeList: $('#gradeList'),
     grid: $('#grid'), empty: $('#emptyBox'), search: $('#searchInput'),
     heroTitle: $('#heroTitle'), crumb: $('#crumb'), countText: $('#countText'),
-    courseTotal: $('#courseTotal'),
+    courseTotal: $('#courseTotal'), clearProgress: $('#clearProgressBtn'),
   };
 
   /* ---------- 主题 / 强调色 / 语言 ---------- */
@@ -180,13 +213,13 @@
   }
 
   function persist() {
-    localStorage.setItem(LS.lang, state.lang);
-    localStorage.setItem(LS.theme, state.theme);
-    localStorage.setItem(LS.accent, state.accent);
-    localStorage.setItem(LS.level, state.level);
-    localStorage.setItem(LS.grade, state.grade);
-    sessionStorage.setItem('coollearn.cat', state.cat);
-    sessionStorage.setItem('coollearn.q', state.q);
+    local.set(LS.lang, state.lang);
+    local.set(LS.theme, state.theme);
+    local.set(LS.accent, state.accent);
+    local.set(LS.level, state.level);
+    local.set(LS.grade, state.grade);
+    session.set('kidslab.cat', state.cat);
+    session.set('kidslab.q', state.q);
     const p = new URLSearchParams();
     if (state.level !== 'primary') p.set('level', state.level);
     if (state.grade !== 'all') p.set('grade', state.grade);
@@ -350,6 +383,15 @@
     return (CATS.find((c) => c.id === id) || {}).color || 'var(--c-featured)';
   }
 
+  function courseProgress(id) {
+    try {
+      const value = JSON.parse(local.get(`${PROGRESS_PREFIX}${id}`) || 'null');
+      return value && ['played', 'completed'].includes(value.status) ? value.status : '';
+    } catch {
+      return '';
+    }
+  }
+
   function card(c, i) {
     const a = document.createElement('a');
     a.className = 'card';
@@ -362,6 +404,21 @@
     cover.innerHTML = `<span class="card__emoji">${c.icon || '📘'}</span>`;
     if (c.pinned) cover.insertAdjacentHTML('beforeend', `<span class="card__pin">⭐ ${t().pinned}</span>`);
     if (c.badge === 'new') cover.insertAdjacentHTML('beforeend', `<span class="card__new">✨</span>`);
+    const progress = courseProgress(c.id);
+    if (progress) {
+      a.dataset.progress = progress;
+      const status = document.createElement('span');
+      status.className = `card__progress card__progress--${progress}`;
+      status.textContent = t()[progress];
+      cover.appendChild(status);
+    }
+    if (offlineIds.has(c.id)) {
+      const off = document.createElement('span');
+      off.className = 'card__offline';
+      off.textContent = `📥 ${t().offline}`;
+      off.title = state.lang === 'zh' ? '玩过的课件已缓存，断网也能玩' : 'Cached on this device — playable offline';
+      cover.appendChild(off);
+    }
 
     const body = document.createElement('div');
     body.className = 'card__body';
@@ -398,6 +455,7 @@
     el.countText.textContent = t().count(list.length);
     el.crumb.innerHTML = `<b>${t().levels[state.level]}</b>${state.grade !== 'all' ? ` · ${t().grades[state.grade]}` : ''} · ${t().cats[state.cat]}${state.q ? ` · “${esc(state.q)}”` : ''}`;
     el.courseTotal.textContent = t().total(state.courses.length);
+    el.clearProgress.hidden = !local.keys().some((key) => key.startsWith(PROGRESS_PREFIX));
   }
 
   const esc = (s) => s.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -423,7 +481,7 @@
 
   $('#collapseBtn').addEventListener('click', () => {
     const on = el.app.classList.toggle('is-collapsed');
-    localStorage.setItem(LS.collapsed, on ? '1' : '');
+    local.set(LS.collapsed, on ? '1' : '');
   });
   $('#menuBtn').addEventListener('click', () => {
     el.app.classList.add('menu-open');
@@ -431,7 +489,7 @@
   });
   el.backdrop.addEventListener('click', closeDrawer);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
-  if (localStorage.getItem(LS.collapsed) === '1') el.app.classList.add('is-collapsed');
+  if (local.get(LS.collapsed) === '1') el.app.classList.add('is-collapsed');
 
   /* ---------- 顶栏交互 ---------- */
   $('#themeBtn').addEventListener('click', () => {
@@ -450,6 +508,14 @@
     update();
     el.search.focus();
   });
+  el.clearProgress.addEventListener('click', () => {
+    if (!confirm(t().clearProgressConfirm)) return;
+    local.keys()
+      .filter((key) => key.startsWith(PROGRESS_PREFIX))
+      .forEach((key) => local.remove(key));
+    renderGrid();
+    closeDrawer();
+  });
 
   let debounce = 0;
   el.search.addEventListener('input', () => {
@@ -463,13 +529,41 @@
     }
   });
 
+  /* ---------- PWA：Service Worker + 「可离线」角标 ---------- */
+  const offlineIds = new Set();
+
+  /* 读运行时缓存（cache-on-visit），标记断网可玩的课件 */
+  async function refreshOfflineBadges() {
+    if (!('caches' in window)) return;
+    try {
+      const cache = await caches.open('kidslab-courseware');
+      const keys = await cache.keys();
+      const next = new Set();
+      for (const req of keys) {
+        const m = new URL(req.url).pathname.match(/\/courseware\/([^/]+)\/(?:index\.html)?$/);
+        if (m) next.add(decodeURIComponent(m[1]));
+      }
+      const changed = next.size !== offlineIds.size || [...next].some((id) => !offlineIds.has(id));
+      offlineIds.clear();
+      next.forEach((id) => offlineIds.add(id));
+      if (changed && state.courses.length) renderGrid();
+    } catch { /* Cache API 不可用（如隐私模式）时静默降级 */ }
+  }
+
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', () => {
+      /* 更新策略保守：不 skipWaiting，新版本等所有页面关闭后接管 */
+      navigator.serviceWorker.register('sw.js').then(refreshOfflineBadges).catch(() => {});
+    });
+  }
+
   /* ---------- 启动 ---------- */
   el.search.value = state.q;
   applyChrome();
 
   fetch('courseware/index.json', { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((m) => { state.courses = m.courses || []; update(); })
+    .then((m) => { state.courses = m.courses || []; update(); return refreshOfflineBadges(); })
     .catch(() => {
       el.grid.innerHTML = '';
       el.empty.hidden = false;
@@ -480,4 +574,8 @@
       el.empty.querySelector('p').removeAttribute('data-i18n');
       $('#resetBtn').hidden = true;
     });
+  addEventListener('pageshow', () => {
+    if (state.courses.length) renderGrid();
+    refreshOfflineBadges();
+  });
 })();

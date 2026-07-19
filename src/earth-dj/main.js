@@ -3,7 +3,7 @@ import * as THREE from './vendor/three.module.min.js';
   'use strict';
   const I18N = {
     zh: {
-      doc: '地球调度员 · ZiXiLu',
+      doc: '地球调度员 · KidsLab',
       back: '返回平台',
       title: '地球调度员',
       eyebrow: '地球运行调度中心 · 新员工训练',
@@ -42,7 +42,7 @@ import * as THREE from './vendor/three.module.min.js';
       },
     },
     en: {
-      doc: 'Earth Dispatcher · ZiXiLu',
+      doc: 'Earth Dispatcher · KidsLab',
       back: 'Back to platform',
       title: 'Earth Dispatcher',
       eyebrow: 'Earth Operations · Rookie Dispatcher Training',
@@ -81,7 +81,7 @@ import * as THREE from './vendor/three.module.min.js';
       },
     },
   };
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

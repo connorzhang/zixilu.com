@@ -7,18 +7,17 @@
 
   const I18N = {
     zh: {
-      back: '返回平台', title: '函数变形记', langBtn: 'EN', doc: '函数变形记 · ZiXiLu',
+      back: '返回平台', title: '函数变形记', langBtn: 'EN', doc: '函数变形记 · KidsLab',
       types: { linear: '一次函数', quadratic: '二次函数', inverse: '反比例', sine: '正弦函数' },
       params: { a: '旋钮 a', b: '旋钮 b', c: '旋钮 c', k: '旋钮 k' },
     },
     en: {
-      back: 'Back to platform', title: 'Function Shapeshifter', langBtn: '中', doc: 'Function Shapeshifter · ZiXiLu',
+      back: 'Back to platform', title: 'Function Shapeshifter', langBtn: '中', doc: 'Function Shapeshifter · KidsLab',
       types: { linear: 'Linear', quadratic: 'Quadratic', inverse: 'Inverse', sine: 'Sine' },
       params: { a: 'Knob a', b: 'Knob b', c: 'Knob c', k: 'Knob k' },
     },
   };
-  let lang = localStorage.getItem('zixilu.lang') || 'zh';
-  if (!I18N[lang]) lang = 'zh';
+  let lang = window.cool.preferences.lang;
 
   const PRESETS = {
     linear: {
@@ -26,12 +25,16 @@
       fn: (p, x) => p.a * x + p.b,
       eq: (p) => `y = ${fmt(p.a)}x ${signed(p.b)}`,
       info: (p) => lang === 'zh'
-        ? [`斜率 <b>a = ${fmt(p.a)}</b>：${p.a > 0 ? '上坡 ↗' : p.a < 0 ? '下坡 ↘' : '水平线 →'}`,
-           `与 y 轴交于 <b>(0, ${fmt(p.b)})</b>`,
-           p.a !== 0 ? `与 x 轴交于 <b>(${fmt(-p.b / p.a)}, 0)</b>` : 'a = 0 时它只是一条水平线']
-        : [`Slope <b>a = ${fmt(p.a)}</b>: ${p.a > 0 ? 'uphill ↗' : p.a < 0 ? 'downhill ↘' : 'flat →'}`,
-           `Crosses the y-axis at <b>(0, ${fmt(p.b)})</b>`,
-           p.a !== 0 ? `Crosses the x-axis at <b>(${fmt(-p.b / p.a)}, 0)</b>` : 'With a = 0 it is just a flat line'],
+        ? [p.a === 0
+          ? `<b>a = 0</b> 时 y = ${fmt(p.b)} 是常函数，不再是一次函数`
+          : `斜率 <b>a = ${fmt(p.a)}</b>：${p.a > 0 ? '上坡 ↗' : '下坡 ↘'}`,
+        `与 y 轴交于 <b>(0, ${fmt(p.b)})</b>`,
+        p.a !== 0 ? `与 x 轴交于 <b>(${fmt(-p.b / p.a)}, 0)</b>` : '图像是一条水平线']
+        : [p.a === 0
+          ? `<b>a = 0</b> gives the constant function y = ${fmt(p.b)}, not a linear function with nonzero slope`
+          : `Slope <b>a = ${fmt(p.a)}</b>: ${p.a > 0 ? 'uphill ↗' : 'downhill ↘'}`,
+        `Crosses the y-axis at <b>(0, ${fmt(p.b)})</b>`,
+        p.a !== 0 ? `Crosses the x-axis at <b>(${fmt(-p.b / p.a)}, 0)</b>` : 'Its graph is a horizontal line'],
       marks: (p) => (p.a !== 0 ? [[0, p.b], [-p.b / p.a, 0]] : [[0, p.b]]),
     },
     quadratic: {
@@ -39,13 +42,15 @@
       fn: (p, x) => p.a * x * x + p.b * x + p.c,
       eq: (p) => `y = ${fmt(p.a)}x² ${signed(p.b, 'x')} ${signed(p.c)}`,
       info: (p) => {
-        if (Math.abs(p.a) < 0.05) return lang === 'zh' ? ['a ≈ 0，抛物线被压成了直线！'] : ['a ≈ 0 — the parabola collapses into a line!'];
+        if (p.a === 0) return lang === 'zh'
+          ? ['a = 0 时不再是二次函数，而是一次函数或常函数']
+          : ['With a = 0 this is no longer quadratic; it is linear or constant'];
         const vx = -p.b / (2 * p.a), vy = p.fnv ?? p.a * vx * vx + p.b * vx + p.c;
         return lang === 'zh'
-          ? [`开口 <b>${p.a > 0 ? '向上 ∪' : '向下 ∩'}</b>，a 越大越“瘦”`,
+          ? [`开口 <b>${p.a > 0 ? '向上 ∪' : '向下 ∩'}</b>；其余参数固定时，|a| 越大图像越窄`,
              `顶点 <b>(${fmt(vx)}, ${fmt(vy)})</b>`,
              `对称轴 <b>x = ${fmt(vx)}</b>`]
-          : [`Opens <b>${p.a > 0 ? 'upward ∪' : 'downward ∩'}</b>; bigger |a| = skinnier`,
+          : [`Opens <b>${p.a > 0 ? 'upward ∪' : 'downward ∩'}</b>; with other parameters fixed, bigger |a| means narrower`,
              `Vertex at <b>(${fmt(vx)}, ${fmt(vy)})</b>`,
              `Axis of symmetry <b>x = ${fmt(vx)}</b>`];
       },
@@ -58,14 +63,18 @@
     inverse: {
       params: { k: [-8, 8, 0.1, 4] },
       fn: (p, x) => (Math.abs(x) < 1e-6 ? NaN : p.k / x),
-      eq: (p) => `y = ${fmt(p.k)} / x`,
-      info: (p) => lang === 'zh'
-        ? [`k = <b>${fmt(p.k)}</b>，曲线在<b>第${p.k >= 0 ? '一、三' : '二、四'}象限</b>`,
+      eq: (p) => p.k === 0 ? 'y = 0 / x  (x ≠ 0)' : `y = ${fmt(p.k)} / x`,
+      info: (p) => p.k === 0
+        ? (lang === 'zh'
+          ? ['k = 0 时不属于反比例函数：在 x ≠ 0 上函数值为 0，x = 0 仍无定义']
+          : ['With k = 0 this is not an inverse variation: y = 0 for x ≠ 0, while x = 0 remains undefined'])
+        : (lang === 'zh'
+          ? [`k = <b>${fmt(p.k)}</b>，曲线在<b>第${p.k > 0 ? '一、三' : '二、四'}象限</b>`,
            '两条渐近线：<b>x = 0</b> 和 <b>y = 0</b>，曲线永远碰不到它们',
-           '|k| 越大，曲线离原点越远']
-        : [`k = <b>${fmt(p.k)}</b>: branches live in <b>quadrants ${p.k >= 0 ? 'I & III' : 'II & IV'}</b>`,
+           '固定 x ≠ 0 时，|k| 越大，|y| 越大']
+          : [`k = <b>${fmt(p.k)}</b>: branches live in <b>quadrants ${p.k > 0 ? 'I & III' : 'II & IV'}</b>`,
            'Two asymptotes: <b>x = 0</b> and <b>y = 0</b> — never touched',
-           'Bigger |k| pushes the curve away from the origin'],
+           'For a fixed x ≠ 0, bigger |k| means bigger |y|']),
       marks: () => [],
     },
     sine: {
@@ -73,12 +82,12 @@
       fn: (p, x) => p.a * Math.sin(p.b * x + p.c),
       eq: (p) => `y = ${fmt(p.a)}·sin(${fmt(p.b)}x ${signed(p.c)})`,
       info: (p) => lang === 'zh'
-        ? [`振幅 <b>|a| = ${fmt(Math.abs(p.a))}</b>：波峰有多高`,
-           `周期 <b>T = 2π/b ≈ ${fmt((2 * Math.PI) / p.b)}</b>：一次完整波动的长度`,
-           `相位 c = ${fmt(p.c)}：整条波左右平移`]
-        : [`Amplitude <b>|a| = ${fmt(Math.abs(p.a))}</b> — the wave height`,
-           `Period <b>T = 2π/b ≈ ${fmt((2 * Math.PI) / p.b)}</b> — length of one full wave`,
-           `Phase c = ${fmt(p.c)} shifts the whole wave sideways`],
+        ? [p.a === 0 ? 'a = 0 时是零函数，没有最小正周期' : `振幅 <b>|a| = ${fmt(Math.abs(p.a))}</b>：波峰有多高`,
+          p.a === 0 ? '函数值始终为 0' : `最小正周期 <b>T = 2π/b ≈ ${fmt((2 * Math.PI) / p.b)}</b>`,
+          `相位参数 c = ${fmt(p.c)}；水平平移量 <b>−c/b = ${fmt(-p.c / p.b)}</b>（弧度）`]
+        : [p.a === 0 ? 'With a = 0 this is the zero function and has no least positive period' : `Amplitude <b>|a| = ${fmt(Math.abs(p.a))}</b>`,
+          p.a === 0 ? 'The function value is always 0' : `Least positive period <b>T = 2π/b ≈ ${fmt((2 * Math.PI) / p.b)}</b>`,
+          `Phase parameter c = ${fmt(p.c)}; horizontal shift <b>−c/b = ${fmt(-p.c / p.b)}</b> radians`],
       marks: () => [],
     },
   };
@@ -90,6 +99,7 @@
   }
 
   const $ = (s) => document.querySelector(s);
+  const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const canvas = $('#plot');
   const ctx = canvas.getContext('2d');
   const VIEW = { x: 10.5, y: 10.5 }; /* 视野半径 */
@@ -118,9 +128,10 @@
       const div = document.createElement('div');
       div.className = 'sl';
       const label = document.createElement('label');
+      label.htmlFor = `slider-${type}-${p}`;
       label.innerHTML = `<span>${t.params[p]}</span><b id="v-${p}">${fmt(values[type][p])}</b>`;
       const input = document.createElement('input');
-      Object.assign(input, { type: 'range', min, max, step, value: values[type][p] });
+      Object.assign(input, { id: `slider-${type}-${p}`, type: 'range', min, max, step, value: values[type][p] });
       input.addEventListener('input', () => {
         values[type][p] = +input.value;
         $(`#v-${p}`).textContent = fmt(+input.value);
@@ -150,28 +161,28 @@
     ctx.clearRect(0, 0, w, h);
 
     /* 绘图纸底 */
-    ctx.fillStyle = '#0b1327';
+    ctx.fillStyle = cssVar('--plot-bg');
     ctx.fillRect(0, 0, w, h);
 
     /* 网格 */
     ctx.lineWidth = 1;
     for (let gx = -10; gx <= 10; gx++) {
       const [px] = toPx(gx, 0, w, h);
-      ctx.strokeStyle = gx === 0 ? '#41628f' : gx % 5 === 0 ? '#1e3155' : '#152544';
+      ctx.strokeStyle = gx === 0 ? cssVar('--grid-axis') : gx % 5 === 0 ? cssVar('--grid-major') : cssVar('--grid-minor');
       ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
     }
     for (let gy = -10; gy <= 10; gy++) {
       const [, py] = toPx(0, gy, w, h);
-      ctx.strokeStyle = gy === 0 ? '#41628f' : gy % 5 === 0 ? '#1e3155' : '#152544';
+      ctx.strokeStyle = gy === 0 ? cssVar('--grid-axis') : gy % 5 === 0 ? cssVar('--grid-major') : cssVar('--grid-minor');
       ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
     }
 
     /* 坐标轴 */
-    ctx.strokeStyle = '#7ea4d9';
+    ctx.strokeStyle = cssVar('--grid-axis');
     ctx.lineWidth = Math.max(2, w / 500);
     const [ox, oy] = toPx(0, 0, w, h);
     ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
-    ctx.fillStyle = '#7ea4d9';
+    ctx.fillStyle = cssVar('--grid-axis');
     ctx.font = `${Math.max(11, w / 70)}px ui-rounded, sans-serif`;
     for (let gx = -10; gx <= 10; gx += 5) {
       if (!gx) continue;
@@ -185,9 +196,9 @@
     }
 
     /* 曲线（发光双描）*/
-    for (const [width, color, alpha] of [[9, '#ffd166', 0.16], [3.2, '#ffd166', 1]]) {
+    for (const [width, alpha] of [[9, 0.16], [3.2, 1]]) {
       ctx.lineWidth = (width * w) / 900;
-      ctx.strokeStyle = color;
+      ctx.strokeStyle = cssVar('--curve');
       ctx.globalAlpha = alpha;
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -211,10 +222,10 @@
       if (!isFinite(mx) || !isFinite(my) || Math.abs(mx) > VIEW.x || Math.abs(my) > VIEW.y) continue;
       const [px, py] = toPx(mx, my, w, h);
       ctx.fillStyle = '#ff5d8f';
-      ctx.strokeStyle = '#0b1327';
+      ctx.strokeStyle = cssVar('--plot-bg');
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(px, py, Math.max(5, w / 160), 0, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#ffb3c9';
+      ctx.fillStyle = cssVar('--point-label');
       ctx.fillText(`(${fmt(mx)}, ${fmt(my)})`, px + 10, py - 10);
     }
 
@@ -222,26 +233,21 @@
     $('#info').innerHTML = preset.info(p).map((s) => `<p>${s}</p>`).join('');
   }
 
-  function applyLang() {
-    const t = I18N[lang];
-    document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = t[n.dataset.t]; });
-    $('#langBtn').textContent = t.langBtn;
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = t.doc;
-  }
-
-  $('#langBtn').addEventListener('click', () => {
-    lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('zixilu.lang', lang);
-    applyLang();
-    renderTabs();
-    renderSliders();
-    draw();
+  $('#langBtn').addEventListener('click', () => window.cool.preferences.toggleLang());
+  $('#themeBtn').addEventListener('click', () => window.cool.preferences.toggleTheme());
+  window.cool.bindI18n(I18N, {
+    onChange({ kind, lang: nextLang, theme, t }) {
+      $('#themeBtn').textContent = theme === 'light' ? '🌙' : '☀️';
+      if (kind === 'theme') { draw(); return; }
+      lang = nextLang;
+      $('#langBtn').textContent = t('langBtn');
+      document.title = t('doc');
+      renderTabs();
+      renderSliders();
+      draw();
+    },
   });
   addEventListener('resize', resize);
 
-  applyLang();
-  renderTabs();
-  renderSliders();
   resize();
 })();

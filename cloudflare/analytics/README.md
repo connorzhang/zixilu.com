@@ -1,4 +1,4 @@
-# CoolLearn Analytics Worker
+# KidsLab Analytics Worker
 
 接收课件埋点 beacon、写入 [Workers Analytics Engine](https://developers.cloudflare.com/analytics/analytics-engine/) 的 Cloudflare Worker。事件字典、SQL 查询手册见 [`docs/analytics.md`](../../docs/analytics.md)。
 
@@ -17,7 +17,7 @@ gh secret set CLOUDFLARE_ACCOUNT_ID
 
 之后 push 到 main 且 `cloudflare/analytics/**` 有变更时，`.github/workflows/deploy-analytics.yml` 自动部署；也可在 Actions 页面手动 Run workflow。
 
-当前生产 endpoint：**`https://cl-api.talkincode.net`**（已配置为仓库变量 `COOLLEARN_ANALYTICS_ENDPOINT`，Pages 构建自动注入；本地构建默认不注入，保持提交的 `courseware/` 干净）。
+当前生产 endpoint：**`https://cl-api.talkincode.net`**（已配置为仓库变量 `KIDSLAB_ANALYTICS_ENDPOINT`，Pages 构建自动注入；本地构建默认不注入，保持提交的 `courseware/` 干净）。
 
 ## 自定义域名
 
@@ -34,13 +34,13 @@ routes = [
 
 - **子域名避开 `analytics`/`track`/`stats` 等词**（当前用 `cl-api`），防止被 uBlock/AdGuard 等广告拦截列表按域名前缀误杀；
 - 绑定自定义域名要求 API token 在「Edit Cloudflare Workers」模板基础上，额外具有 **Zone → Workers Routes → Edit**（作用域选对应 zone）；只用 workers.dev 则不需要；
-- 换域名后记得同步更新仓库变量：`gh variable set COOLLEARN_ANALYTICS_ENDPOINT --body "https://<新域名>"`。
+- 换域名后记得同步更新仓库变量：`gh variable set KIDSLAB_ANALYTICS_ENDPOINT --body "https://<新域名>"`。
 
 ## 方式二：本地手动部署
 
 ```bash
 cd cloudflare/analytics
-npx wrangler deploy    # 用钥匙串 token：CLOUDFLARE_API_TOKEN=$(security find-generic-password -s CLOUDFLARE_COOLLEARN_TOKEN -w) npx wrangler deploy
+npx wrangler deploy    # 用钥匙串 token：CLOUDFLARE_API_TOKEN=$(security find-generic-password -s CLOUDFLARE_KIDSLAB_TOKEN -w) npx wrangler deploy
 ```
 
 可选加固：在 `wrangler.toml` 的 `ALLOWED_ORIGINS` 填入站点来源（如 `https://<用户名>.github.io`）后重新部署，可挡掉第三方伪造上报。
@@ -49,9 +49,9 @@ npx wrangler deploy    # 用钥匙串 token：CLOUDFLARE_API_TOKEN=$(security fi
 
 ```bash
 # 健康检查
-curl https://coollearn-analytics.<子域>.workers.dev
+curl https://kidslab-analytics.<子域>.workers.dev
 # 手动写一条测试事件
-curl -X POST https://coollearn-analytics.<子域>.workers.dev \
+curl -X POST https://kidslab-analytics.<子域>.workers.dev \
   -H 'content-type: text/plain' \
   -d '{"v":1,"c":"hanoi-tower","d":"testdev1","s":"testsess","l":"zh","p":"mouse","e":[{"n":"enter","t":0,"g":"","visits":1,"first":1}]}'
 ```

@@ -4,7 +4,7 @@
 
   const I18N = {
     zh: {
-      back: '返回平台', title: '汉诺塔挑战', langBtn: 'EN', doc: '汉诺塔挑战 · ZiXiLu',
+      back: '返回平台', title: '汉诺塔挑战', langBtn: 'EN', doc: '汉诺塔挑战 · KidsLab',
       discs: '盘子数', moves: '步数', minLabel: '最少', solve: '看看电脑怎么解', reset: '重新开始', again: '再来一局',
       tip0: '点一根柱子拿起最上面的盘子，再点另一根放下 🙌',
       tipHold: (n) => `拿起了 ${n} 号盘，放到哪根柱子？`,
@@ -16,7 +16,7 @@
       winBot: (m) => `电脑用最少的 ${m} 步完成了演示，轮到你啦！`,
     },
     en: {
-      back: 'Back to platform', title: 'Tower of Hanoi', langBtn: '中', doc: 'Tower of Hanoi · ZiXiLu',
+      back: 'Back to platform', title: 'Tower of Hanoi', langBtn: '中', doc: 'Tower of Hanoi · KidsLab',
       discs: 'Discs', moves: 'Moves', minLabel: 'min', solve: 'Watch the robot solve', reset: 'Restart', again: 'Play again',
       tip0: 'Tap a peg to pick up its top disc, tap another to drop 🙌',
       tipHold: (n) => `Holding disc ${n} — where to?`,
@@ -28,8 +28,7 @@
       winBot: (m) => `The robot finished in the minimum ${m} moves. Your turn!`,
     },
   };
-  let lang = localStorage.getItem('zixilu.lang') || 'zh';
-  if (!I18N[lang]) lang = 'zh';
+  let lang = window.cool.preferences.lang;
 
   const COLORS = ['#ef476f', '#ff9f1c', '#ffd166', '#06d6a0', '#4cc9f0', '#118ab2', '#9b5de5', '#f15bb5'];
 
@@ -218,13 +217,17 @@
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.title = tt.doc;
   }
-  $('#langBtn').addEventListener('click', () => {
-    lang = lang === 'zh' ? 'en' : 'zh';
-    localStorage.setItem('zixilu.lang', lang);
+  $('#langBtn').addEventListener('click', () => window.cool.preferences.toggleLang());
+  $('#themeBtn').addEventListener('click', () => window.cool.preferences.toggleTheme());
+  window.cool.preferences.subscribe(({ kind }) => {
+    $('#themeBtn').textContent = window.cool.preferences.theme === 'light' ? '🌙' : '☀️';
+    if (kind !== 'lang') return;
+    lang = window.cool.preferences.lang;
     applyLang();
     if (!state.solving) setTip(t().tip0);
   });
 
   applyLang();
+  $('#themeBtn').textContent = window.cool.preferences.theme === 'light' ? '🌙' : '☀️';
   reset(4);
 })();

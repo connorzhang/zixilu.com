@@ -1,5 +1,5 @@
 /* ============================================================
-   狐狸的石子 · ZiXiLu 双语/主题模板
+   狐狸的石子 · KidsLab 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '狐狸的石子 · ZiXiLu',
+      doc: '狐狸的石子 · KidsLab',
       back: '返回平台', title: '狐狸的石子',
       tip0: '每次拿 1–3 颗。狐狸很会算，但你也能从结局倒推。',
       eyebrow: '逆向推理森林', chooseFirst: '这个开局你要先手，还是让狐狸先？', humanFirst: '我先', foxFirst: '狐狸先',
@@ -27,7 +27,7 @@
       unlocked: '必胜眼镜解锁！发光按钮会提示“拿几颗”。',
     },
     en: {
-      doc: "The Fox's Stones · ZiXiLu",
+      doc: "The Fox's Stones · KidsLab",
       back: 'Back to platform', title: "The Fox's Stones",
       tip0: 'Take 1–3 stones. The fox calculates well, but you can reason backward.',
       eyebrow: 'Backward Reasoning Forest', chooseFirst: 'For this start, do you move first or let the fox?', humanFirst: 'I go first', foxFirst: 'Fox first',
@@ -47,7 +47,7 @@
     },
   };
 
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },
@@ -100,7 +100,7 @@
   /* ======================= 游戏区 · Game ======================= */
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
-  const SAVE_KEY = 'zixilu.foxstones';
+  const SAVE_KEY = 'kidslab.foxstones';
   const save = (() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; } })();
   const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* ignore */ } };
 

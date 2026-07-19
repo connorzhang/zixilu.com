@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>维恩太空港 · CoolLearn</title>
+  <title>维恩太空港 · KidsLab</title>
   <link rel="stylesheet" href="style.css" />
   <script>
     (() => {
       try {
-        const theme = localStorage.getItem('coollearn.theme')
+        const theme = localStorage.getItem('kidslab.theme')
           || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
-        const lang = localStorage.getItem('coollearn.lang')
+        const lang = localStorage.getItem('kidslab.lang')
           || (navigator.language?.startsWith('zh') ? 'zh' : 'en');
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       } catch { /* Browser privacy mode fallback. */ }

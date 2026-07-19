@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>📦 神秘盒子 · CoolLearn</title>
+  <title>📦 神秘盒子 · KidsLab</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
   <script>
     (() => {
       try {
-        const theme = localStorage.getItem('coollearn.theme')
+        const theme = localStorage.getItem('kidslab.theme')
           || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
-        const lang = localStorage.getItem('coollearn.lang')
+        const lang = localStorage.getItem('kidslab.lang')
           || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
         document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       } catch {}

@@ -1,20 +1,24 @@
 {
-  "name": "zixilu",
+  "name": "kidslab",
   "version": "1.0.0",
   "private": true,
-  "description": "自习路 ZiXiLu — K12 探索知识的每一步 / Every step of exploring knowledge",
+  "description": "KidsLab — K12 互动课件学习平台 / Interactive courseware platform for K12 students",
   "type": "module",
-  "coollearn": {
+  "kidslab": {
     "analyticsEndpoint": ""
   },
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
     "report": "node scripts/report.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "icons": "node scripts/icons.mjs",
     "vendor": "cp node_modules/three/build/three.module.min.js src/welcome/vendor/three.module.min.js"
   },
   "license": "MIT",
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "esbuild": "^0.28.1",
     "three": "^0.170.0"
   }

@@ -3,7 +3,7 @@
 
   const I18N = {
     zh: {
-      doc: '维恩太空港 · CoolLearn', back: '返回平台', title: '维恩太空港',
+      doc: '维恩太空港 · KidsLab', back: '返回平台', title: '维恩太空港',
       eyebrow: '塔台任务', parkHere: '停这里', both: '两个都要', neither: '两个都不是',
       incoming: '新飞船请求降落', hint: '💡 给点提示', reset: '↻ 重开本关',
       missionDone: '任务完成', next: '下一关 →',
@@ -35,7 +35,7 @@
       allDone: '再玩一次 ↻',
     },
     en: {
-      doc: 'Venn Spaceport · CoolLearn', back: 'Back to platform', title: 'Venn Spaceport',
+      doc: 'Venn Spaceport · KidsLab', back: 'Back to platform', title: 'Venn Spaceport',
       eyebrow: 'Control mission', parkHere: 'Park here', both: 'both rules', neither: 'neither rule',
       incoming: 'New ship requests landing', hint: '💡 Give me a hint', reset: '↻ Restart round',
       missionDone: 'Mission complete', next: 'Next round →',
@@ -111,7 +111,7 @@
     },
   ];
 
-  const LS = { lang: 'coollearn.lang', theme: 'coollearn.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get(key) { try { return localStorage.getItem(key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* Browser privacy mode. */ } },
@@ -259,6 +259,7 @@
     $('#modal').hidden = false;
     confetti();
     window.cool?.stage(`venn_level_${levelIndex + 1}`);
+    if (levelIndex === LEVELS.length - 1) window.cool?.complete?.();
   }
 
   function startLevel(index) {
@@ -268,6 +269,7 @@
     locked = false;
     $('#modal').hidden = true;
     render();
+    window.cool?.stage(`venn_level_${index + 1}_started`);
   }
 
   function nextLevel() {

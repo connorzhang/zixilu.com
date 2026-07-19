@@ -1,5 +1,5 @@
 /* ============================================================
-   🍳 机器人早餐 · ZiXiLu 双语/主题模板
+   🍳 机器人早餐 · KidsLab 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '🍳 机器人早餐 · ZiXiLu',
+      doc: '🍳 机器人早餐 · KidsLab',
       back: '返回平台',
       title: '机器人早餐',
       tip0: '点卡片，再点空槽；也可以拖进去。机器人会一张张照做！',
@@ -34,7 +34,7 @@
       l7: '豪华果酱吐司', l7g: '黄油和果酱都要对', l8: '自由厨房秀', l8g: '做一份能吃的早餐',
     },
     en: {
-      doc: '🍳 Robot Breakfast · ZiXiLu',
+      doc: '🍳 Robot Breakfast · KidsLab',
       back: 'Back to platform',
       title: 'Robot Breakfast',
       tip0: 'Tap a card, then an empty slot. Dragging works too. The robot obeys every card!',
@@ -61,7 +61,7 @@
     },
   };
 
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },
@@ -135,7 +135,7 @@
   ];
 
   const state = { level: 0, program: [], selected: null, running: false, current: -1, demoing: false, stars: {}, drag: null };
-  const saveKey = 'zixilu.robotbreakfast';
+  const saveKey = 'kidslab.robotbreakfast';
   try { state.stars = JSON.parse(localStorage.getItem(saveKey)) || {}; } catch { state.stars = {}; }
 
   const els = {

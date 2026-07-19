@@ -1,5 +1,5 @@
 /* ============================================================
-   酷学 CoolLearn — 星图模式 Star Map
+   KidsLab — 星图模式 Star Map
    全屏知识星座：课程 × 知识点 二部图，canvas 力导向布局。
    自包含模块：自行加载 courseware/index.json，
    从 CSS 变量读取学科色，从 <html lang> 读取语言。
@@ -157,7 +157,7 @@
   }
 
   /* ---------- 状态持久化：进入课程后可原样返回 ---------- */
-  const STORE = 'coollearn.starmap';
+  const STORE = 'kidslab.starmap';
   function saveState() {
     try {
       sessionStorage.setItem(STORE, JSON.stringify({

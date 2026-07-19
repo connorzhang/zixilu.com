@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-16T14:47:25.210Z",
+  "generatedAt": "2026-07-18T18:16:00.135Z",
   "tags": {
     "3D": {
       "en": "3D",
@@ -51,6 +51,10 @@
     },
     "单摆": {
       "en": "Pendulum",
+      "kind": "knowledge"
+    },
+    "变量": {
+      "en": "Variables",
       "kind": "knowledge"
     },
     "周长": {
@@ -262,8 +266,8 @@
     {
       "id": "welcome",
       "title": {
-        "zh": "欢迎来到自习路 · 紫犀鹿陪你探索宇宙",
-        "en": "Welcome to ZiXiLu · From a Lamp to the Cosmos"
+        "zh": "欢迎来到KidsLab · 从一盏灯到宇宙",
+        "en": "Welcome to KidsLab · From a Lamp to the Cosmos"
       },
       "description": {
         "zh": "一场 Three.js 宇宙拉远之旅：从书桌上的一盏灯，穿过城市与地球，抵达银河与宇宙深处。四行诗与轻史诗配乐随尺度生长，点击底部圆点可在六个尺度间穿梭。",
@@ -321,7 +325,11 @@
       "levels": [
         "primary"
       ],
-      "grades": [],
+      "grades": [
+        "g3",
+        "g5",
+        "g6"
+      ],
       "tags": [
         "分数",
         "小数"
@@ -426,6 +434,50 @@
         "四则运算"
       ],
       "path": "courseware/orchard-orders/index.html"
+    },
+    {
+      "id": "grid-tower",
+      "title": {
+        "zh": "格子大厦",
+        "en": "Grid Tower"
+      },
+      "description": {
+        "zh": "把 23×14 的大厦拆成四块施工区：20×10、20×4、3×10、3×4。算完局部房间再合并总数，用能亲手盖起来的面积模型理解多位数乘法与乘除互逆。",
+        "en": "Split a 23×14 tower into four build zones: 20×10, 20×4, 3×10 and 3×4. Solve each area, combine the rooms, and use a buildable area model to understand multi-digit multiplication and inverse division."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "乘法",
+        "运算",
+        "面积"
+      ],
+      "icon": "🏗️",
+      "order": 13,
+      "badge": "new",
+      "keywords": [
+        "Multiplication",
+        "multiplication",
+        "times tables",
+        "乘法口诀",
+        "arrays",
+        "交换律",
+        "commutative",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Area",
+        "area",
+        "圆的面积"
+      ],
+      "path": "courseware/grid-tower/index.html"
     },
     {
       "id": "hamster-fence",
@@ -870,6 +922,58 @@
       "path": "courseware/clock-town/index.html"
     },
     {
+      "id": "carry-factory",
+      "title": {
+        "zh": "进位工厂",
+        "en": "Carry-Over Factory"
+      },
+      "description": {
+        "zh": "开动四条数位流水线，把 10 颗珠子压成 1 个高位零件，也把 1 个高位零件拆成 10 个低位零件，亲手完成进位与退位。",
+        "en": "Run four place-value lines: press 10 parts into 1 higher-place part or split 1 into 10 lower-place parts to master carrying and borrowing."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g2",
+        "g3"
+      ],
+      "tags": [
+        "加减法",
+        "数位",
+        "运算",
+        "益智游戏"
+      ],
+      "icon": "⚙️",
+      "order": 24,
+      "badge": "new",
+      "keywords": [
+        "Addition & Subtraction",
+        "addition",
+        "subtraction",
+        "凑十法",
+        "make ten",
+        "数的分解",
+        "number bonds",
+        "Place Value",
+        "place value",
+        "十进制",
+        "大数",
+        "powers of ten",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/carry-factory/index.html"
+    },
+    {
       "id": "plant-lab",
       "title": {
         "zh": "植物生长实验室",
@@ -919,8 +1023,8 @@
         "en": "Pendulum Lab"
       },
       "description": {
-        "zh": "拖动摆球放手，测量真实周期，再和公式 T=2π√(L/g) 对比。去月球和木星上荡一荡试试？",
-        "en": "Drag the bob, let go, measure the real period, then compare with T=2π√(L/g). Fancy a swing on the Moon or Jupiter?"
+        "zh": "拖动摆球放手，对比非线性仿真周期与小角近似公式 T≈2π√(L/g)，探索不同参考重力。",
+        "en": "Release the bob and compare the nonlinear simulated period with the small-angle approximation T≈2π√(L/g) under different reference gravities."
       },
       "category": "physics",
       "levels": [
@@ -963,8 +1067,8 @@
         "en": "Acid-Base Magic Water"
       },
       "description": {
-        "zh": "往烧杯里倒入柠檬汁、肥皂水……换一种指示剂，看看溶液变出什么颜色？理解 pH 的秘密。",
-        "en": "Pour lemon juice or soapy water into the beaker, switch indicators, and watch the colours change. Discover the secret of pH."
+        "zh": "选择典型样品并切换指示剂，观察示意颜色与 pH 的关系；每次选择都会换成一杯新样品。",
+        "en": "Choose a typical sample and switch indicators to explore the modelled relationship between colour and pH; each choice replaces the sample."
       },
       "category": "chemistry",
       "levels": [
@@ -1233,6 +1337,48 @@
         "algorithm"
       ],
       "path": "courseware/sort-olympics/index.html"
+    },
+    {
+      "id": "wizard-jars",
+      "title": {
+        "zh": "巫师的罐子",
+        "en": "The Wizard's Jars"
+      },
+      "description": {
+        "zh": "把金币、龙的怒气和颜色装进会变化的魔法罐，用赋值咒语让数值增长、翻倍，再借一个空罐完成经典交换谜题。",
+        "en": "Store coins, dragon anger, and colors in changing magic jars. Use assignment spells to update and double values, then borrow an empty jar to solve the classic swap puzzle."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4",
+        "g5"
+      ],
+      "tags": [
+        "变量",
+        "编程启蒙"
+      ],
+      "icon": "🫙",
+      "order": 55,
+      "badge": "new",
+      "keywords": [
+        "Variables",
+        "variable",
+        "variables",
+        "赋值",
+        "assignment",
+        "更新变量",
+        "update variable",
+        "临时变量",
+        "temporary variable",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程"
+      ],
+      "path": "courseware/wizard-jars/index.html"
     },
     {
       "id": "mystery-box",

@@ -1,5 +1,5 @@
 /**
- * CoolLearn analytics ingest worker
+ * KidsLab analytics ingest worker
  *
  * 接收课件埋点 beacon（POST text/plain JSON），逐条写入 Workers Analytics Engine。
  * 数据点 schema 与查询手册见仓库 docs/analytics.md。
@@ -29,7 +29,7 @@ function respond(body, status, request, env) {
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return respond(null, 204, request, env);
-    if (request.method !== 'POST') return respond('coollearn analytics: ok', 200, request, env);
+    if (request.method !== 'POST') return respond('kidslab analytics: ok', 200, request, env);
 
     // 可选来源白名单（wrangler.toml ALLOWED_ORIGINS，逗号分隔；留空则不校验）
     const allowed = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);

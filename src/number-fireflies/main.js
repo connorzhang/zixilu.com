@@ -1,5 +1,5 @@
 /* ============================================================
-   数字萤火虫 · ZiXiLu 双语/主题模板
+   数字萤火虫 · KidsLab 双语/主题模板
    —— 「语言 & 主题」段落是平台约定，整段复制、按需加 key，勿改机制
    ============================================================ */
 (() => {
@@ -8,7 +8,7 @@
   /* ================= 语言 & 主题 · Language & Theme ================= */
   const I18N = {
     zh: {
-      doc: '数字萤火虫 · ZiXiLu',
+      doc: '数字萤火虫 · KidsLab',
       back: '返回平台',
       title: '数字萤火虫',
       tip0: '用手指画圈套住萤火虫，数字加起来等于灯笼就会点亮森林！',
@@ -31,7 +31,7 @@
       sillyFace: '>:P',
     },
     en: {
-      doc: 'Number Fireflies · ZiXiLu',
+      doc: 'Number Fireflies · KidsLab',
       back: 'Back to platform', title: 'Number Fireflies',
       tip0: 'Draw a loop around fireflies. If their numbers match the lantern, the forest lights up!',
       lantern: 'Lantern target', modeAdd: 'Lasso numbers that add to it', modeSub: 'Lasso the extra light to let go', modeRain: 'Firefly rain: catch target sets',
@@ -54,7 +54,7 @@
     },
   };
 
-  const LS = { lang: 'zixilu.lang', theme: 'zixilu.theme' };
+  const LS = { lang: 'kidslab.lang', theme: 'kidslab.theme' };
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 忽略 */ } },

@@ -14,7 +14,7 @@
 
 - **署名（Attribution）** — 你必须给出适当的署名，提供指向本许可协议的链接，并标明是否对原始作品作了修改。建议署名格式：
 
-  > 酷学 CoolLearn — https://github.com/jamiesun/coollearn （CC BY 4.0）
+  > KidsLab — https://talkincode.github.io/kidslab/ （CC BY 4.0）
 
 完整法律文本 / Full legal code:
 <https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans> ·

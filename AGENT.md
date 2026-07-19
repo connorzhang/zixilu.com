@@ -1,45 +1,66 @@
-# AGENT.md — 自习路 ZiXiLu
+# AGENT.md — KidsLab
 
-AI 编码代理工作指南。本项目是纯静态的 K12 互动课件平台，无后端、无框架运行时，由 GitHub Pages 托管。
+AI 编码代理工作指南。本项目是纯静态的 K12 互动课件平台，无后端、无框架运行时，由 GitHub Pages 与 Cloudflare Pages 双渠道托管。
 
 ## 常用命令
 
 ```bash
 npm ci            # 安装依赖(esbuild、three)
 npm run build     # 构建:校验 course.json + 压缩 js/css → courseware/ + 生成 index.json
+npm run test:unit # 知识断言格式与覆盖门禁
 npm run preview   # 本地预览 http://localhost:8080
+npm run test:e2e  # Playwright smoke:主站交互 + 全课件桌面/手机加载验收
 npm run vendor    # 更新 three.js 到 src/welcome/vendor/
+npm run icons     # logo.svg 变更后重新生成 PWA 图标(assets/icons/)
 ```
 
-没有测试和 lint;`npm run build` 即校验,改动后必须运行并确保通过(退出码 0)。课件改动提交前,还必须逐项过一遍下方「提交前自检清单」。
+没有 lint;改动后必须运行 `npm run build` 与 `npm run test:e2e` 并确保通过(退出码 0)。课件改动提交前,还必须逐项过一遍下方「提交前自检清单」。
 
 ## 目录结构与所有权
 
 ```
 index.html          # 主站入口
-assets/             # 主站 css/js/字体/logo(手写,非构建产物)
+manifest.webmanifest # PWA manifest(fullscreen 壳 + 图标)
+sw.js               # ⛔ Service Worker 构建产物 —— 由 build 从 scripts/sw.js 生成,不要手改
+assets/             # 主站 css/js/字体/logo(手写,非构建产物;icons/ 由 npm run icons 生成)
 src/<id>/           # ✏️ 课件源码 —— 在这里开发
   course.json       #    元数据(必需,构建时校验)
   index.html        #    课件入口(必需)
   *.css / *.js      #    课件资源
 courseware/         # ⛔ 构建产物(minify) + index.json —— 不要手改,由 build 生成
 docs/courseware-plan/status.md # 计划状态清单:已完成/未实现/待对齐
-scripts/build.mjs   # 构建/校验逻辑(分类、学段白名单在此)
+scripts/build.mjs   # 构建/校验逻辑(分类、学段白名单在此;末尾生成 index.html 指纹与 sw.js)
+scripts/sw.js       # Service Worker 源码模板(缓存策略在此)
+scripts/icons.mjs   # PWA 图标生成:logo.svg 变更后运行 npm run icons 并提交 assets/icons/
 scripts/serve.mjs   # 预览服务器
+scripts/sdk/core.js # 平台 SDK:偏好、声明式 i18n、analytics 兼容入口
 scripts/track.js    # 埋点脚本源码,构建时内联注入课件(见 docs/analytics.md)
 scripts/report.mjs  # 行为分析终端报表: npm run report
+tests/e2e/          # Playwright smoke:主站筛选与全部清单课件 + PWA/离线验收
+playwright.config.js # 桌面 1280×800 + 手机 375×667 两档配置
 cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml 自动部署)
-.github/workflows/deploy.yml  # push main → 自动构建发布 Pages
+.github/workflows/deploy.yml  # push main → 自动构建发布 GitHub Pages + Cloudflare Pages
 .github/workflows/deploy-analytics.yml  # cloudflare/analytics 变更 → 自动部署 Worker
 ```
 
-**关键规则:改课件只改 `src/`,然后 `npm run build` 重新生成 `courseware/`,两者一起提交。**
+**关键规则:改课件只改 `src/`,然后 `npm run build` 重新生成 `courseware/`,两者一起提交。改主站 assets 或 scripts/sw.js 后同样要重新 build(index.html 指纹与 sw.js 会更新),产物一起提交。**
+
+## PWA 与离线缓存
+
+主站是可安装 PWA(`manifest.webmanifest`,`display: fullscreen`)。缓存分层见 `scripts/sw.js` 模板注释:
+
+- **主站壳**(index.html + assets + 课件清单)按预缓存内容整体 hash 版本化预缓存,发版自动换代清理
+- **课件** network-first + cache-on-visit(`kidslab-courseware` 运行时缓存):在线永远最新(发版不"粘死"),玩过的课件断网可重玩;主站卡片据 Cache API 显示「可离线」角标
+- **更新保守**:不 `skipWaiting`,新 SW 等所有页面关闭后接管,避免孩子玩到一半被刷新
+- SW 只拦截同源 GET;analytics 上报离线时自然丢弃(尽力而为语义,无离线队列)
+- 触控:主站 CSS 与注入式 SDK 均设 `touch-action: manipulation`,消除双击缩放手势仲裁延迟;课件内 `touch-action: none` 的拖拽画布不受影响
+- 本地离线验证:`npm run preview` 访问主站与某课件后停掉服务器,重开页面应能从缓存加载;e2e 由 `tests/e2e/pwa.spec.js` 覆盖
 
 ## 添加新课件
 
-1. 从模板起步:复制 `docs/courseware-template/` 四个文件到 `src/<courseware-id>/`(目录名即 `id`),模板已内置双语(`zixilu.lang`)与深浅主题(`zixilu.theme`)机制,用法见 `docs/courseware-template/README.md`
+1. 从模板起步:复制 `docs/courseware-template/` 五个文件到 `src/<courseware-id>/`(目录名即 `id`),模板通过平台 SDK 复用双语与深浅主题机制,用法见 `docs/courseware-template/README.md`
 2. 编写 `index.html` + 样式脚本
-3. 添加 `course.json`(schema 见下),运行 `npm run build` 校验
+3. 添加 `course.json`(schema 见下)与 `facts.md`(格式见下),运行 `npm run build` 校验
 
 `course.json` 字段(由 `scripts/build.mjs` 强校验):
 
@@ -55,6 +76,29 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 | `order` | 可选,数字小的在前 |
 | `pinned` | 可选,全站唯一,已被 `welcome` 占用 |
 | `badge` | 可选,`"new"` 显示新品角标 |
+
+### 知识断言
+
+每个新课件必须有 `src/<id>/facts.md`。它是审核知识正确性的靶子，不会复制到运行时 `courseware/` 产物。格式固定为:
+
+```markdown
+# <id> 知识断言
+
+## 适用范围
+- 覆盖范围与明确不覆盖的情况
+
+## 知识断言
+- [F1] 一条可独立核对、且课件实际教授或依赖的事实/公式/规则。[S1]
+
+## 来源
+- [S1] 权威来源名称、章节或页码；官方链接（如有）
+```
+
+- 每条断言必须引用至少一个已定义的 `[S编号]`;有争议的表述要给精确章节或页码
+- 公式要写单位、变量范围和适用条件;不要把近似值写成精确相等
+- 不列课件没有教授或依赖的背景知识,不以 AI 生成内容代替人工核对来源
+- `scripts/facts-legacy.json` 是存量债务清单:修改存量课件的知识内容时,必须补 `facts.md` 并移出该清单
+- 构建会拒绝既无 `facts.md`、也未登记为存量债务的课件;已有断言的课件不能继续留在债务清单
 
 ## 计划清单维护规约
 
@@ -81,16 +125,16 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 4. 每个会修改系统状态的操作至少验证一次失败后的恢复或回滚
 5. 每次新增一级业务功能,必须同步新增对应 E2E 并更新 `docs/courseware-plan/status.md` 的验收矩阵
 
-当前仓库尚无 E2E 测试框架;因此未覆盖项必须在验收矩阵中保留为"缺口",不得写成已验证。若本轮无法补齐 E2E,提交说明要明确该验证缺口仍存在。
+当前 smoke 层覆盖主站搜索/分类筛选，以及清单中全部课件在桌面与手机视口下的零报错加载、资源失败、可见横向溢出和语言/主题偏好重载。玩法逻辑、知识正确性、拖拽手感、视觉质量与纵向首屏布局仍需人工验收，不能写成已由 E2E 验证。
 
 ## 课件编写约定
 
 - **完全独立**:每个课件自带全部资源,只用相对路径,不引用其他课件或主站 assets
 - **无构建依赖**:源码即浏览器可运行的原生 HTML/CSS/JS(ES Module 可用);第三方库以本地 vendor 文件引入(参考 `src/welcome/vendor/`),不用 CDN
-- **中英双语**:界面文案提供 zh/en,读写 `localStorage: zixilu.lang` 与主站同步语言偏好
-- **主题适配**:遵循深浅主题;主站配色变量见 `assets/css/app.css`
+- **中英双语**:界面文案提供 zh/en,使用 `window.cool.bindI18n()` 与 `window.cool.preferences` 同步语言偏好
+- **主题适配**:使用 `window.cool.preferences` 切换深浅主题;主站配色变量见 `assets/css/app.css`
 - **面向 K12**:交互直观、文案友好,适合小学到高中学生;质量底线见下方「质量规约」
-- **行为埋点(可选)**:埋点脚本由构建注入,课件可用可选链调用 `window.cool?.stage('level2')` 汇报阶段、`window.cool?.track('flip')` 汇报核心动作(未注入埋点时自然空操作);给"孩子做了什么"起名而非"点了哪个按钮",每课件 5~10 个即可,详见 `docs/analytics.md`
+- **进度与行为埋点**:`window.cool?.stage('level2')` 始终把课件记为“玩过”;在最终通关边界调用 `window.cool?.complete?.()`,可无限复玩的课件则在首个完整成功闭环调用;`window.cool?.track('flip')` 仅在配置 analytics 时上报核心动作。给"孩子做了什么"起名而非"点了哪个按钮",每课件 5~10 个即可,详见 `docs/sdk.md` 与 `docs/analytics.md`
 
 ## 质量规约(每个课件必须达标)
 
@@ -139,9 +183,11 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 改完课件,逐项确认后再提交;有一项不过就回去修,不要跳过。
 
 - [ ] `npm run build` 通过(退出码 0),`src/` 与 `courseware/` 一起提交
+- [ ] `npm run test:e2e` 通过(退出码 0),新增课件已自动纳入桌面/手机 smoke
 - [ ] 以目标学段孩子的身份完整玩一遍:30 秒内上手,全程无需说明书
 - [ ] 场景经得起看:光影/材质/比例不粗糙,无默认灰盒、无穿模、无明显违和
 - [ ] 文案全部说人话,zh/en 双语齐全,切换语言即时生效且无漏翻
+- [ ] `facts.md` 仅包含课件实际教授/依赖的知识,每条断言已按所引权威来源人工核对
 - [ ] 知识点、公式、单位、方向零错误
 - [ ] 边界情况玩不死:0/负数/最大值/连点/中途重开都正常,控制台零报错
 - [ ] 儿童字号达标：正文/题干/线索/操作提示 ≥16px，辅助说明 ≥14px，按钮与关键数值 ≥16px；375px 下核心文字不缩小
@@ -153,7 +199,7 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 
 ## 部署
 
-push 到 `main` 自动触发 workflow:`npm ci` → `npm run build` → 组装 `_site/`(index.html + assets + courseware)→ 发布 GitHub Pages。无需手动操作。
+push 到 `main` 自动触发 workflow:`npm ci` → 无 analytics 构建 → 安装 Chromium 并运行 `npm run test:e2e` → 按仓库变量重新生成发布产物 → 组装同一份 `_site`(index.html + manifest.webmanifest + sw.js + assets + courseware)→ 分别发布 GitHub Pages 与 Cloudflare Pages。Cloudflare Pages 项目名固定为 `kidslab-app`（`kidslab` 已被他人占用），自定义入口为 `https://kidslab.talkincode.net/`；首次启用需在 Cloudflare 创建 Pages 项目，Production branch 设为 `main`，配置 `CLOUDFLARE_PAGES_API_TOKEN`（需 Account → Cloudflare Pages → Edit；不要复用仅有 Worker 权限的 analytics token；多账号时同时配置 `CLOUDFLARE_ACCOUNT_ID`），在 Pages 项目 Custom domains 绑定 `kidslab.talkincode.net`，并确认 DNS 记录 `kidslab CNAME kidslab-app.pages.dev` 已生效。国内可达性必须依据多地区/多运营商实测记录更新 README，实测通过前不得承诺“国内稳定访问”。无需手动操作。
 
 ## 注意事项
 

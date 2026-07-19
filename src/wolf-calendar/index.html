@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>🌕 月相狼历 · ZiXiLu</title>
+  <title>🌕 月相狼历 · KidsLab</title>
   <link rel="stylesheet" href="style.css" />
   <script>
     (() => {
       try {
-        const t = localStorage.getItem('zixilu.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const t = localStorage.getItem('kidslab.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = t;
-        const l = localStorage.getItem('zixilu.lang') || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
+        const l = localStorage.getItem('kidslab.lang') || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
         document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
       } catch {}
     })();
