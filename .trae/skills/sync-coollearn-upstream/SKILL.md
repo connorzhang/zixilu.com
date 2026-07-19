@@ -53,18 +53,18 @@ npm run build
 ```powershell
 Remove-Item -Path deploy -Recurse -Force -ErrorAction SilentlyContinue
 mkdir deploy
-Copy-Item -Path index.html, assets, courseware -Destination deploy -Recurse
+Copy-Item -Path index.html, sw.js, manifest.webmanifest, assets, courseware -Destination deploy -Recurse
 Compress-Archive -Path deploy\* -DestinationPath deploy.zip -Force
 ```
-2. 动态生成宝塔部署脚本 `bt_deploy.py` (使用宝塔 API 的 `SaveFileBody` 和 `AddCrontab` 接口上传并解压 base64 编码的 zip 文件，API Key 可通过系统环境变量或上下文获取)。
+2. 动态生成 SSH 部署脚本 `ssh_deploy.py` (使用 `paramiko` 直连服务器上传文件并静默解压，以突破宝塔 API 对大文件 Base64 的截断限制)。
 3. 执行部署脚本：
 ```bash
-python bt_deploy.py
+python ssh_deploy.py
 ```
 
 ### 6. 清理现场 (Clean Up)
 ```powershell
-Remove-Item -Path bt_deploy.py, deploy.zip, deploy -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path ssh_deploy.py, deploy.zip, deploy -Recurse -Force -ErrorAction SilentlyContinue
 ```
 
 ## 汇报
