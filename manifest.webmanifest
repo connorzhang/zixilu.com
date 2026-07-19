@@ -1,7 +1,7 @@
 {
-  "name": "KidsLab · 互动课件学习乐园",
-  "short_name": "KidsLab",
-  "description": "为小学到高中学生打造的互动课件学习乐园 / An interactive courseware playground for K12 students",
+  "name": "自习路 ZiXiLu · 互动课件学习乐园",
+  "short_name": "自习路",
+  "description": "自习路 ZiXiLu — 紫犀鹿陪你探索知识的每一步 / Every step of exploring knowledge",
   "id": "./",
   "start_url": "./",
   "scope": "./",

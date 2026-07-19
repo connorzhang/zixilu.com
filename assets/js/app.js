@@ -87,9 +87,9 @@
   /* ---------- 文案 ---------- */
   const I18N = {
     zh: {
-      siteName: 'KidsLab',
-      siteSub: 'K12 Playground',
-      docTitle: 'KidsLab · 互动课件学习乐园',
+      siteName: '自习路',
+      siteSub: '探索知识的每一步',
+      docTitle: '自习路 ZiXiLu · 紫犀鹿陪你探索知识的每一步',
       secLevel: '学段',
       secGrade: '年级',
       secCats: '分类',
@@ -126,9 +126,9 @@
       },
     },
     en: {
-      siteName: 'KidsLab',
-      siteSub: 'K12 Playground',
-      docTitle: 'KidsLab · Interactive Courseware Playground',
+      siteName: 'ZiXiLu',
+      siteSub: 'Every step of exploring',
+      docTitle: 'ZiXiLu · Every Step of Exploring Knowledge', 
       secLevel: 'Stage',
       secGrade: 'Grade',
       secCats: 'Subjects',

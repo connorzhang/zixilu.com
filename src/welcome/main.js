@@ -34,10 +34,10 @@ const STAGE_META = [
 
 const I18N = {
   zh: {
-    docTitle: '欢迎来到KidsLab · 从一盏灯到宇宙',
+    docTitle: '欢迎来到自习路 · 紫犀鹿陪你探索知识',
     back: '返回平台',
     kicker: 'K12 · 互动课件学习乐园',
-    title: 'KidsLab',
+    title: '自习路 ZiXiLu',
     cta: '进入课程乐园 →',
     credit: '为 6–18 岁的好奇心而造',
     nogl: '你的浏览器暂不支持 WebGL，但学习的星辰依然为你闪耀 ✨',
@@ -48,10 +48,10 @@ const I18N = {
     journeyAria: '宇宙旅程', jumpTo: '前往：',
   },
   en: {
-    docTitle: 'Welcome to KidsLab · From a Lamp to the Cosmos',
+    docTitle: 'Welcome to ZiXiLu · Explore with Purple Rhino Deer',
     back: 'Back to platform',
     kicker: 'K12 · Interactive Courseware Playground',
-    title: 'KidsLab',
+    title: 'ZiXiLu',
     cta: 'Enter the playground →',
     credit: 'Built for curious minds aged 6–18',
     nogl: 'Your browser lacks WebGL, but the stars of learning still shine for you ✨',

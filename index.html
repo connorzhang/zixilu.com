@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="KidsLab — 为小学到高中学生打造的互动课件学习乐园 / An interactive courseware playground for K12 students" />
+  <meta name="description" content="自习路 ZiXiLu — 紫犀鹿陪你 探索知识的每一步 / Every step of exploring knowledge" />
   <meta name="color-scheme" content="light dark" />
-  <title>KidsLab · 互动课件学习乐园</title>
+  <title>自习路 ZiXiLu · 紫犀鹿陪你探索知识的每一步</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#2b2440" />
@@ -22,11 +22,11 @@
     <!-- ======= 侧栏 Sidebar ======= -->
     <aside class="sidebar" id="sidebar" aria-label="导航">
       <div class="sidebar__head">
-        <a class="brand" href="./" aria-label="KidsLab 首页">
+        <a class="brand" href="./" aria-label="ZiXiLu 首页"> 
           <img class="brand__mark" src="assets/logo.svg" alt="" width="42" height="42" />
           <span class="brand__text">
-            <b data-i18n="siteName">KidsLab</b>
-            <small data-i18n="siteSub">K12 Playground</small>
+            <b data-i18n="siteName">自习路</b>
+            <small data-i18n="siteSub">探索知识的每一步</small>
           </span>
         </a>
         <button class="icon-btn sidebar__collapse" id="collapseBtn" type="button"
@@ -55,7 +55,7 @@
         <button class="progress-clear" id="clearProgressBtn" type="button" data-i18n="clearProgress" hidden>
           清除本机进度
         </button>
-        <p class="sidebar__ver">KidsLab <span id="courseTotal"></span></p>
+        <p class="sidebar__ver">ZiXiLu <span id="courseTotal"></span></p>
       </div>
     </aside>
 
@@ -127,7 +127,12 @@
 
       <footer class="foot">
         <span data-i18n="footMade">用 ❤ 为好奇心而建</span>
-        <a href="https://github.com/talkincode/kidslab" target="_blank" rel="noopener">GitHub</a>
+        
+        <div class="foot-stats" aria-label="访问统计" title="站点访问统计" style="display: flex; align-items: center; gap: 4px; margin-left: auto;">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> <span id="vercount_value_site_pv">...</span>
+          <span style="margin: 0 4px; opacity: 0.3">|</span>   
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> <span id="vercount_value_site_uv">...</span>
+        </div>
       </footer>
     </main>
   </div>
@@ -152,5 +157,6 @@
 
   <script src="assets/js/app.js?v=67de7f0b"></script>
   <script src="assets/js/starmap.js?v=4673236f"></script>
+  <script defer src="https://cn.vercount.one/js"></script>
 </body>
 </html>
