@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>🏥 虫虫医院 · KidsLab</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('kidslab.theme')
+          || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+        const l = localStorage.getItem('kidslab.lang')
+          || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
+        document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      } catch { /* Private mode fallback. */ }
+    })();
+  </script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const g=window,r=g.cool||{};if(r.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const w="bug-hospital",b=location.pathname.split("/").filter(Boolean),E=b.at(-1)||"",A=E.includes(".")?b.at(-2):E,f=w.startsWith("__")?A:w,l={get(t,n=null){try{const e=localStorage.getItem(t);return e===null?n:e}catch{return n}},set(t,n){try{return localStorage.setItem(t,n),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},d=new Set,S=new Set(["zh","en"]),I=new Set(["light","dark"]),C=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let m="light";try{m=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let s=l.get("kidslab.lang",C),c=l.get("kidslab.theme",m);S.has(s)||(s=C),I.has(c)||(c=m);function p(){document.documentElement.lang=s==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=c}function T(t,n){const e={kind:t,value:n};for(const o of[...d])o(e);g.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:n}}))}const z={get lang(){return s},get theme(){return c},setLang(t){if(!S.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==s&&(s=t,l.set("kidslab.lang",t),p(),T("lang",t))},setTheme(t){if(!I.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==c&&(c=t,l.set("kidslab.theme",t),p(),T("theme",t))},toggleLang(){this.setLang(s==="zh"?"en":"zh")},toggleTheme(){this.setTheme(c==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return d.add(t),()=>d.delete(t)}};function D(t,n={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const e=n.root||document;if(!e.querySelectorAll&&!e.matches)throw new TypeError("i18n root must be a Document or Element");function o(a,...h){const i=t[s]?.[a]??t.zh?.[a]??t.en?.[a];return typeof i=="function"?i(...h):i??a}function y(a="lang"){const h=[];e.matches?.("[data-t]")&&h.push(e),e.querySelectorAll&&h.push(...e.querySelectorAll("[data-t]"));for(const i of h){const L=o(i.dataset.t);typeof L=="string"&&(i.textContent=L)}n.onChange?.({kind:a,lang:s,theme:c,t:o})}const $=z.subscribe(({kind:a})=>{a==="lang"?y("lang"):n.onChange?.({kind:a,lang:s,theme:c,t:o})});return y("init"),{t:o,render:y,destroy:$}}const u=f?`kidslab.progress.${f}`:"";function _(){if(!u)return null;try{const t=JSON.parse(l.get(u,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function k(t,n){if(!u)return null;const e=_()||{},o={status:e.status==="completed"?"completed":t,stage:n||e.stage||"",updatedAt:Date.now()};return e.status===o.status&&e.stage===o.stage?e:(l.set(u,JSON.stringify(o)),o)}const P={get:_,clear(){return u?l.remove(u):!1}};r.sdkVersion=2,r.courseId=f,r.storage=l,r.preferences=z,r.bindI18n=D,r.progress=P,typeof r.track!="function"&&(r.track=()=>{}),r.stage=t=>{typeof t!="string"||!t||k("played",t.slice(0,48))},r.complete=()=>k("completed"),g.cool=r,p()})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title">🏥 <span data-t="title">虫虫医院</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="声音开启" aria-pressed="true">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="theme">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="mission card" aria-live="polite">
+      <div class="case-id"><span data-t="caseLabel">病床</span> <b id="caseNumber">01</b></div>
+      <div class="mission-copy">
+        <h2 id="caseName">…</h2>
+        <p id="caseGoal">…</p>
+      </div>
+      <div class="progress" id="progress" aria-label="progress"></div>
+    </section>
+
+    <p class="tip" id="tip" aria-live="polite">…</p>
+
+    <section class="hospital">
+      <section class="patient-stage card">
+        <div class="room-sign"><span class="status-dot" id="statusDot"></span><span id="statusText">…</span></div>
+        <div class="window"><span>☁️</span><span>☀️</span></div>
+        <div class="patient-wrap" id="patientWrap">
+          <div class="patient-shadow"></div>
+          <div class="patient" id="patient">🤖</div>
+          <div class="bandage">🩹</div>
+        </div>
+        <div class="symptom" id="symptom">…</div>
+        <div class="floor-line"></div>
+      </section>
+
+      <section class="debug-panel card">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow" data-t="chart">电子病历 · 程序</span>
+            <b id="programName">…</b>
+          </div>
+          <span class="phase-badge" id="phaseBadge">…</span>
+        </div>
+        <p class="action-nudge" id="actionNudge" data-t="firstAction">👆 第一步：点一行，猜猜 bug 藏在哪里</p>
+        <div class="code-list" id="codeList"></div>
+      </section>
+
+      <aside class="monitor card">
+        <div class="monitor-head">
+          <span data-t="monitor">变量监护仪</span>
+          <span class="heart" id="heart">♥</span>
+        </div>
+        <svg class="ecg" viewBox="0 0 220 54" role="img" aria-label="program pulse">
+          <path class="ecg-grid" d="M0 27H220M22 0V54M66 0V54M110 0V54M154 0V54M198 0V54" />
+          <polyline id="pulse" points="0,27 38,27 48,27 55,7 64,46 72,18 82,27 220,27" />
+        </svg>
+        <div class="watch-list" id="watchList"></div>
+        <div class="output-box">
+          <span data-t="output">程序说</span>
+          <b id="outputValue">…</b>
+        </div>
+      </aside>
+
+      <section class="surgery card" id="surgery" hidden>
+        <div class="surgery-icon">🩺</div>
+        <div class="surgery-copy">
+          <span class="eyebrow" data-t="surgery">微创手术 · 只能改一行</span>
+          <h3 id="surgeryTitle">…</h3>
+        </div>
+        <div class="patches" id="patches"></div>
+      </section>
+    </section>
+
+    <section class="controls">
+      <button class="btn btn--ghost" id="resetBtn" type="button" data-t="reset">↻ 重开本例</button>
+      <button class="btn btn--step" id="stepBtn" type="button" disabled>👆 <span data-t="chooseLine">先预测病灶行</span></button>
+      <button class="btn" id="nextBtn" type="button" hidden><span data-t="nextCase">下一位病人</span> →</button>
+    </section>
+
+    <section class="win" id="win" hidden>
+      <div class="win-card">
+        <div class="win-seal">全部康复</div>
+        <p class="win-emoji">🎓</p>
+        <h2 data-t="winTitle">首席调试医生！</h2>
+        <p data-t="winText">你没有乱改代码，而是先预测、再单步观察、最后只修病灶。真正的程序员就是这样抓 bug 的。</p>
+        <div class="report" id="report"></div>
+        <button class="btn" id="replayBtn" type="button" data-t="replay">再值一次班</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="onboarding card" id="onboarding" role="dialog" aria-labelledby="onboardingTitle" hidden>
+    <span class="onboarding__tag" data-t="onboardingTag">新手值班卡</span>
+    <h2 id="onboardingTitle" data-t="onboardingTitle">值班医生上岗</h2>
+    <p class="onboarding__lead" data-t="onboardingLead">别急着改代码。像医生一样，按这 3 步抓住 bug：</p>
+    <ol class="onboarding__steps">
+      <li><b data-t="guidePredict">① 先猜病灶</b><span data-t="guidePredictDesc">点一行你觉得有问题的代码。</span></li>
+      <li><b data-t="guideTrace">② 单步听诊</b><span data-t="guideTraceDesc">每点一次执行一行，同时看变量变化。</span></li>
+      <li><b data-t="guideRepair">③ 只改一行</b><span data-t="guideRepairDesc">虫虫现身后，选一针让程序康复。</span></li>
+    </ol>
+    <button class="btn onboarding__start" id="guideStartBtn" type="button" data-t="guideStart">开始问诊</button>
+  </aside>
+
+  <script src="main.js"></script>
+</body>
+</html>

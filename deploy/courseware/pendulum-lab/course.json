@@ -1,0 +1,25 @@
+{
+  "id": "pendulum-lab",
+  "title": {
+    "zh": "单摆实验室",
+    "en": "Pendulum Lab"
+  },
+  "description": {
+    "zh": "拖动摆球放手，对比非线性仿真周期与小角近似公式 T≈2π√(L/g)，探索不同参考重力。",
+    "en": "Release the bob and compare the nonlinear simulated period with the small-angle approximation T≈2π√(L/g) under different reference gravities."
+  },
+  "category": "physics",
+  "levels": [
+    "junior",
+    "senior"
+  ],
+  "grades": [],
+  "tags": [
+    "单摆",
+    "重力",
+    "月球",
+    "实验"
+  ],
+  "icon": "🪀",
+  "order": 30
+}
