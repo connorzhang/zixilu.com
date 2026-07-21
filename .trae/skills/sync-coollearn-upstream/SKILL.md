@@ -54,7 +54,7 @@ npm run build
 Remove-Item -Path deploy -Recurse -Force -ErrorAction SilentlyContinue
 mkdir deploy
 Copy-Item -Path index.html, sw.js, manifest.webmanifest, assets, courseware -Destination deploy -Recurse
-Compress-Archive -Path deploy\* -DestinationPath deploy.zip -Force
+python -c "import os, zipfile; zf = zipfile.ZipFile('deploy.zip', 'w', zipfile.ZIP_DEFLATED); [zf.write(os.path.join(r, f), os.path.relpath(os.path.join(r, f), 'deploy').replace('\\\\', '/')) for r, d, files in os.walk('deploy') for f in files]; zf.close()"
 ```
 2. 动态生成 SSH 部署脚本 `ssh_deploy.py` (使用 `paramiko` 直连服务器上传文件并静默解压，以突破宝塔 API 对大文件 Base64 的截断限制)。
 3. 执行部署脚本：
