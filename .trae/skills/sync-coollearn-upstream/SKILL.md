@@ -36,7 +36,8 @@ git merge upstream/main --no-edit
   - 必须保留“紫犀鹿陪你探索知识”等定制文案。
 - **`src/welcome/index.html` & `src/welcome/style.css`**：
   - 必须保留右下角的排版布局（`.stage` align-items/justify-content 为 flex-end）。
-  - 必须保留 `<title>` 中的“自习路 ZiXiLu”，以及 kicker 为“探索知识的每一步”，`<h1>` 标题为“ZiXiLu”。
+  - 必须保留 `<html data-theme="dark">` 默认深色模式。
+  - 必须保留 `<title>` 中的“自习路”，以及 kicker 为“探索知识的每一步”，`<h1>` 标题为“自习路”（去除 ZiXiLu 字样）。
 - **视觉资产**：
   - 确保 `assets/logo.svg` 和 `assets/favicon.svg` 使用的是我们的“紫犀鹿”图形，不被上游覆盖。
 
