@@ -78,7 +78,8 @@ body {
 
 .title {
   margin: 0;
-  font-size: clamp(56px, 11.5vw, 132px);
+  font-size: clamp(32px, 6vw, 64px);
+  opacity: 0.85;
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: 2px;
@@ -96,7 +97,7 @@ body {
 .poem__line {
   margin: 0;
   font-family: "Kaiti SC", "STKaiti", "KaiTi", "FZKaiTi", "Noto Serif SC", Georgia, serif;
-  font-size: clamp(15px, 2.2vw, 21px);
+  font-size: clamp(13px, 1.8vw, 18px);
   font-weight: 600;
   line-height: 2;
   letter-spacing: 2.5px;
@@ -213,7 +214,7 @@ body {
   .poem { margin-top: 10px; }
   .poem__line { line-height: 1.7; }
   .cta-row { margin-top: 16px; }
-  .title { font-size: clamp(44px, 9vh, 80px); }
+  .title { font-size: clamp(28px, 5vh, 48px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; }

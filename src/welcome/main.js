@@ -37,7 +37,7 @@ const I18N = {
     docTitle: '欢迎来到自习路 · 紫犀鹿陪你探索知识',
     back: '返回平台',
     kicker: 'K12 · 互动课件学习乐园',
-    title: '自习路 ZiXiLu',
+    title: '自习路',
     cta: '进入课程乐园 →',
     credit: '为 6–18 岁的好奇心而造',
     nogl: '你的浏览器暂不支持 WebGL，但学习的星辰依然为你闪耀 ✨',
