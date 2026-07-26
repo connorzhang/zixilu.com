@@ -1,2 +1,0 @@
-To github.com:connorzhang/zixilu.com.git
-   dc953d1..20f0dba  main -> main
