@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>四色王国 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=da776b44" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="four-color-kingdom",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="chip chip--back" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1><span aria-hidden="true">🎨</span> <span data-t="title">四色王国</span></h1>
+    <div class="topbar__actions">
+      <button class="chip chip--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="chip chip--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="chip chip--lang" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="course" id="course">
+    <section class="brief card">
+      <div class="brief__number"><small>MAP</small><strong id="missionNumber">01</strong></div>
+      <div class="brief__copy">
+        <p id="missionKicker">迎宾图 · 先会分邻居</p>
+        <h2 id="missionTitle">相邻领地，不能同色</h2>
+        <p id="missionText" hidden>点一块领地，再点颜料桶。共享边界的邻居必须换颜色。</p>
+      </div>
+      <nav class="mission-nav" id="missionNav" aria-label="王国地图任务"></nav>
+    </section>
+
+    <section class="workspace">
+      <section class="atlas card">
+        <div class="atlas__status">
+          <p id="status" role="status" aria-live="polite">点领地，再点颜料。</p>
+          <div class="meters" aria-label="上色进度">
+            <div class="meter">
+              <span data-t="painted">已上色</span>
+              <strong><b id="paintedCount">0</b>/<b id="regionCount">4</b></strong>
+            </div>
+            <div class="meter">
+              <span data-t="buckets">颜料桶</span>
+              <strong><b id="usedColors">0</b>/<b id="budgetCount">4</b></strong>
+            </div>
+            <div class="meter meter--coin">
+              <span data-t="treasury">国库</span>
+              <strong id="coinText">🪙 4</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-shell" id="mapShell">
+          <div class="map-glow" aria-hidden="true"></div>
+          <svg class="kingdom-map" id="kingdomMap" viewBox="0 0 100 100" role="img" aria-label="王国地图"></svg>
+          <div class="map-stamp" aria-hidden="true"><span>FOUR</span><b>COLORS</b></div>
+        </div>
+
+        <div class="conflict-strip" id="conflictStrip" hidden></div>
+      </section>
+
+      <aside class="desk card">
+        <div class="desk__head">
+          <div>
+            <p id="deskKicker">ROYAL PAINT DESK / 宫廷颜料台</p>
+            <strong id="deskTitle">选色 · 上色 · 交卷</strong>
+          </div>
+          <span aria-hidden="true">👑</span>
+        </div>
+
+        <p class="panel-label" id="paletteLabel" data-t="paletteGuide" hidden>点领地，再点颜料桶。预算内越少越好。</p>
+        <div class="palette" id="palette" role="listbox" aria-label="颜料桶"></div>
+
+        <div class="rule-card" id="ruleCard" hidden>
+          <span aria-hidden="true">📜</span>
+          <p id="ruleText">共享边界的领地不能同色；只碰角点的可以同色。</p>
+        </div>
+
+        <div class="insight" id="insightCard" hidden>
+          <span id="lessonIcon" aria-hidden="true">4</span>
+          <p id="lessonText">先给中间的领地上色，邻居就自动被「挤」开。</p>
+        </div>
+
+        <div class="desk__actions">
+          <button class="secondary" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">轻提示</span></button>
+          <button class="secondary" id="clearBtn" type="button"><span aria-hidden="true">↺</span> <span data-t="clear">清空重画</span></button>
+          <button class="primary" id="checkBtn" type="button"><span data-t="check">呈上地图</span> <span aria-hidden="true">→</span></button>
+          <button class="primary" id="nextBtn" type="button" hidden><span data-t="next">下一张地图</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="completeModal" hidden>
+    <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="medal" aria-hidden="true">🎨<i></i></div>
+      <p data-t="finalKicker">四张王国地图全部上色</p>
+      <h2 id="completeTitle" data-t="finalTitle">你摸到了四色定理的手感！</h2>
+      <p data-t="finalText">相邻不同色、预算能压到 3 或 4，再刁钻的平面地图也不会逼你拿出第五桶颜料。</p>
+      <button class="primary" id="playAgainBtn" type="button" data-t="playAgain">再巡一遍王国</button>
+    </section>
+  </div>
+
+  <script src="main.js?v=3a536d58"></script>
+</body>
+</html>

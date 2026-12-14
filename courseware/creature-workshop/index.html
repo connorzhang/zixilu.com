@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>造兽工坊 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=6846cc15" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="creature-workshop",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <div class="sand-bg" aria-hidden="true">
+    <i class="blob blob--sun"></i>
+    <i class="blob blob--leaf"></i>
+    <i class="blob blob--dune"></i>
+  </div>
+
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title"><span aria-hidden="true">🦎</span> <span data-t="title">造兽工坊</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="brief card">
+      <div class="brief__camp">
+        <small data-t="campLabel">委托</small>
+        <strong id="campNumber">01</strong>
+      </div>
+      <div class="brief__copy">
+        <p class="eyebrow" id="campKicker">第一站 · 沙漠</p>
+        <h2 id="campTitle">拼一只能在热沙子上活两天的动物</h2>
+        <p id="status" role="status" aria-live="polite">先给它选耳朵、皮毛、脚和一件装备。</p>
+      </div>
+      <div class="meters" aria-label="生存仪">
+        <div class="meter">
+          <span data-t="hourLabel">小时</span>
+          <strong id="hourValue">0</strong>
+        </div>
+        <div class="lamp" id="liveLamp" data-state="idle">
+          <span class="lamp__dot" aria-hidden="true"></span>
+          <strong id="liveText">待放生</strong>
+        </div>
+      </div>
+    </section>
+
+    <nav class="camp-nav" id="campNav" aria-label="栖息地"></nav>
+
+    <section class="workspace">
+      <section class="scene card" aria-labelledby="sceneTitle">
+        <div class="scene__head">
+          <div>
+            <p class="section-label" data-t="yardLabel">放生场</p>
+            <h2 id="sceneTitle" data-t="yardTitle">看看它怎么过活</h2>
+          </div>
+          <button class="ghost-btn" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">轻提示</span></button>
+        </div>
+
+        <div class="stage" id="stage" data-habitat="desert" data-run="idle">
+          <div class="sky" aria-hidden="true">
+            <span class="sun"></span>
+            <span class="moon"></span>
+            <span class="cloud c1"></span>
+            <span class="cloud c2"></span>
+            <span class="flake f1"></span>
+            <span class="flake f2"></span>
+            <span class="flake f3"></span>
+          </div>
+          <div class="ground" aria-hidden="true">
+            <span class="prop prop-a"></span>
+            <span class="prop prop-b"></span>
+            <span class="prop prop-c"></span>
+          </div>
+          <div class="beast" id="beast" data-ears="" data-coat="" data-feet="" data-extra="">
+            <span class="beast__ear beast__ear--l"></span>
+            <span class="beast__ear beast__ear--r"></span>
+            <span class="beast__head">
+              <span class="beast__eye"></span>
+              <span class="beast__eye"></span>
+              <span class="beast__nose"></span>
+              <span class="beast__tongue"></span>
+            </span>
+            <span class="beast__hump"></span>
+            <span class="beast__body"></span>
+            <span class="beast__leg beast__leg--l"></span>
+            <span class="beast__leg beast__leg--r"></span>
+            <span class="beast__foot beast__foot--l"></span>
+            <span class="beast__foot beast__foot--r"></span>
+            <span class="beast__tail"></span>
+          </div>
+          <div class="fame" id="fameCard" hidden>
+            <p class="fame__kicker" id="fameKicker">生存名人堂</p>
+            <strong id="fameTitle">耳廓狐</strong>
+            <span id="fameText">原来大耳朵是沙漠里的空调。</span>
+          </div>
+        </div>
+        <p class="lesson" id="lessonText" hidden>没有最好的身体，只有最合适的身体。</p>
+      </section>
+
+      <aside class="tools card">
+        <div class="tools__head">
+          <div>
+            <p class="section-label" data-t="partsLabel">零件库</p>
+            <h2 id="toolsTitle" data-t="partsTitle">给它换装</h2>
+          </div>
+          <button class="ghost-btn" id="restartBtn" type="button" data-t="restart">重新开坊</button>
+        </div>
+        <div class="slot-nav" id="slotNav"></div>
+        <div class="part-grid" id="partGrid"></div>
+        <button class="action" id="releaseBtn" type="button" data-t="release">放生 48 小时</button>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="completeModal" hidden>
+    <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="modal__burst" aria-hidden="true">🦎❄️🏝️</div>
+      <p class="modal__kicker" data-t="finalKicker">三站放生完成</p>
+      <h2 id="completeTitle" data-t="finalTitle">没有最好的身体，只有最合适的身体！</h2>
+      <p data-t="finalText">大耳朵在沙漠是空调，到了暴风雪里就成了漏风窗。同一零件，换个地方命运就反转。</p>
+      <button class="action" id="playAgainBtn" type="button" data-t="playAgain">再造一窝</button>
+    </section>
+  </div>
+
+  <script type="module" src="main.js?v=39ddc52f"></script>
+</body>
+</html>

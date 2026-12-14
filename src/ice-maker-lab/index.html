@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="切开制冰机，灌水、开压缩机，观察蒸发器吸热结冰、冷凝器把热搬到房间。" />
+  <meta name="color-scheme" content="light dark" />
+  <title>制冰实验室 · KidsLab</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="../../scripts/sdk/core.js" data-kidslab-sdk></script>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('kidslab.theme')
+          || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const lang = localStorage.getItem('kidslab.lang')
+          || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      } catch { /* private mode */ }
+    })();
+  </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 制冰机剖面"></canvas>
+  <p class="nogl" id="nogl" hidden data-t="nogl">这台设备暂时不能显示 3D 制冰机，请换用支持 WebGL 的浏览器。</p>
+
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title">🧊 <span data-t="title">制冰实验室</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-pressed="false" aria-label="关闭声音">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="仪器读数">
+    <div class="hud__chip"><span class="hud__label" data-t="moldTemp">冰格温度</span><b id="moldReading">22.0 °C</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="iceProgress">结冰</span><b id="iceReading">0%</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="roomHeat">搬到房间的热</span><b id="roomReading">0.0 kJ</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="cubes">冰块</span><b id="cubeReading">0</b></div>
+  </section>
+
+  <div class="coach" id="coach" role="status" aria-live="polite">
+    <span class="coach__icon">◎</span>
+    <div>
+      <b id="coachTitle">先灌水，再开压缩机</b>
+      <p id="feedback">热不会消失，只是被搬走。</p>
+    </div>
+  </div>
+
+  <div class="view-dock" role="group" aria-label="观察视角">
+    <button class="view-btn is-on" type="button" data-view="stage" aria-pressed="true"><span data-t="viewStage">整机</span></button>
+    <button class="view-btn" type="button" data-view="loop" aria-pressed="false"><span data-t="viewLoop">回路</span></button>
+    <button class="view-btn" type="button" data-view="condenser" aria-pressed="false"><span data-t="viewCond">散热</span></button>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel__quick">
+      <button class="btn btn--big" id="fillBtn" type="button">💧 <span data-t="fill">灌水</span></button>
+      <button class="btn btn--big btn--power" id="powerBtn" type="button" aria-pressed="false">⏻ <span data-t="power">开压缩机</span></button>
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="doorBtn" type="button" aria-pressed="false">🚪 <span data-t="door">打开箱门</span></button>
+        <button class="btn btn--ghost" id="harvestBtn" type="button" disabled>🧊 <span data-t="harvest">取冰</span></button>
+      </div>
+    </div>
+    <button class="panel__handle" id="panelHandle" type="button" aria-expanded="true">
+      <span data-t="panelTitle">观测台</span><i id="panelArrow">▾</i>
+    </button>
+    <div class="panel__body" id="panelBody">
+      <section class="panel__group">
+        <p class="panel__label" data-t="speed">压缩机快慢</p>
+        <div class="seg" role="group" aria-label="压缩机快慢">
+          <button class="seg__btn" type="button" data-speed="1"><span data-t="slow">慢</span></button>
+          <button class="seg__btn is-on" type="button" data-speed="2"><span data-t="mid">中</span></button>
+          <button class="seg__btn" type="button" data-speed="3"><span data-t="fast">快</span></button>
+        </div>
+      </section>
+
+      <section class="panel__group">
+        <p class="panel__label" data-t="loopTitle">冷媒四步旅行</p>
+        <ol class="loop" id="loopSteps">
+          <li data-step="comp"><b data-t="stepComp">① 压缩机</b><span data-t="stepCompD">加压变热</span></li>
+          <li data-step="cond"><b data-t="stepCond">② 冷凝器</b><span data-t="stepCondD">向房间放热</span></li>
+          <li data-step="exp"><b data-t="stepExp">③ 节流阀</b><span data-t="stepExpD">降压变冷</span></li>
+          <li data-step="evap"><b data-t="stepEvap">④ 蒸发器</b><span data-t="stepEvapD">吸走水的热</span></li>
+        </ol>
+      </section>
+
+      <section class="observe-card" id="foundCard" hidden>
+        <b data-t="foundTitle">热被搬走了，不是消失了</b>
+        <p id="foundText" data-t="foundText">冰格变冷结冰时，机器侧面的散热管会变热。水里的热加上压缩机做的功，都去了房间。</p>
+      </section>
+
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="hintBtn" type="button" aria-expanded="false">💡 <span data-t="hint">给我一点提示</span></button>
+        <button class="btn btn--ghost" id="resetBtn" type="button">↻ <span data-t="reset">重新实验</span></button>
+      </div>
+      <p id="hintText" class="panel__hint" hidden data-t="hintText">先灌水，关好门，开压缩机。盯着冰格温度往 0°C 掉；结冰还要再等一会儿，因为化成冰还得继续吸热。</p>
+      <p class="model-note" data-t="modelNote">教学示意：时间已加快，读数不是真实冰箱的精确值。</p>
+    </div>
+  </aside>
+
+  <p class="foot-tip" data-t="footTip">拖空白转视角 · 滚轮缩放 · 点部件看它在干什么</p>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

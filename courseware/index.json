@@ -1,9 +1,17 @@
 {
-  "generatedAt": "2026-07-26T18:38:37.303Z",
+  "generatedAt": "2026-12-14T14:21:09.879Z",
   "tags": {
     "3D": {
       "en": "3D",
       "kind": "form"
+    },
+    "DNA": {
+      "en": "DNA",
+      "kind": "knowledge"
+    },
+    "万有引力": {
+      "en": "Gravitation",
+      "kind": "knowledge"
     },
     "三视图": {
       "en": "Three Views",
@@ -11,6 +19,14 @@
     },
     "乘法": {
       "en": "Multiplication",
+      "kind": "knowledge"
+    },
+    "事件驱动": {
+      "en": "Event-Driven Programming",
+      "kind": "knowledge"
+    },
+    "二进制": {
+      "en": "Binary",
       "kind": "knowledge"
     },
     "人体": {
@@ -27,6 +43,10 @@
     },
     "光合作用": {
       "en": "Photosynthesis",
+      "kind": "knowledge"
+    },
+    "光学": {
+      "en": "Optics",
       "kind": "knowledge"
     },
     "函数": {
@@ -49,6 +69,18 @@
       "en": "Addition & Subtraction",
       "kind": "knowledge"
     },
+    "加速度": {
+      "en": "Acceleration",
+      "kind": "knowledge"
+    },
+    "动物": {
+      "en": "Animals",
+      "kind": "knowledge"
+    },
+    "化石": {
+      "en": "Fossils",
+      "kind": "knowledge"
+    },
     "单摆": {
       "en": "Pendulum",
       "kind": "knowledge"
@@ -63,6 +95,14 @@
     },
     "圆": {
       "en": "Circles",
+      "kind": "knowledge"
+    },
+    "圆周运动": {
+      "en": "Circular Motion",
+      "kind": "knowledge"
+    },
+    "地层": {
+      "en": "Rock Layers",
       "kind": "knowledge"
     },
     "地球运动": {
@@ -85,12 +125,24 @@
       "en": "Space & Cosmos",
       "kind": "knowledge"
     },
+    "官能团": {
+      "en": "Functional Groups",
+      "kind": "knowledge"
+    },
     "实验": {
       "en": "Experiment",
       "kind": "form"
     },
+    "密度": {
+      "en": "Density",
+      "kind": "knowledge"
+    },
     "小数": {
       "en": "Decimals",
+      "kind": "knowledge"
+    },
+    "平方根": {
+      "en": "Square Roots",
       "kind": "knowledge"
     },
     "平面图形": {
@@ -107,6 +159,10 @@
     },
     "投影": {
       "en": "Projection",
+      "kind": "knowledge"
+    },
+    "抛体运动": {
+      "en": "Projectile Motion",
       "kind": "knowledge"
     },
     "排序算法": {
@@ -137,6 +193,10 @@
       "en": "Constellations",
       "kind": "knowledge"
     },
+    "显微镜": {
+      "en": "Microscope",
+      "kind": "knowledge"
+    },
     "月球": {
       "en": "The Moon",
       "kind": "knowledge"
@@ -145,12 +205,20 @@
       "en": "Moon Phases",
       "kind": "knowledge"
     },
+    "有机化合物": {
+      "en": "Organic Compounds",
+      "kind": "knowledge"
+    },
     "条件判断": {
       "en": "Conditionals",
       "kind": "knowledge"
     },
     "植物": {
       "en": "Plants",
+      "kind": "knowledge"
+    },
+    "欧姆定律": {
+      "en": "Ohm's Law",
       "kind": "knowledge"
     },
     "水循环": {
@@ -163,6 +231,10 @@
     },
     "消化系统": {
       "en": "Digestive System",
+      "kind": "knowledge"
+    },
+    "混合物": {
+      "en": "Mixtures",
       "kind": "knowledge"
     },
     "溶液": {
@@ -189,6 +261,10 @@
       "en": "Magnets",
       "kind": "knowledge"
     },
+    "空气": {
+      "en": "Air",
+      "kind": "knowledge"
+    },
     "空间想象": {
       "en": "Spatial Reasoning",
       "kind": "knowledge"
@@ -205,6 +281,14 @@
       "en": "Algorithms",
       "kind": "knowledge"
     },
+    "细胞": {
+      "en": "Cell",
+      "kind": "knowledge"
+    },
+    "统计与抽样": {
+      "en": "Statistics & Sampling",
+      "kind": "knowledge"
+    },
     "编程启蒙": {
       "en": "Coding Basics",
       "kind": "knowledge"
@@ -217,6 +301,10 @@
       "en": "Observation",
       "kind": "knowledge"
     },
+    "计算机原理": {
+      "en": "Computer Principles",
+      "kind": "knowledge"
+    },
     "计量单位": {
       "en": "Units & Measurement",
       "kind": "knowledge"
@@ -225,12 +313,40 @@
       "en": "Debugging",
       "kind": "knowledge"
     },
+    "质量": {
+      "en": "Mass",
+      "kind": "knowledge"
+    },
+    "质量守恒": {
+      "en": "Conservation of Mass",
+      "kind": "knowledge"
+    },
+    "运动": {
+      "en": "Motion",
+      "kind": "knowledge"
+    },
     "运算": {
       "en": "Arithmetic",
       "kind": "knowledge"
     },
+    "适应": {
+      "en": "Adaptation",
+      "kind": "knowledge"
+    },
+    "透镜": {
+      "en": "Lenses",
+      "kind": "knowledge"
+    },
     "递归": {
       "en": "Recursion",
+      "kind": "knowledge"
+    },
+    "速度": {
+      "en": "Velocity",
+      "kind": "knowledge"
+    },
+    "遗传": {
+      "en": "Heredity",
       "kind": "knowledge"
     },
     "酸碱": {
@@ -442,8 +558,8 @@
         "en": "Combo Closet"
       },
       "description": {
-        "zh": "给小羊驼搭出每一套不重样的帽子和上衣，让组合树一枝枝开花；最后反过来为 12 套时装秀搭配设计进货单。",
-        "en": "Dress a little alpaca in every unique hat-and-top outfit and watch a combination tree bloom, then work backward to stock exactly 12 fashion-show looks."
+        "zh": "把帽子和上衣拖到小羊驼身上，咔嚓拍下每一套不重样的搭配挂上照片墙；最后反过来为 12 套时装秀设计两张不同的进货单。",
+        "en": "Drag hats and tops onto a little alpaca, snap every unique outfit onto the photo wall, then work backward to design two different stock orders for a 12-look fashion show."
       },
       "category": "math",
       "levels": [
@@ -488,8 +604,8 @@
         "en": "Grid Tower"
       },
       "description": {
-        "zh": "把 23×14 的大厦拆成四块施工区：20×10、20×4、3×10、3×4。算完局部房间再合并总数，用能亲手盖起来的面积模型理解多位数乘法与乘除互逆。",
-        "en": "Split a 23×14 tower into four build zones: 20×10, 20×4, 3×10 and 3×4. Solve each area, combine the rooms, and use a buildable area model to understand multi-digit multiplication and inverse division."
+        "zh": "把 23×14 的大厦拆成四块彩色施工区，算对一块就看它满墙窗户逐格亮起；通关还有竖式 X 光揭秘每一行来自哪块楼。最后化身拆迁队，一层层炸掉 312 间房，亲手拆出除法。",
+        "en": "Split a 23×14 tower into four colour-coded build zones and watch every window light up as you solve each block, then see a long-multiplication X-ray map each line to a zone. Finally join the demolition crew and blast 312 rooms floor by floor to uncover division."
       },
       "category": "math",
       "levels": [
@@ -667,8 +783,8 @@
         "en": "Rolling Wheel Park"
       },
       "description": {
-        "zh": "拖着蘸了颜料的车轮滚一圈：画出的线总是直径的 3.14 倍——这个倍数就是 π！再把圆切成小片、拼成长方形，圆面积公式 πr² 一看就明白。",
-        "en": "Roll a paint-dipped wheel one full turn: the line is always about 3.14 diameters long — that's π! Then slice a circle into pieces and rebuild it as a rectangle to see why area = πr²."
+        "zh": "拖着蘸了颜料的车轮滚一圈，量出这条线有多长。换三种大小的轮子比一比，圆周率 π 会自己从你的记录表里冒出来。再把圆切成小片拼成长方形，就看懂了圆面积公式 πr²。",
+        "en": "Roll a paint-dipped wheel one full turn and measure the line it paints. Compare three wheel sizes and π emerges from your own data table. Then slice a circle and rebuild it as a rectangle to see where area = πr² comes from."
       },
       "category": "math",
       "levels": [
@@ -860,8 +976,8 @@
         "en": "Ice Cream Geometry"
       },
       "description": {
-        "zh": "长方形纸片一转成圆柱、三角形一转成圆锥——旋转体亲眼看见！再用圆锥杯舀冰淇淋倒进等底等高的圆柱杯：一杯、两杯、三杯刚好满，×1/3 的秘密有了画面。",
-        "en": "Spin a rectangle into a cylinder and a triangle into a cone — solids of revolution before your eyes! Then scoop with a cone cup into a cylinder of equal base and height: one, two, three scoops fill it exactly. The 1/3 finally makes sense."
+        "zh": "长方形纸片一转成圆柱、三角形一转成圆锥——旋转体亲眼看见！再用圆锥杯舀冰淇淋倒进等底等高的圆柱杯，大中小三种杯子各倒一遍：圆锥体积和圆柱的关系，是你自己数出来的。",
+        "en": "Spin a rectangle into a cylinder and a triangle into a cone — solids of revolution before your eyes! Then scoop with a cone cup into a cylinder of equal base and height, once for each of three cup sizes: you count your way to how cone volume relates to cylinder volume."
       },
       "category": "math",
       "levels": [
@@ -917,7 +1033,12 @@
         "junior",
         "senior"
       ],
-      "grades": [],
+      "grades": [
+        "g8",
+        "g9",
+        "g10",
+        "g11"
+      ],
       "tags": [
         "函数"
       ],
@@ -1016,6 +1137,49 @@
       "path": "courseware/clock-town/index.html"
     },
     {
+      "id": "angle-golf",
+      "title": {
+        "zh": "角度高尔夫",
+        "en": "Angle Golf"
+      },
+      "description": {
+        "zh": "不用拖动瞄准线，直接报出角度击球：从 0° 直推、锐角穿门，一路打到三墙反弹的几何神仙球。",
+        "en": "Call the angle instead of dragging an aim line: master a 0° putt, thread an acute-angle gate, then finish with a three-bank geometry trick shot."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4"
+      ],
+      "tags": [
+        "平面图形",
+        "实验",
+        "益智游戏"
+      ],
+      "icon": "⛳",
+      "order": 24,
+      "badge": "new",
+      "keywords": [
+        "2D Shapes",
+        "2d shapes",
+        "长方形",
+        "rectangle",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/angle-golf/index.html"
+    },
+    {
       "id": "carry-factory",
       "title": {
         "zh": "进位工厂",
@@ -1068,6 +1232,366 @@
       "path": "courseware/carry-factory/index.html"
     },
     {
+      "id": "square-root-lab",
+      "title": {
+        "zh": "平方根建筑师",
+        "en": "Square Root Builder"
+      },
+      "description": {
+        "zh": "输入正方形面积，用蓝图看懂平方根、整数夹逼、根式化简与小数近似。",
+        "en": "Enter a square's area and use a live blueprint to explore square roots, integer bounds, radical simplification, and decimal estimates."
+      },
+      "category": "math",
+      "levels": [
+        "junior",
+        "senior"
+      ],
+      "grades": [
+        "g7",
+        "g8",
+        "g9"
+      ],
+      "tags": [
+        "平方根",
+        "运算",
+        "估算",
+        "平面图形"
+      ],
+      "icon": "📐",
+      "order": 24,
+      "badge": "new",
+      "keywords": [
+        "Square Roots",
+        "square root",
+        "square roots",
+        "根号",
+        "radical",
+        "radicals",
+        "算术平方根",
+        "无理数",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Estimation",
+        "estimation",
+        "estimate",
+        "2D Shapes",
+        "2d shapes",
+        "长方形",
+        "rectangle"
+      ],
+      "path": "courseware/square-root-lab/index.html"
+    },
+    {
+      "id": "inkblot-monsters",
+      "title": {
+        "zh": "墨迹怪物",
+        "en": "Inkblot Monsters"
+      },
+      "description": {
+        "zh": "在半张纸上甩墨、对折，亲手孵出轴对称怪物；再补全镜像，揪出混进图鉴的冒牌货。",
+        "en": "Splash one half of the page, fold it into a line-symmetric monster, complete mirror points, and catch the impostor in the gallery."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "平面图形",
+        "空间想象",
+        "益智游戏"
+      ],
+      "icon": "🎨",
+      "order": 25,
+      "badge": "new",
+      "keywords": [
+        "2D Shapes",
+        "2d shapes",
+        "长方形",
+        "rectangle",
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/inkblot-monsters/index.html"
+    },
+    {
+      "id": "fraction-beats",
+      "title": {
+        "zh": "分数节拍屋",
+        "en": "Fraction Beat House"
+      },
+      "description": {
+        "zh": "把一小节切成二分之一、四分之一和八分之一节拍，用耳朵听懂等值分数，再拼出点亮全场的完整律动。",
+        "en": "Slice one measure into halves, quarters, and eighths, hear equivalent fractions, and build a complete groove that lights the whole house."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "分数",
+        "音乐",
+        "益智游戏"
+      ],
+      "icon": "🎵",
+      "order": 26,
+      "badge": "new",
+      "keywords": [
+        "Fractions",
+        "fraction",
+        "fractions",
+        "等值分数",
+        "equivalent fractions",
+        "百分数",
+        "percent",
+        "percentage",
+        "Music",
+        "music",
+        "节奏",
+        "rhythm",
+        "music coding",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/fraction-beats/index.html"
+    },
+    {
+      "id": "data-studio",
+      "title": {
+        "zh": "数据演播室",
+        "en": "Data Studio"
+      },
+      "description": {
+        "zh": "走进动物电视台，用“正”字收集台歌投票，为不同问题挑选条形图、折线图和扇形图，再根据数据完成直播播报。",
+        "en": "Join Animal TV: tally theme-song votes, match questions with bar, line, and pie charts, then deliver a live report from the data."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "分类",
+        "运算",
+        "实验"
+      ],
+      "icon": "📊",
+      "order": 27,
+      "badge": "new",
+      "keywords": [
+        "Classification",
+        "classification",
+        "categorize",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/data-studio/index.html"
+    },
+    {
+      "id": "pancake-boss",
+      "title": {
+        "zh": "煎饼老板",
+        "en": "Pancake Boss"
+      },
+      "description": {
+        "zh": "把煎饼两面排进双格铁板，用 9 分钟完成三张饼，再让豆浆机和煎饼同时开工。",
+        "en": "Schedule both sides of each pancake on a two-slot griddle, finish three pancakes in 9 minutes, and run the soy maker in parallel."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "时间",
+        "运算",
+        "益智游戏"
+      ],
+      "icon": "🥞",
+      "order": 27,
+      "badge": "new",
+      "keywords": [
+        "Time & Clocks",
+        "telling time",
+        "clock",
+        "认识钟表",
+        "整时",
+        "半时",
+        "hours",
+        "minutes",
+        "作息",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/pancake-boss/index.html"
+    },
+    {
+      "id": "balance-circus",
+      "title": {
+        "zh": "平衡马戏团",
+        "en": "Balance Circus"
+      },
+      "description": {
+        "zh": "让跷跷板两边永远做同一件事，解开三场重量谜题；偷偷只动一边，演员会滚成一团。",
+        "en": "Keep both sides of the seesaw doing the same thing to solve three weight mysteries—touch only one side and the whole troupe tumbles."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "运算",
+        "变量",
+        "推理",
+        "益智游戏"
+      ],
+      "icon": "🎪",
+      "order": 28,
+      "badge": "new",
+      "keywords": [
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Variables",
+        "variable",
+        "variables",
+        "赋值",
+        "assignment",
+        "更新变量",
+        "update variable",
+        "临时变量",
+        "temporary variable",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/balance-circus/index.html"
+    },
+    {
+      "id": "crystal-cave",
+      "title": {
+        "zh": "因数水晶洞",
+        "en": "Factor Crystal Cave"
+      },
+      "description": {
+        "zh": "敲开合数水晶，把 12 和 18 一路分解成质数原石，再用 3 号音叉点亮整面倍数矿墙。",
+        "en": "Crack composite crystals until 12 and 18 become prime stones, then light a wall of multiples with the No. 3 tuning fork."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "数的认识",
+        "乘法",
+        "推理",
+        "益智游戏"
+      ],
+      "icon": "💎",
+      "order": 29,
+      "badge": "new",
+      "keywords": [
+        "Numbers & Counting",
+        "百数表",
+        "hundred chart",
+        "数序",
+        "number order",
+        "100以内的数",
+        "counting",
+        "Multiplication",
+        "multiplication",
+        "times tables",
+        "乘法口诀",
+        "arrays",
+        "交换律",
+        "commutative",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/crystal-cave/index.html"
+    },
+    {
       "id": "plant-lab",
       "title": {
         "zh": "植物生长实验室",
@@ -1117,15 +1641,18 @@
         "en": "Pendulum Lab"
       },
       "description": {
-        "zh": "拖动摆球放手，对比非线性仿真周期与小角近似公式 T≈2π√(L/g)，探索不同参考重力。",
-        "en": "Release the bob and compare the nonlinear simulated period with the small-angle approximation T≈2π√(L/g) under different reference gravities."
+        "zh": "在 3D 摆架上抓起摆球放手，调摆长、质量、摆角、阻力与时间流速，去四个星球对比仿真周期与 T≈2π√(L/g)。",
+        "en": "Grab the bob on a 3D rig, tune length, mass, angle, drag and time speed, and compare the simulated period with T≈2π√(L/g) on four planets."
       },
       "category": "physics",
       "levels": [
         "junior",
         "senior"
       ],
-      "grades": [],
+      "grades": [
+        "g8",
+        "g11"
+      ],
       "tags": [
         "单摆",
         "重力",
@@ -1155,25 +1682,700 @@
       "path": "courseware/pendulum-lab/index.html"
     },
     {
+      "id": "potion-ratio",
+      "title": {
+        "zh": "魔药比例坊",
+        "en": "Potion Ratio Workshop"
+      },
+      "description": {
+        "zh": "守住 3:2 的月光配方，从 15 勺小锅放大到 500 勺星光池，再按 2:3:5 为三只猫分好 100 枚金币。",
+        "en": "Keep a 3:2 moonlight recipe true from a 15-spoon pot to a 500-spoon starlight pool, then share 100 coins among three cats in a 2:3:5 ratio."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g6"
+      ],
+      "tags": [
+        "分数",
+        "乘法",
+        "运算",
+        "益智游戏"
+      ],
+      "icon": "🧪",
+      "order": 30,
+      "badge": "new",
+      "keywords": [
+        "Fractions",
+        "fraction",
+        "fractions",
+        "等值分数",
+        "equivalent fractions",
+        "百分数",
+        "percent",
+        "percentage",
+        "Multiplication",
+        "multiplication",
+        "times tables",
+        "乘法口诀",
+        "arrays",
+        "交换律",
+        "commutative",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/potion-ratio/index.html"
+    },
+    {
+      "id": "updown-world",
+      "title": {
+        "zh": "上下世界",
+        "en": "The Up-Down World"
+      },
+      "description": {
+        "zh": "驾驶升降艇穿过海平面，用同一条数轴完成跨层接送、零下温度比较和正负收支结算。",
+        "en": "Pilot a lift-craft across sea level, then use the same number line to compare below-zero temperatures and balance positive and negative transactions."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g6"
+      ],
+      "tags": [
+        "数的认识",
+        "加减法",
+        "运算",
+        "益智游戏"
+      ],
+      "icon": "🎈",
+      "order": 31,
+      "badge": "new",
+      "keywords": [
+        "Numbers & Counting",
+        "百数表",
+        "hundred chart",
+        "数序",
+        "number order",
+        "100以内的数",
+        "counting",
+        "Addition & Subtraction",
+        "addition",
+        "subtraction",
+        "凑十法",
+        "make ten",
+        "数的分解",
+        "number bonds",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/updown-world/index.html"
+    },
+    {
+      "id": "sale-detective",
+      "title": {
+        "zh": "折扣侦探",
+        "en": "Discount Detective"
+      },
+      "description": {
+        "zh": "巡查购物街的三宗促销疑案，用百分数计算真实到手价，为每个结论找到算式证据。",
+        "en": "Investigate three suspicious sales, calculate the real checkout prices with percentages, and match every verdict with mathematical evidence."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g6"
+      ],
+      "tags": [
+        "分数",
+        "小数",
+        "运算",
+        "益智游戏"
+      ],
+      "icon": "🕵️",
+      "order": 32,
+      "badge": "new",
+      "keywords": [
+        "Fractions",
+        "fraction",
+        "fractions",
+        "等值分数",
+        "equivalent fractions",
+        "百分数",
+        "percent",
+        "percentage",
+        "Decimals",
+        "decimal",
+        "decimals",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/sale-detective/index.html"
+    },
+    {
+      "id": "drone-post",
+      "title": {
+        "zh": "无人机邮局",
+        "en": "Drone Post Office"
+      },
+      "description": {
+        "zh": "在夜航坐标城报数对、抵消风偏，再用比例尺算出跨城航程，完成三封紧急投递。",
+        "en": "Call coordinates across a night city, correct for wind drift, and use map scales to finish three urgent deliveries."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g6"
+      ],
+      "tags": [
+        "空间想象",
+        "计量单位",
+        "运算",
+        "益智游戏"
+      ],
+      "icon": "🚁",
+      "order": 33,
+      "badge": "new",
+      "keywords": [
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "Units & Measurement",
+        "units",
+        "measurement",
+        "单位换算",
+        "unit conversion",
+        "cubic units",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/drone-post/index.html"
+    },
+    {
+      "id": "carnival-truth",
+      "title": {
+        "zh": "游园会真相",
+        "en": "Carnival Truth"
+      },
+      "description": {
+        "zh": "带上千次试验仪调查游园会摊位，用稳定下来的频率揭穿夸张中奖承诺，再设计自己的低概率转盘。",
+        "en": "Audit carnival booths with a thousand-trial machine, expose inflated prize claims through stable frequencies, then design your own low-odds wheel."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5"
+      ],
+      "tags": [
+        "分数",
+        "运算",
+        "实验",
+        "益智游戏"
+      ],
+      "icon": "🎠",
+      "order": 34,
+      "badge": "new",
+      "keywords": [
+        "Fractions",
+        "fraction",
+        "fractions",
+        "等值分数",
+        "equivalent fractions",
+        "百分数",
+        "percent",
+        "percentage",
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/carnival-truth/index.html"
+    },
+    {
+      "id": "density-detective-lab",
+      "title": {
+        "zh": "密度侦探实验室",
+        "en": "Density Detective Lab"
+      },
+      "description": {
+        "zh": "在 3D 天平和量筒上称重、排水，用现场读数画出质量—体积线，看斜率锁定材料。",
+        "en": "Weigh and dunk three mystery metals on a 3D balance and cylinder. Live readings draw the mass–volume line and lock the material."
+      },
+      "category": "physics",
+      "levels": [
+        "junior"
+      ],
+      "grades": [
+        "g8"
+      ],
+      "tags": [
+        "密度",
+        "质量",
+        "体积",
+        "实验",
+        "3D"
+      ],
+      "icon": "⚖️",
+      "order": 34,
+      "badge": "new",
+      "keywords": [
+        "Density",
+        "density",
+        "密度公式",
+        "rho",
+        "ρ",
+        "m/v",
+        "质量体积比",
+        "g/cm³",
+        "g/cm3",
+        "Mass",
+        "mass",
+        "质量",
+        "克",
+        "grams",
+        "balance",
+        "天平",
+        "Volume",
+        "volume",
+        "容积",
+        "capacity",
+        "排水法",
+        "displacement",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/density-detective-lab/index.html"
+    },
+    {
+      "id": "lantern-lane",
+      "title": {
+        "zh": "灯笼街",
+        "en": "Lantern Lane"
+      },
+      "description": {
+        "zh": "元宵节布置灯笼街：先报数领货再挂灯，发现两端、一端、环形其实是同一道间隔题，锯木头和爬楼梯也会露馅。",
+        "en": "Hang lanterns for the festival: order first, place next, and discover that both ends, open ends, rings, saw cuts, and stairs are the same interval problem."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5"
+      ],
+      "tags": [
+        "运算",
+        "找规律",
+        "计量单位",
+        "益智游戏"
+      ],
+      "icon": "🏮",
+      "order": 35,
+      "badge": "new",
+      "keywords": [
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Patterns",
+        "patterns",
+        "模式识别",
+        "pattern recognition",
+        "逻辑启蒙",
+        "Units & Measurement",
+        "units",
+        "measurement",
+        "单位换算",
+        "unit conversion",
+        "cubic units",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/lantern-lane/index.html"
+    },
+    {
+      "id": "motion-tracker-lab",
+      "title": {
+        "zh": "运动追踪实验室",
+        "en": "Motion Tracker Lab"
+      },
+      "description": {
+        "zh": "在 3D 轨道上给小车逐帧打点，画出 s-t、v-t 图，比较匀速和斜面匀加速。",
+        "en": "Mark a 3D cart frame by frame, grow s–t and v–t graphs, and compare uniform motion with motion down a ramp."
+      },
+      "category": "physics",
+      "levels": [
+        "junior",
+        "senior"
+      ],
+      "grades": [
+        "g8",
+        "g10"
+      ],
+      "tags": [
+        "运动",
+        "速度",
+        "加速度",
+        "实验",
+        "3D"
+      ],
+      "icon": "🎬",
+      "order": 35,
+      "badge": "new",
+      "keywords": [
+        "Motion",
+        "motion",
+        "机械运动",
+        "kinematics",
+        "运动学",
+        "打点计时器",
+        "ticker timer",
+        "s-t",
+        "v-t",
+        "逐帧打点",
+        "Velocity",
+        "velocity",
+        "speed",
+        "平均速度",
+        "average velocity",
+        "匀速",
+        "uniform motion",
+        "Acceleration",
+        "acceleration",
+        "匀加速",
+        "uniform acceleration",
+        "g sin",
+        "斜面",
+        "inclined plane",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/motion-tracker-lab/index.html"
+    },
+    {
+      "id": "optics-lab",
+      "title": {
+        "zh": "光学实验室",
+        "en": "Optics Lab"
+      },
+      "description": {
+        "zh": "在可环视的 3D 光具座上调节物距、焦距和屏距，观察凸透镜形成实像、虚像与清晰投影的变化。",
+        "en": "Adjust object distance, focal length, and screen position on an orbitable 3D optical bench to explore real images, virtual images, and sharp projection."
+      },
+      "category": "physics",
+      "levels": [
+        "junior",
+        "senior"
+      ],
+      "grades": [
+        "g8",
+        "g9",
+        "g10",
+        "g11"
+      ],
+      "tags": [
+        "光学",
+        "透镜",
+        "3D",
+        "实验"
+      ],
+      "icon": "🔬",
+      "badge": "new",
+      "order": 35,
+      "keywords": [
+        "Optics",
+        "optics",
+        "光线",
+        "ray",
+        "rays",
+        "几何光学",
+        "geometric optics",
+        "Lenses",
+        "lens",
+        "lenses",
+        "凸透镜",
+        "convex lens",
+        "焦距",
+        "focal length",
+        "物距",
+        "像距",
+        "成像",
+        "3D",
+        "3d",
+        "三维",
+        "three.js",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/optics-lab/index.html"
+    },
+    {
+      "id": "shape-tailor",
+      "title": {
+        "zh": "图形裁缝铺",
+        "en": "Shape Tailor Shop"
+      },
+      "description": {
+        "zh": "裁缝铺只会给长方形布料报价。把平行四边形、三角形、梯形一剪刀裁开再平移拼合，公式是你自己剪出来的。",
+        "en": "The shop only prices rectangles. Cut, slide, and reassemble parallelograms, triangles, and trapezoids until each area formula snaps into place."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5"
+      ],
+      "tags": [
+        "面积",
+        "平面图形",
+        "益智游戏"
+      ],
+      "icon": "✂️",
+      "order": 36,
+      "badge": "new",
+      "keywords": [
+        "Area",
+        "area",
+        "圆的面积",
+        "2D Shapes",
+        "2d shapes",
+        "长方形",
+        "rectangle",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/shape-tailor/index.html"
+    },
+    {
+      "id": "projectile-motion-lab",
+      "title": {
+        "zh": "抛体运动实验室",
+        "en": "Projectile Motion Lab"
+      },
+      "description": {
+        "zh": "拧大炮的速度和角度，看红球平抛、黄球自由落下，停表对比落地时刻，再瞄准铁环。",
+        "en": "Dial a cannon’s speed and angle, watch a red projectile and a yellow free-fall ball share a clock, then thread a hoop."
+      },
+      "category": "physics",
+      "levels": [
+        "senior"
+      ],
+      "grades": [
+        "g10"
+      ],
+      "tags": [
+        "抛体运动",
+        "运动",
+        "速度",
+        "重力",
+        "实验",
+        "3D"
+      ],
+      "icon": "🎯",
+      "order": 37,
+      "badge": "new",
+      "keywords": [
+        "Projectile Motion",
+        "projectile",
+        "projectile motion",
+        "平抛",
+        "horizontal projectile",
+        "斜抛",
+        "trajectory",
+        "抛体",
+        "射程",
+        "自由落体",
+        "free fall",
+        "Motion",
+        "motion",
+        "机械运动",
+        "kinematics",
+        "运动学",
+        "打点计时器",
+        "ticker timer",
+        "s-t",
+        "v-t",
+        "逐帧打点",
+        "Velocity",
+        "velocity",
+        "speed",
+        "平均速度",
+        "average velocity",
+        "匀速",
+        "uniform motion",
+        "Gravity",
+        "gravity",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/projectile-motion-lab/index.html"
+    },
+    {
+      "id": "statistics-sampling-lab",
+      "title": {
+        "zh": "抽样统计实验室",
+        "en": "Sampling Statistics Lab"
+      },
+      "description": {
+        "zh": "在迷你城市里用简单随机、分层、整群和便利抽样估通勤时间，看哪种方法会稳定地估错。",
+        "en": "Sample a mini-city with simple random, stratified, cluster, and convenience draws to estimate commute time — and watch which method stays stably wrong."
+      },
+      "category": "math",
+      "levels": [
+        "senior"
+      ],
+      "grades": [
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "tags": [
+        "统计与抽样",
+        "实验",
+        "3D"
+      ],
+      "icon": "📊",
+      "order": 38,
+      "badge": "new",
+      "keywords": [
+        "Statistics & Sampling",
+        "statistics",
+        "sampling",
+        "抽样",
+        "样本",
+        "sample",
+        "总体",
+        "population",
+        "分层抽样",
+        "stratified sampling",
+        "整群抽样",
+        "cluster sampling",
+        "便利抽样",
+        "convenience sampling",
+        "简单随机抽样",
+        "simple random sampling",
+        "标准误",
+        "standard error",
+        "置信区间",
+        "confidence interval",
+        "抽样分布",
+        "sampling distribution",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/statistics-sampling-lab/index.html"
+    },
+    {
       "id": "ph-lab",
       "title": {
         "zh": "酸碱魔法水",
         "en": "Acid-Base Magic Water"
       },
       "description": {
-        "zh": "选择典型样品并切换指示剂，观察示意颜色与 pH 的关系；每次选择都会换成一杯新样品。",
-        "en": "Choose a typical sample and switch indicators to explore the modelled relationship between colour and pH; each choice replaces the sample."
+        "zh": "在 3D 实验台上换一杯新样品、拧 pH、滴指示剂，看烧杯里的示意颜色怎么变；每次都是新样品，不会混合。",
+        "en": "On a 3D bench, swap in a fresh sample, twist the pH, and drip an indicator to watch the beaker colour. Each choice is a new cup — nothing is mixed."
       },
       "category": "chemistry",
       "levels": [
         "junior",
         "senior"
       ],
-      "grades": [],
+      "grades": [
+        "g8",
+        "g9",
+        "g10"
+      ],
       "tags": [
         "酸碱",
         "溶液",
-        "实验"
+        "实验",
+        "3D"
       ],
       "icon": "🧪",
       "order": 40,
@@ -1190,13 +2392,73 @@
         "Solutions",
         "solution",
         "solutions",
+        "溶解",
+        "dissolve",
+        "dissolved",
+        "soluble",
+        "insoluble",
+        "可溶",
+        "不溶",
         "Experiment",
         "experiment",
         "simulation",
         "lab",
-        "模拟"
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
       ],
       "path": "courseware/ph-lab/index.html"
+    },
+    {
+      "id": "packet-knights",
+      "title": {
+        "zh": "数据包骑士",
+        "en": "Packet Knights"
+      },
+      "description": {
+        "zh": "把王国信件拆成编号数据包，规划最短驿道，并在桥梁坍塌后为未送达的骑士实时改道。",
+        "en": "Split a royal message into numbered packets, plan the shortest relay route, and reroute undelivered knights when a bridge collapses."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "编程启蒙",
+        "算法",
+        "策略",
+        "益智游戏"
+      ],
+      "icon": "📦",
+      "order": 44,
+      "badge": "new",
+      "keywords": [
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程",
+        "Algorithms",
+        "algorithms",
+        "algorithm",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/packet-knights/index.html"
     },
     {
       "id": "turtle-studio",
@@ -1475,6 +2737,295 @@
       "path": "courseware/wizard-jars/index.html"
     },
     {
+      "id": "function-kitchen",
+      "title": {
+        "zh": "函数厨房",
+        "en": "Function Kitchen"
+      },
+      "description": {
+        "zh": "在爆单甜品店里把重复步骤封装成配方函数，再传入口味和大小参数，用短短几行调用完成整队订单。",
+        "en": "Survive a dessert-shop rush by packaging repeated steps into a recipe function, then pass flavor and size parameters to serve a whole queue with short calls."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "函数",
+        "编程启蒙"
+      ],
+      "icon": "🧁",
+      "order": 56,
+      "badge": "new",
+      "keywords": [
+        "Functions",
+        "function",
+        "二次函数",
+        "quadratic",
+        "抛物线",
+        "parabola",
+        "正弦",
+        "sine",
+        "图像",
+        "graph",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程"
+      ],
+      "path": "courseware/function-kitchen/index.html"
+    },
+    {
+      "id": "haunted-events",
+      "title": {
+        "zh": "惊喜鬼屋",
+        "en": "Surprise Haunted House"
+      },
+      "description": {
+        "zh": "给可爱鬼屋接上“当…就…”事件导线，让游客开门、踩地板和碰机关时触发惊喜，最后搭出一整条连锁反应。",
+        "en": "Wire a friendly haunted house with when-then event connections. Trigger surprises as visitors open doors and step on tiles, then build one big chain reaction."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4",
+        "g5"
+      ],
+      "tags": [
+        "事件驱动",
+        "编程启蒙"
+      ],
+      "icon": "👻",
+      "order": 56,
+      "badge": "new",
+      "keywords": [
+        "Event-Driven Programming",
+        "event-driven",
+        "event driven",
+        "events",
+        "事件",
+        "触发器",
+        "event handler",
+        "事件处理器",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程"
+      ],
+      "path": "courseware/haunted-events/index.html"
+    },
+    {
+      "id": "binary-lighthouse",
+      "title": {
+        "zh": "二进制灯塔",
+        "en": "Binary Lighthouse"
+      },
+      "description": {
+        "zh": "值守五盏只有亮与灭的海岛信号灯，用 16、8、4、2、1 的位值发送数字、解读来船灯语，再把 SOS 编成秘密信号。",
+        "en": "Run five island signal lamps with only on and off states. Use place values 16, 8, 4, 2, and 1 to send numbers, decode ships, and encode SOS."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "二进制",
+        "编程启蒙"
+      ],
+      "icon": "🗼",
+      "order": 57,
+      "badge": "new",
+      "keywords": [
+        "Binary",
+        "binary",
+        "bits",
+        "bit",
+        "base 2",
+        "位",
+        "信息编码",
+        "data representation",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程"
+      ],
+      "path": "courseware/binary-lighthouse/index.html"
+    },
+    {
+      "id": "wave-band",
+      "title": {
+        "zh": "声波乐团",
+        "en": "Wave Band"
+      },
+      "description": {
+        "zh": "拨动会发光的琴弦，在示波器里看见频率与振幅，再把闹钟送进真空罩，完成一场看得见的声音演出。",
+        "en": "Pluck a glowing string, watch frequency and amplitude on an oscilloscope, then send an alarm clock into a vacuum chamber for a sound show you can see."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "音乐",
+        "实验"
+      ],
+      "icon": "🎸",
+      "order": 57,
+      "badge": "new",
+      "keywords": [
+        "Music",
+        "music",
+        "节奏",
+        "rhythm",
+        "music coding",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/wave-band/index.html"
+    },
+    {
+      "id": "pixel-post",
+      "title": {
+        "zh": "像素邮局",
+        "en": "Pixel Post Office"
+      },
+      "description": {
+        "zh": "在只能发送数字的像素邮局里复制 8×8 邮票、把 0 和 1 还原成图，再用行程长度编码压缩电报。",
+        "en": "Copy an 8×8 stamp at a post office that can only send digits, rebuild art from 0s and 1s, then compress telegrams with run-length encoding."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5"
+      ],
+      "tags": [
+        "编程启蒙",
+        "二进制"
+      ],
+      "icon": "🖼️",
+      "order": 58,
+      "badge": "new",
+      "keywords": [
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程",
+        "Binary",
+        "binary",
+        "bits",
+        "bit",
+        "base 2",
+        "位",
+        "信息编码",
+        "data representation"
+      ],
+      "path": "courseware/pixel-post/index.html"
+    },
+    {
+      "id": "rainbow-stage",
+      "title": {
+        "zh": "彩虹舞台",
+        "en": "Rainbow Stage"
+      },
+      "description": {
+        "zh": "接管青蛙音乐节的灯光台，用红绿蓝色光合成白光、用青黄颜料调出绿色，再让三棱镜展开白光里的彩虹。",
+        "en": "Run the Frog Festival light desk: combine red, green, and blue light into white, mix cyan and yellow pigment into green, then unfold the rainbow hidden in white light."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4",
+        "g5"
+      ],
+      "tags": [
+        "光学",
+        "实验"
+      ],
+      "icon": "🌈",
+      "order": 58,
+      "badge": "new",
+      "keywords": [
+        "Optics",
+        "optics",
+        "光线",
+        "ray",
+        "rays",
+        "几何光学",
+        "geometric optics",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/rainbow-stage/index.html"
+    },
+    {
+      "id": "tiny-harbor",
+      "title": {
+        "zh": "小小港湾",
+        "en": "Tiny Harbor"
+      },
+      "description": {
+        "zh": "在会呼吸的玩具港口里装货、捏橡皮泥船、预测材料沉浮。看吃水线一点点下降，亲手把会沉的泥球变成能载三颗螺丝帽的小船。",
+        "en": "Load cargo, reshape clay, and predict what floats in a lively toy harbor. Watch the waterline rise, then turn a sinking clay ball into a little boat that carries three metal nuts."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g1",
+        "g2",
+        "g3",
+        "g5"
+      ],
+      "tags": [
+        "观察",
+        "实验"
+      ],
+      "icon": "⛵",
+      "order": 58,
+      "badge": "new",
+      "keywords": [
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/tiny-harbor/index.html"
+    },
+    {
       "id": "mystery-box",
       "title": {
         "zh": "神秘盒子",
@@ -1520,6 +3071,50 @@
         "inference"
       ],
       "path": "courseware/mystery-box/index.html"
+    },
+    {
+      "id": "vacuum-lab",
+      "title": {
+        "zh": "扫地机器人研究所",
+        "en": "Robo-Vacuum Lab"
+      },
+      "description": {
+        "zh": "给扫地机器人装上随机转向、弓字清扫或沿墙行走策略芯片，在三种户型里实测覆盖率、用时和碰撞，找出每间房的算法冠军。",
+        "en": "Fit a robo-vacuum with random-turn, lawnmower, or wall-following strategy chips, then benchmark coverage, time, and bumps across three very different rooms."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "算法",
+        "策略",
+        "实验"
+      ],
+      "icon": "🤖",
+      "order": 59,
+      "badge": "new",
+      "keywords": [
+        "Algorithms",
+        "algorithms",
+        "algorithm",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/vacuum-lab/index.html"
     },
     {
       "id": "metamorph-hotel",
@@ -1569,11 +3164,11 @@
       "id": "solar-explorer",
       "title": {
         "zh": "太阳系漫游",
-        "en": "Solar System Cruise"
+        "en": "Solar System Tour"
       },
       "description": {
-        "zh": "让八大行星在你眼前转起来！点一颗行星，看看它的一年有多长、藏着什么小秘密。",
-        "en": "Set the eight planets spinning! Tap any planet to see how long its year is and the secrets it keeps."
+        "zh": "用 JPL 轨道要素探索 3D 太阳系，切换参考系与多种视角，看太阳如何带着八大行星在银河中画出斜螺旋。",
+        "en": "Explore a 3D solar system built from JPL orbital elements, switch frames and viewpoints, and see the Sun carry all eight planets along a slanted helix."
       },
       "category": "science",
       "levels": [
@@ -1584,7 +3179,10 @@
       "tags": [
         "太阳系",
         "天文",
-        "宇宙"
+        "宇宙",
+        "重力",
+        "空间想象",
+        "3D"
       ],
       "icon": "🪐",
       "order": 60,
@@ -1603,7 +3201,17 @@
         "星空",
         "光年",
         "light year",
-        "宇宙尺度"
+        "宇宙尺度",
+        "Gravity",
+        "gravity",
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
       ],
       "path": "courseware/solar-explorer/index.html"
     },
@@ -1700,12 +3308,12 @@
     {
       "id": "electric-mouse",
       "title": {
-        "zh": "电工鼠小镇",
-        "en": "Electric Mouse Town"
+        "zh": "电工鼠实验室",
+        "en": "Electric Mouse Lab"
       },
       "description": {
-        "zh": "老鼠小镇大停电！接电池、开关、灯泡组成回路，看电流粒子在导线里奔跑。串联一户烧全街黑，改成并联各亮各的；勺子能当导线吗？橡皮鸭呢？全靠你试！",
-        "en": "Blackout in Mouse Town! Wire batteries, switches and bulbs into circuits and watch current particles race through the wires. Series makes the whole street go dark together — rewire in parallel! Can a spoon be a wire? A rubber duck? Try it!"
+        "zh": "在开放实验台自由放置电池、灯泡、电机、开关和保护器件，搭建串联、并联与混合电路；实时观察电压、电流、功率和亮度，制造并修复断路、短路，还能保存自己的夜光小镇。",
+        "en": "Freely place batteries, lamps, motors, switches, junctions, and protection devices. Build series, parallel, or mixed circuits; observe live voltage, current, power, and brightness; create and repair faults; then save your glowing town."
       },
       "category": "science",
       "levels": [
@@ -1970,6 +3578,147 @@
       "path": "courseware/magnet-hockey/index.html"
     },
     {
+      "id": "mini-pyramid",
+      "title": {
+        "zh": "小小金字塔",
+        "en": "Mini Pyramid"
+      },
+      "description": {
+        "zh": "在古埃及工地试用斜面、杠杆和滑轮组：让石块变轻的同时，亲眼看见绳子和路会变长。",
+        "en": "Run an ancient Egyptian worksite with ramps, levers, and pulleys. Make a stone easier to move, then see the path or rope become longer."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "观察",
+        "实验"
+      ],
+      "icon": "🏗️",
+      "order": 68,
+      "badge": "new",
+      "keywords": [
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/mini-pyramid/index.html"
+    },
+    {
+      "id": "air-garage",
+      "title": {
+        "zh": "空气车库",
+        "en": "Air Garage"
+      },
+      "description": {
+        "zh": "用杯子潜水、气球天平和气球赛车，亲手发现空气占地方、有重量，还能把车子推出去。",
+        "en": "Dive a cup, weigh balloons, and race a balloon car to see that air takes up space, has mass, and can push."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "空气",
+        "质量",
+        "观察",
+        "实验"
+      ],
+      "icon": "🎈",
+      "order": 69,
+      "badge": "new",
+      "keywords": [
+        "Air",
+        "air",
+        "atmosphere",
+        "compressed air",
+        "压缩空气",
+        "空气质量",
+        "air has mass",
+        "air occupies space",
+        "balloon",
+        "气球",
+        "Mass",
+        "mass",
+        "质量",
+        "克",
+        "grams",
+        "balance",
+        "天平",
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/air-garage/index.html"
+    },
+    {
+      "id": "trash-transform",
+      "title": {
+        "zh": "垃圾变形记",
+        "en": "Trash Transformers"
+      },
+      "description": {
+        "zh": "在回收工厂当分拣员：按材料把废品送进变形舱，看塑料瓶变外套、易拉罐变车架、废纸变新绘本。",
+        "en": "Work the recycling line: sort scrap by material into transform pods and watch bottles become fleece, cans become bike frames, and paper become new books."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g1",
+        "g2",
+        "g3"
+      ],
+      "tags": [
+        "分类",
+        "观察",
+        "益智游戏"
+      ],
+      "icon": "♻️",
+      "order": 69,
+      "badge": "new",
+      "keywords": [
+        "Classification",
+        "classification",
+        "categorize",
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/trash-transform/index.html"
+    },
+    {
       "id": "hanoi-tower",
       "title": {
         "zh": "汉诺塔挑战",
@@ -2015,14 +3764,120 @@
       "path": "courseware/hanoi-tower/index.html"
     },
     {
+      "id": "island-water",
+      "title": {
+        "zh": "荒岛净水师",
+        "en": "Island Water Master"
+      },
+      "description": {
+        "zh": "用岛上材料搭净水流水线：沉淀、过滤、再蒸馏。清澈见底的水也可能是咸的。",
+        "en": "Build a survival water line: settle, filter, then distill. Crystal-clear water can still be salty."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "溶液",
+        "混合物",
+        "观察",
+        "实验"
+      ],
+      "icon": "🏝️",
+      "order": 70,
+      "badge": "new",
+      "keywords": [
+        "Solutions",
+        "solution",
+        "solutions",
+        "溶解",
+        "dissolve",
+        "dissolved",
+        "soluble",
+        "insoluble",
+        "可溶",
+        "不溶",
+        "Mixtures",
+        "mixture",
+        "mixtures",
+        "过滤",
+        "filtration",
+        "沉淀",
+        "sedimentation",
+        "蒸馏",
+        "distillation",
+        "分离",
+        "separation",
+        "净水",
+        "water treatment",
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/island-water/index.html"
+    },
+    {
+      "id": "cipher-club",
+      "title": {
+        "zh": "密码社",
+        "en": "Cipher Club"
+      },
+      "description": {
+        "zh": "加入藏在课桌后的秘密社团，旋转凯撒密码盘加密纸条、倒转钥匙解密暗号，再用字母频率在没有钥匙时破译密文。",
+        "en": "Join a secret school club: turn a Caesar wheel to encrypt notes, reverse the key to decrypt clues, then crack a message with letter frequency."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "算法",
+        "编程启蒙",
+        "益智游戏"
+      ],
+      "icon": "🔐",
+      "order": 71,
+      "badge": "new",
+      "keywords": [
+        "Algorithms",
+        "algorithms",
+        "algorithm",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/cipher-club/index.html"
+    },
+    {
       "id": "magic-cube",
       "title": {
         "zh": "魔方小达人",
         "en": "Cube Master"
       },
       "description": {
-        "zh": "亲手转动一颗逼真的 3D 魔方！2×2、3×3、4×4 三种阶数，三档打乱难度，卡住了还有提示和自动还原演示。",
-        "en": "Spin a realistic 3D Rubik's cube! Three sizes from 2×2 to 4×4, three scramble levels, plus hints and an auto-solve demo when you're stuck."
+        "zh": "亲手转动一颗金属镜面 3D 魔方！2×2、3×3、4×4 三种阶数，镜面/经典/马卡龙/霓虹四套皮肤，三档打乱难度，卡住了还有提示和自动还原演示。",
+        "en": "Spin a metal-mirror 3D Rubik's cube! Sizes 2×2–4×4, four skins (mirror/classic/macaron/neon), three scramble levels, plus hints and an auto-solve demo."
       },
       "category": "logic",
       "levels": [
@@ -2059,6 +3914,389 @@
         "游戏"
       ],
       "path": "courseware/magic-cube/index.html"
+    },
+    {
+      "id": "strata-dig",
+      "title": {
+        "zh": "地层挖掘队",
+        "en": "Strata Dig Team"
+      },
+      "description": {
+        "zh": "一层层往下挖：塑料玩具、陶罐、猛犸牙、恐龙骨。深度就是时光机，再把骨头拼活，对齐错位的断层。",
+        "en": "Dig down through toys, pottery, a mammoth tusk, and dinosaur bone. Depth is a time machine — then rebuild the fossil and match a faulted pit."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "化石",
+        "地层",
+        "观察",
+        "实验"
+      ],
+      "icon": "🦖",
+      "order": 71,
+      "badge": "new",
+      "keywords": [
+        "Fossils",
+        "fossil",
+        "fossils",
+        "古生物",
+        "遗骸",
+        "骨骼化石",
+        "Rock Layers",
+        "strata",
+        "stratigraphy",
+        "沉积",
+        "叠加原理",
+        "law of superposition",
+        "断层",
+        "fault",
+        "岩石层",
+        "地质",
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/strata-dig/index.html"
+    },
+    {
+      "id": "eco-island",
+      "title": {
+        "zh": "生态小岛",
+        "en": "Eco Island"
+      },
+      "description": {
+        "zh": "在上帝视角的小岛上投放草、兔、狐、蘑菇和蚯蚓，看种群曲线实时起伏。移走一种动物，让整座岛在连锁反应里复苏或崩溃——食物链，一环都别断。",
+        "en": "Stock a tiny island with grass, rabbits, foxes, mushrooms, and earthworms, then watch the population curves swing in real time. Remove one species and the whole island blooms or collapses — every link in the food web matters."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5"
+      ],
+      "tags": [
+        "生态",
+        "观察",
+        "实验",
+        "植物"
+      ],
+      "icon": "🌿",
+      "order": 72,
+      "badge": "new",
+      "keywords": [
+        "Ecology",
+        "ecology",
+        "biology",
+        "生物",
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "Plants",
+        "plants",
+        "生长",
+        "growth"
+      ],
+      "path": "courseware/eco-island/index.html"
+    },
+    {
+      "id": "huarong-dao",
+      "title": {
+        "zh": "华容道 · 木关智局",
+        "en": "Huarong Dao · The Wooden Pass"
+      },
+      "description": {
+        "zh": "在逼真的 3D 木制华容道里传递两格空位，让曹操从南门离开；可自由闯关、分步提示，也能暂停回看完整解法演示。",
+        "en": "Pass two empty cells around a realistic 3D wooden Huarong Dao and guide Cao Cao through the south gate, with free play, progressive hints, and a pausable full solution demo."
+      },
+      "category": "logic",
+      "levels": [
+        "primary",
+        "junior",
+        "senior"
+      ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9"
+      ],
+      "tags": [
+        "空间想象",
+        "推理",
+        "策略",
+        "算法",
+        "3D",
+        "益智游戏"
+      ],
+      "icon": "🀄",
+      "order": 72,
+      "badge": "new",
+      "keywords": [
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Algorithms",
+        "algorithms",
+        "algorithm",
+        "3D",
+        "3d",
+        "三维",
+        "three.js",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/huarong-dao/index.html"
+    },
+    {
+      "id": "ice-bridges",
+      "title": {
+        "zh": "七桥滑冰",
+        "en": "Seven Bridges on Ice"
+      },
+      "description": {
+        "zh": "在会碎的冰桥上规划一笔滑行：先用奇偶眼镜看穿七桥为何无解，再滑完一条欧拉回路，最后亲手改桥救活冰雪小镇。",
+        "en": "Plan one-stroke skating routes on fragile ice bridges: expose why the seven-bridge map is impossible, skate an Euler circuit, then repair the town by changing its graph."
+      },
+      "category": "logic",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "推理",
+        "策略",
+        "益智游戏"
+      ],
+      "icon": "⛸️",
+      "order": 72,
+      "badge": "new",
+      "keywords": [
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/ice-bridges/index.html"
+    },
+    {
+      "id": "plant-xray",
+      "title": {
+        "zh": "植物透视园",
+        "en": "Plant X-Ray Garden"
+      },
+      "description": {
+        "zh": "打开土壤 X 光：看胚根往下钻、对照田比命运、点亮根茎叶花果图鉴。",
+        "en": "Switch on soil X-ray: watch the radicle drill down, compare two plots, and light up root, stem, leaf, flower, and fruit."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g1",
+        "g2",
+        "g3"
+      ],
+      "tags": [
+        "植物",
+        "观察",
+        "实验"
+      ],
+      "icon": "🌱",
+      "order": 72,
+      "badge": "new",
+      "keywords": [
+        "Plants",
+        "plants",
+        "生长",
+        "growth",
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/plant-xray/index.html"
+    },
+    {
+      "id": "pyramid-cube",
+      "title": {
+        "zh": "金属金字塔魔方",
+        "en": "Metal Pyraminx"
+      },
+      "description": {
+        "zh": "亲手转动一颗金属三阶金字塔魔方！四面蓝红黄绿，轻松/进阶/大师三档打乱，卡住了有「帮我一步」和还原演示，还有玩法小课堂。",
+        "en": "Spin a metal 3-layer Pyraminx! Four faces in blue, red, yellow and green, three scramble levels, step hints, auto-solve demo, and a mini tutorial."
+      },
+      "category": "logic",
+      "levels": [
+        "primary",
+        "junior",
+        "senior"
+      ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9"
+      ],
+      "tags": [
+        "魔方",
+        "空间想象",
+        "3D",
+        "益智游戏"
+      ],
+      "icon": "🔺",
+      "order": 72,
+      "badge": "new",
+      "keywords": [
+        "Rubik's Cube",
+        "rubiks cube",
+        "rubik's cube",
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "3D",
+        "3d",
+        "三维",
+        "three.js",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/pyramid-cube/index.html"
+    },
+    {
+      "id": "robo-pet-school",
+      "title": {
+        "zh": "机器宠物学校",
+        "en": "Robo-Pet School"
+      },
+      "description": {
+        "zh": "用“是球 / 不是球”的例子训练机器狗，亲眼发现样本太少造成的误判，再补充多样例和反例，让它在公园认出从没见过的新球。",
+        "en": "Train a robo-dog with ball and not-ball examples, catch mistakes caused by narrow data, then add varied examples so it recognizes new balls at the park."
+      },
+      "category": "programming",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "分类",
+        "观察",
+        "编程启蒙",
+        "实验"
+      ],
+      "icon": "🐶",
+      "order": 72,
+      "badge": "new",
+      "keywords": [
+        "Classification",
+        "classification",
+        "categorize",
+        "Observation",
+        "observation",
+        "五感",
+        "five senses",
+        "特征",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/robo-pet-school/index.html"
     },
     {
       "id": "sudoku-zoo",
@@ -2155,6 +4393,102 @@
       "path": "courseware/pattern-caterpillar/index.html"
     },
     {
+      "id": "triangle-lab",
+      "title": {
+        "zh": "三角形实验室",
+        "en": "Triangle Lab"
+      },
+      "description": {
+        "zh": "给摇晃货架加斜撑，把三角形三个角拼成平角，再用木条亲手验证三边关系，完成三项三角形实验。",
+        "en": "Brace a wobbly shelf, fit three corner pieces into a straight angle, and test stick lengths to discover the triangle inequality."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4"
+      ],
+      "tags": [
+        "平面图形",
+        "实验",
+        "益智游戏"
+      ],
+      "icon": "🔺",
+      "order": 73,
+      "badge": "new",
+      "keywords": [
+        "2D Shapes",
+        "2d shapes",
+        "长方形",
+        "rectangle",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/triangle-lab/index.html"
+    },
+    {
+      "id": "alien-farm",
+      "title": {
+        "zh": "外星农场",
+        "en": "Alien Farm"
+      },
+      "description": {
+        "zh": "戴上夜视仪清点三脚兽和四脚兽，用尝试调整、假设法和眼腿传感器破解三份外星农场清单。",
+        "en": "Use night vision to count three-legged and four-legged aliens, then solve farm manifests by trial, assumption, and eye-and-leg sensor clues."
+      },
+      "category": "math",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "运算",
+        "推理",
+        "益智游戏"
+      ],
+      "icon": "👽",
+      "order": 74,
+      "badge": "new",
+      "keywords": [
+        "Arithmetic",
+        "arithmetic",
+        "operations",
+        "四则运算",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/alien-farm/index.html"
+    },
+    {
       "id": "detective-board",
       "title": {
         "zh": "侦探线索板",
@@ -2209,8 +4543,8 @@
         "en": "Venn Spaceport"
       },
       "description": {
-        "zh": "当太空港塔台指挥官，把外星飞船停进正确的集合区域。找到「两个条件都满足」的重叠区，也别漏掉哪边都不属于的飞船！",
-        "en": "Guide alien ships into the right set at a spaceport. Discover the overlap where both rules are true — and the outer bay for ships that match neither!"
+        "zh": "在逼真的 3D 轨道海关扫描两条规则，把飞船停进左集、交集、右集或集合外；支持分步提示与可暂停的完整任务演示。",
+        "en": "Scan two rules in a realistic 3D orbital customs deck, dock ships in the left set, intersection, right set, or outside region, and review a pausable full mission demo."
       },
       "category": "logic",
       "levels": [
@@ -2223,7 +4557,8 @@
       ],
       "tags": [
         "集合",
-        "分类"
+        "分类",
+        "3D"
       ],
       "icon": "🛸",
       "order": 74,
@@ -2237,7 +4572,11 @@
         "intersection",
         "Classification",
         "classification",
-        "categorize"
+        "categorize",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
       ],
       "path": "courseware/venn-port/index.html"
     },
@@ -2339,6 +4678,960 @@
         "游戏"
       ],
       "path": "courseware/tangram-theater/index.html"
+    },
+    {
+      "id": "ferry-tales",
+      "title": {
+        "zh": "摆渡奇遇",
+        "en": "Ferry Tales"
+      },
+      "description": {
+        "zh": "狼、羊、白菜都想过河，可有些乘客不能被单独留下。挑选船客、规划往返，让每一座河岸始终安全；走错时，小剧场会替你把时间倒回来。",
+        "en": "A wolf, a goat, and a cabbage all need to cross, but some passengers cannot be left alone together. Plan every outward and return trip, keep both banks safe, and let the story rewind when a crossing goes wrong."
+      },
+      "category": "logic",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "推理",
+        "策略",
+        "益智游戏"
+      ],
+      "icon": "⛵",
+      "order": 76,
+      "badge": "new",
+      "keywords": [
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/ferry-tales/index.html"
+    },
+    {
+      "id": "pirate-scales",
+      "title": {
+        "zh": "海盗验金室",
+        "en": "Pirate Weighing Room"
+      },
+      "description": {
+        "zh": "一箱金币里混着一枚轻一点的假币。用天平称，每称一次付一枚佣金。发现天平会说三种话，一次就能把嫌疑砍成三分之一！",
+        "en": "A lighter fake hides among the gold. Each weighing costs a coin. Discover the scale's three answers and cut the suspects into thirds every time!"
+      },
+      "category": "logic",
+      "levels": [
+        "primary",
+        "junior"
+      ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "推理",
+        "策略",
+        "益智游戏"
+      ],
+      "icon": "⚖️",
+      "order": 76,
+      "badge": "new",
+      "keywords": [
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/pirate-scales/index.html"
+    },
+    {
+      "id": "truth-island",
+      "title": {
+        "zh": "真话岛",
+        "en": "Truth Island"
+      },
+      "description": {
+        "zh": "给真假村民贴身份徽章，拆开“与、或、非”的线索，最后问出让两位守卫都指向错误道路的神问题。",
+        "en": "Badge truth-tellers and liars, unpack AND, OR, and NOT clues, then ask the legendary question that makes either guard point to the wrong road."
+      },
+      "category": "logic",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5"
+      ],
+      "tags": [
+        "推理",
+        "益智游戏"
+      ],
+      "icon": "🏝️",
+      "order": 77,
+      "badge": "new",
+      "keywords": [
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/truth-island/index.html"
+    },
+    {
+      "id": "punch-origami",
+      "title": {
+        "zh": "折纸打孔妙妙屋",
+        "en": "Punch & Fold House"
+      },
+      "description": {
+        "zh": "把纸折成小方块、打下一孔，再在展开图上预测所有孔位。沿折痕拖开纸张，看一个孔怎样连续镜像成二、四、八，最后绽放成十六孔纸花。",
+        "en": "Fold a sheet into a tiny square, punch once, and predict every hole on the open paper. Drag the folds apart to watch one hole mirror into two, four, eight, and finally a sixteen-hole paper bloom."
+      },
+      "category": "logic",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "空间想象",
+        "推理",
+        "益智游戏"
+      ],
+      "icon": "📄",
+      "order": 78,
+      "badge": "new",
+      "keywords": [
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/punch-origami/index.html"
+    },
+    {
+      "id": "laser-mirrors",
+      "title": {
+        "zh": "激光镜屋",
+        "en": "Laser Mirror House"
+      },
+      "description": {
+        "zh": "先在脑中预测光路，再摆放和旋转斜镜。让激光绕过障碍、穿过分光镜和彩色滤镜，依次点亮整座镜屋的水晶。",
+        "en": "Predict each route before placing and rotating diagonal mirrors. Guide laser beams around walls, through a splitter and color filters, then light every crystal in the mirror house."
+      },
+      "category": "logic",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g3",
+        "g4",
+        "g5"
+      ],
+      "tags": [
+        "空间想象",
+        "推理",
+        "光学",
+        "益智游戏"
+      ],
+      "icon": "🔦",
+      "order": 79,
+      "badge": "new",
+      "keywords": [
+        "Spatial Reasoning",
+        "spatial reasoning",
+        "spatial",
+        "空间思维",
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Optics",
+        "optics",
+        "光线",
+        "ray",
+        "rays",
+        "几何光学",
+        "geometric optics",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/laser-mirrors/index.html"
+    },
+    {
+      "id": "four-color-kingdom",
+      "title": {
+        "zh": "四色王国",
+        "en": "Four-Color Kingdom"
+      },
+      "description": {
+        "zh": "给王国地图上色：相邻领地不能同色，颜料按桶收钱。从挥霍五色到紧预算、领主点名，直到亲手发现——四色永远够用。",
+        "en": "Color the kingdom map so neighbors never share a hue, while paint costs by the bucket. Spend freely, tighten the budget, obey a lord's demand, then feel why four colors always suffice."
+      },
+      "category": "logic",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "推理",
+        "策略",
+        "益智游戏"
+      ],
+      "icon": "🎨",
+      "order": 80,
+      "badge": "new",
+      "keywords": [
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/four-color-kingdom/index.html"
+    },
+    {
+      "id": "ice-maker-lab",
+      "title": {
+        "zh": "制冰实验室",
+        "en": "Ice Maker Lab"
+      },
+      "description": {
+        "zh": "切开制冰机看制冷回路：灌水、开压缩机、看蒸发器吸热结冰，再发现冷凝器把热甩到房间——热被搬走了，不是消失了。",
+        "en": "Cut open an ice maker: fill molds, run the compressor, watch the evaporator steal heat to freeze water, then catch the condenser dumping that heat into the room."
+      },
+      "category": "physics",
+      "levels": [
+        "primary",
+        "junior"
+      ],
+      "grades": [
+        "g5",
+        "g6",
+        "g7"
+      ],
+      "tags": [
+        "物质三态",
+        "分子运动",
+        "实验",
+        "3D"
+      ],
+      "icon": "🧊",
+      "order": 80,
+      "badge": "new",
+      "keywords": [
+        "States of Matter",
+        "states of matter",
+        "熔化",
+        "melting",
+        "沸腾",
+        "boiling",
+        "凝固",
+        "temperature",
+        "Particle Model",
+        "particles",
+        "粒子模型",
+        "molecular motion",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/ice-maker-lab/index.html"
+    },
+    {
+      "id": "bet-party",
+      "title": {
+        "zh": "打赌派对",
+        "en": "The Betting Party"
+      },
+      "description": {
+        "zh": "派对魔法师专赌「必然」：先拼命给客人排不同生日月份想赢他，再接过魔法棒，用抽屉原理开出稳赢的袜子与同名赌局。",
+        "en": "A party wizard only bets on sure things. First try to beat him by seating guests with different birth months—then take the wand and open sure-win sock and name bets with the pigeonhole principle."
+      },
+      "category": "logic",
+      "levels": [
+        "primary",
+        "junior"
+      ],
+      "grades": [
+        "g5",
+        "g6"
+      ],
+      "tags": [
+        "推理",
+        "策略",
+        "益智游戏"
+      ],
+      "icon": "🎈",
+      "order": 81,
+      "badge": "new",
+      "keywords": [
+        "Reasoning",
+        "reasoning",
+        "演绎推理",
+        "deduction",
+        "排除法",
+        "elimination",
+        "逻辑网格",
+        "logic grid",
+        "逆向推理",
+        "backward reasoning",
+        "证据",
+        "evidence",
+        "inference",
+        "Strategy",
+        "strategy",
+        "博弈策略",
+        "game theory",
+        "尼姆游戏",
+        "nim",
+        "Puzzle Game",
+        "puzzle",
+        "game",
+        "益智",
+        "游戏"
+      ],
+      "path": "courseware/bet-party/index.html"
+    },
+    {
+      "id": "cpu-lab",
+      "title": {
+        "zh": "电脑原理实验室",
+        "en": "Computer Principles Lab"
+      },
+      "description": {
+        "zh": "少文字、强动画：点零件认识电脑，看数据在 CPU 与内存之间飞来飞去，最后自己当 CPU 算出 7+5。",
+        "en": "Less text, more motion: tap parts, watch data fly between CPU and memory, then be the CPU to make 7+5."
+      },
+      "category": "programming",
+      "levels": [
+        "primary",
+        "junior"
+      ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6",
+        "g7"
+      ],
+      "tags": [
+        "计算机原理",
+        "编程启蒙",
+        "实验"
+      ],
+      "icon": "🖥️",
+      "order": 81,
+      "badge": "new",
+      "keywords": [
+        "Computer Principles",
+        "computer architecture",
+        "computer principles",
+        "cpu",
+        "von neumann",
+        "冯诺依曼",
+        "冯·诺依曼",
+        "取指",
+        "译码",
+        "执行",
+        "fetch decode execute",
+        "寄存器",
+        "register",
+        "alu",
+        "内存",
+        "memory",
+        "总线",
+        "bus",
+        "硬件",
+        "computer organization",
+        "微机原理",
+        "Coding Basics",
+        "coding basics",
+        "coding",
+        "编程",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/cpu-lab/index.html"
+    },
+    {
+      "id": "organic-builder-lab",
+      "title": {
+        "zh": "有机分子工坊",
+        "en": "Organic Builder Lab"
+      },
+      "description": {
+        "zh": "在三维球棍台上拼出甲烷、乙烯、乙醇和乙酸，用量角器读键角，再用四瓶试剂填满反应矩阵，最后找出同分异构体。",
+        "en": "Build methane, ethene, ethanol and acetic acid on a 3D ball-and-stick bench, read bond angles with a protractor, fill a four-reagent reaction matrix, then hunt down the isomers."
+      },
+      "category": "chemistry",
+      "levels": [
+        "senior"
+      ],
+      "grades": [
+        "g10",
+        "g12"
+      ],
+      "tags": [
+        "有机化合物",
+        "官能团",
+        "实验",
+        "3D"
+      ],
+      "icon": "⚛️",
+      "order": 82,
+      "badge": "new",
+      "keywords": [
+        "Organic Compounds",
+        "organic compounds",
+        "organic chemistry",
+        "有机化学",
+        "烷烃",
+        "alkane",
+        "烯烃",
+        "alkene",
+        "甲烷",
+        "methane",
+        "乙烯",
+        "ethene",
+        "乙醇",
+        "ethanol",
+        "乙酸",
+        "acetic acid",
+        "同分异构",
+        "isomer",
+        "isomers",
+        "碳链",
+        "球棍模型",
+        "ball and stick",
+        "Functional Groups",
+        "functional group",
+        "functional groups",
+        "羟基",
+        "hydroxyl",
+        "羧基",
+        "carboxyl",
+        "碳碳双键",
+        "double bond",
+        "酯化",
+        "esterification",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/organic-builder-lab/index.html"
+    },
+    {
+      "id": "circular-orbit-lab",
+      "title": {
+        "zh": "圆周与卫星实验室",
+        "en": "Circular Orbit Lab"
+      },
+      "description": {
+        "zh": "在三维地球旁调高度和水平速度，做出坠回、椭圆、圆轨和逃逸四种结局，读周期、画速度带，最后自己算出同步轨道。",
+        "en": "Dial altitude and horizontal speed beside a 3D Earth to produce re-entry, ellipse, circle and escape, read the periods, map the speed bands, then work out the synchronous orbit yourself."
+      },
+      "category": "physics",
+      "levels": [
+        "senior"
+      ],
+      "grades": [
+        "g11"
+      ],
+      "tags": [
+        "圆周运动",
+        "万有引力",
+        "天文",
+        "实验",
+        "3D"
+      ],
+      "icon": "🛰️",
+      "order": 83,
+      "badge": "new",
+      "keywords": [
+        "Circular Motion",
+        "circular motion",
+        "uniform circular motion",
+        "匀速圆周运动",
+        "向心力",
+        "centripetal force",
+        "向心加速度",
+        "centripetal acceleration",
+        "线速度",
+        "角速度",
+        "angular velocity",
+        "Gravitation",
+        "gravitation",
+        "universal gravitation",
+        "万有引力定律",
+        "卫星",
+        "satellite",
+        "satellites",
+        "环绕速度",
+        "orbital speed",
+        "第一宇宙速度",
+        "逃逸速度",
+        "escape velocity",
+        "开普勒",
+        "kepler",
+        "Astronomy",
+        "astronomy",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/circular-orbit-lab/index.html"
+    },
+    {
+      "id": "dna-replication-lab",
+      "title": {
+        "zh": "DNA 复制实验室",
+        "en": "DNA Replication Lab"
+      },
+      "description": {
+        "zh": "在三维双螺旋上解旋、按 A-T 与 G-C 配对补出新链，看半保留复制留下的老链，再换掉一个碱基追踪密码子和氨基酸的变化。",
+        "en": "Unwind a 3D double helix, pair new bases by A-T and G-C, see which parental strands survive semi-conservative replication, then swap one base and track the codon and amino acid."
+      },
+      "category": "science",
+      "levels": [
+        "senior"
+      ],
+      "grades": [
+        "g12"
+      ],
+      "tags": [
+        "DNA",
+        "遗传",
+        "实验",
+        "3D"
+      ],
+      "icon": "🧬",
+      "order": 84,
+      "badge": "new",
+      "keywords": [
+        "DNA",
+        "dna",
+        "双螺旋",
+        "double helix",
+        "脱氧核糖核酸",
+        "碱基配对",
+        "base pairing",
+        "核苷酸",
+        "nucleotide",
+        "半保留复制",
+        "semi-conservative replication",
+        "复制",
+        "replication",
+        "密码子",
+        "codon",
+        "突变",
+        "mutation",
+        "转录",
+        "翻译",
+        "Heredity",
+        "heredity",
+        "genetics",
+        "遗传学",
+        "基因",
+        "gene",
+        "genes",
+        "染色体",
+        "chromosome",
+        "性状",
+        "trait",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/dna-replication-lab/index.html"
+    },
+    {
+      "id": "creature-workshop",
+      "title": {
+        "zh": "造兽工坊",
+        "en": "Creature Workshop"
+      },
+      "description": {
+        "zh": "给沙漠、暴风雪和湿地各拼一只活得下去的动物：同一零件换个地方，就可能从神器变成累赘。",
+        "en": "Build a creature that can live in desert, blizzard, and wetland. The same part can be a gift in one place and trouble in another."
+      },
+      "category": "science",
+      "levels": [
+        "primary"
+      ],
+      "grades": [
+        "g2",
+        "g3",
+        "g4"
+      ],
+      "tags": [
+        "动物",
+        "适应",
+        "实验"
+      ],
+      "icon": "🦎",
+      "order": 85,
+      "badge": "new",
+      "keywords": [
+        "Animals",
+        "animals",
+        "animal",
+        "野兽",
+        "creature",
+        "栖息地",
+        "habitat",
+        "habitats",
+        "Adaptation",
+        "adaptation",
+        "adapt",
+        "结构与功能",
+        "structure and function",
+        "自然选择",
+        "natural selection",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟"
+      ],
+      "path": "courseware/creature-workshop/index.html"
+    },
+    {
+      "id": "ohms-law-lab",
+      "title": {
+        "zh": "欧姆定律实验室",
+        "en": "Ohm's Law Lab"
+      },
+      "description": {
+        "zh": "在 3D 实验桌上拧电压和电阻，看着电流光点穿过电阻，记下 U-I 读数，让图线自己说出欧姆定律。",
+        "en": "Twist voltage and resistance on a 3D bench, watch the spark along the resistor, save U-I readings, and let the plot reveal Ohm’s law."
+      },
+      "category": "physics",
+      "levels": [
+        "junior",
+        "senior"
+      ],
+      "grades": [
+        "g9",
+        "g11"
+      ],
+      "tags": [
+        "欧姆定律",
+        "电路",
+        "实验",
+        "3D"
+      ],
+      "icon": "⚡",
+      "order": 174,
+      "keywords": [
+        "Ohm's Law",
+        "ohm's law",
+        "ohms law",
+        "欧姆",
+        "voltage current resistance",
+        "电压电流电阻",
+        "u/i",
+        "i=u/r",
+        "voltmeter",
+        "ammeter",
+        "伏安法",
+        "Circuits",
+        "circuits",
+        "串联",
+        "series",
+        "并联",
+        "parallel",
+        "短路",
+        "导体",
+        "conductors",
+        "绝缘体",
+        "insulators",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/ohms-law-lab/index.html"
+    },
+    {
+      "id": "mass-conservation-lab",
+      "title": {
+        "zh": "质量守恒实验室",
+        "en": "Mass Conservation Lab"
+      },
+      "description": {
+        "zh": "在 3D 实验台上倒醋、看气泡：敞口装置变轻，盖上密闭罩后，质量又完整回到天平上。",
+        "en": "Pour vinegar on a 3D bench and watch the bubbles: an open vessel gets lighter, then a sealed dome brings every gram back to the balance."
+      },
+      "category": "chemistry",
+      "levels": [
+        "junior"
+      ],
+      "grades": [
+        "g9"
+      ],
+      "tags": [
+        "质量",
+        "质量守恒",
+        "实验",
+        "3D"
+      ],
+      "icon": "⚗️",
+      "order": 175,
+      "badge": "new",
+      "keywords": [
+        "Mass",
+        "mass",
+        "质量",
+        "克",
+        "grams",
+        "balance",
+        "天平",
+        "Conservation of Mass",
+        "conservation of mass",
+        "mass conservation",
+        "closed system",
+        "封闭系统",
+        "质量守恒定律",
+        "化学反应质量",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/mass-conservation-lab/index.html"
+    },
+    {
+      "id": "microscope-cell-lab",
+      "title": {
+        "zh": "显微细胞实验室",
+        "en": "Microscope Cell Lab"
+      },
+      "description": {
+        "zh": "拧物镜、调光、粗细准焦，看模糊光斑突然变成细胞，再量视野直径，比较洋葱表皮和口腔上皮。",
+        "en": "Pick an objective, light and focus until a blur snaps into cells, then measure the field of view and compare onion skin with cheek cells."
+      },
+      "category": "science",
+      "levels": [
+        "junior"
+      ],
+      "grades": [
+        "g7"
+      ],
+      "tags": [
+        "显微镜",
+        "细胞",
+        "植物",
+        "动物",
+        "实验",
+        "3D"
+      ],
+      "icon": "🔬",
+      "order": 176,
+      "badge": "new",
+      "keywords": [
+        "Microscope",
+        "microscope",
+        "compound microscope",
+        "目镜",
+        "eyepiece",
+        "物镜",
+        "objective",
+        "准焦",
+        "focus",
+        "视野",
+        "field of view",
+        "视野直径",
+        "Cell",
+        "cell",
+        "cells",
+        "细胞壁",
+        "cell wall",
+        "叶绿体",
+        "chloroplast",
+        "液泡",
+        "vacuole",
+        "细胞核",
+        "nucleus",
+        "洋葱表皮",
+        "onion epidermis",
+        "口腔上皮",
+        "cheek cell",
+        "Plants",
+        "plants",
+        "生长",
+        "growth",
+        "Animals",
+        "animals",
+        "animal",
+        "野兽",
+        "creature",
+        "栖息地",
+        "habitat",
+        "habitats",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/microscope-cell-lab/index.html"
     }
   ]
 }

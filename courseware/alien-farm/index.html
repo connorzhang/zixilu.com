@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>外星农场 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=09097676" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="alien-farm",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill pill--back" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1><span aria-hidden="true">👽</span> <span data-t="title">外星农场</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill pill--lang" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="course">
+    <section class="mission card">
+      <div class="mission__badge" aria-hidden="true"><small>CASE</small><strong id="missionNumber">01</strong></div>
+      <div class="mission__copy">
+        <p id="missionKicker">夜班一 · 试调围栏</p>
+        <h2 id="missionTitle">保持 12 只，调到 43 条腿</h2>
+        <p id="missionText">拖动分群拨杆，让三脚兽与四脚兽此消彼长。</p>
+      </div>
+      <nav class="mission-nav" id="missionNav" aria-label="农场任务"></nav>
+    </section>
+
+    <section class="workspace">
+      <section class="farm card">
+        <div class="farm__hud">
+          <p class="status" id="status" role="status" aria-live="polite">夜视仪已开启。先拖动拨杆，观察每换一只会怎样。</p>
+          <div class="night-chip"><i></i><span data-t="nightVision">夜视</span></div>
+        </div>
+
+        <div class="farm-view" id="farmView">
+          <div class="stars" aria-hidden="true"></div>
+          <div class="planet" aria-hidden="true"><span></span></div>
+          <div class="barn" aria-hidden="true"><i></i><b>F-47</b></div>
+          <div class="beam" aria-hidden="true"></div>
+          <div class="creature-grid" id="creatureGrid" aria-label="农场生物剪影"></div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
+
+        <div class="sensors" id="sensors">
+          <div class="sensor" data-sensor="creatures">
+            <span aria-hidden="true">👥</span>
+            <p><small data-t="creatures">总只数</small><strong><b id="creatureCount">12</b><i>/</i><em id="creatureTarget">12</em></strong></p>
+          </div>
+          <div class="sensor" data-sensor="eyes">
+            <span aria-hidden="true">◉</span>
+            <p><small data-t="eyes">眼睛</small><strong><b id="eyeCount">12</b><i>/</i><em id="eyeTarget">?</em></strong></p>
+          </div>
+          <div class="sensor" data-sensor="legs">
+            <span aria-hidden="true">⌁</span>
+            <p><small data-t="legs">腿</small><strong><b id="legCount">36</b><i>/</i><em id="legTarget">43</em></strong></p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="console card">
+        <div class="console__head">
+          <div>
+            <p id="consoleKicker">NIGHT CONSOLE / 夜班控制台</p>
+            <strong id="consoleTitle">调节两种生物的数量</strong>
+          </div>
+          <span class="clearance" aria-hidden="true">47</span>
+        </div>
+
+        <section class="controls" id="trialControls">
+          <div class="species-readout">
+            <div><span class="mini mini--tri" aria-hidden="true">●</span><small data-t="triBeast">三脚兽</small><strong id="trialTriCount">12</strong></div>
+            <div><span class="mini mini--quad" aria-hidden="true">●●</span><small data-t="quadBeast">四脚兽</small><strong id="trialQuadCount">0</strong></div>
+          </div>
+          <label class="range-wrap" for="mixRange">
+            <span data-t="mixLabel">向右换成四脚兽</span>
+            <input id="mixRange" type="range" min="0" max="12" value="0" />
+          </label>
+          <button class="action action--primary" id="checkTrialBtn" type="button"><span aria-hidden="true">📡</span> <span data-t="scanManifest">核对清单</span></button>
+        </section>
+
+        <section class="controls" id="assumptionControls" hidden>
+          <div class="assumption-card" id="assumptionCard">
+            <span aria-hidden="true">🔭</span>
+            <p><small data-t="assumptionLabel">假设法放大镜</small><strong id="assumptionFormula">14 × 3 = ?</strong></p>
+          </div>
+          <button class="action action--primary" id="assumeBtn" type="button"><span aria-hidden="true">🛸</span> <span data-t="assumeAllTri">先假设全是三脚兽</span></button>
+          <button class="action action--magic" id="exchangeBtn" type="button" hidden><span aria-hidden="true">✨</span> <span id="exchangeLabel">一次换 6 只</span></button>
+        </section>
+
+        <section class="controls" id="sensorControls" hidden>
+          <div class="counter-grid">
+            <div class="counter">
+              <span class="mini mini--tri" aria-hidden="true">●</span>
+              <p><small data-t="triBeast">三脚兽</small><strong id="sensorTriCount">4</strong></p>
+              <div>
+                <button type="button" data-species="tri" data-delta="-1" aria-label="减少三脚兽">−</button>
+                <button type="button" data-species="tri" data-delta="1" aria-label="增加三脚兽">+</button>
+              </div>
+            </div>
+            <div class="counter">
+              <span class="mini mini--quad" aria-hidden="true">●●</span>
+              <p><small data-t="quadBeast">四脚兽</small><strong id="sensorQuadCount">4</strong></p>
+              <div>
+                <button type="button" data-species="quad" data-delta="-1" aria-label="减少四脚兽">−</button>
+                <button type="button" data-species="quad" data-delta="1" aria-label="增加四脚兽">+</button>
+              </div>
+            </div>
+          </div>
+          <button class="action action--primary" id="checkSensorsBtn" type="button"><span aria-hidden="true">📡</span> <span data-t="scanSensors">核对双传感器</span></button>
+        </section>
+
+        <section class="lesson-card">
+          <span id="lessonIcon" aria-hidden="true">↔</span>
+          <p id="lessonText">总只数不变时，一只三脚兽换成四脚兽，总腿数刚好多 1。</p>
+        </section>
+
+        <div class="console__actions">
+          <button class="secondary" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">轻提示</span></button>
+          <button class="action action--next" id="nextBtn" type="button" hidden><span data-t="next">进入下一夜</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="completeModal" hidden>
+    <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="sunrise" aria-hidden="true"><span>☀</span><i></i></div>
+      <p data-t="finalKicker">三份清单全部破译</p>
+      <h2 id="completeTitle" data-t="finalTitle">天亮了，农场全貌出现！</h2>
+      <p data-t="finalText">你用试调看见变化规律，用假设法一步算出答案，还让眼睛和腿两台传感器同时归零。</p>
+      <button class="action action--primary" id="playAgainBtn" type="button" data-t="playAgain">再值一次夜班</button>
+    </section>
+  </div>
+
+  <script src="main.js?v=95b81f0e"></script>
+</body>
+</html>

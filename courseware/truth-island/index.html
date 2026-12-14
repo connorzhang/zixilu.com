@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>🏝️ 真话岛 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=30f024ec" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="truth-island",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title">🏝️ <span data-t="title">真话岛</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭音效" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="brief">
+      <div>
+        <p class="eyebrow" data-t="eyebrow">侦探航海日志</p>
+        <p class="tip" id="tip">听清每句话，再让身份和线索彼此对得上。</p>
+      </div>
+      <div class="case-chip"><span data-t="caseLabel">案件</span><strong id="caseNumber">01</strong></div>
+    </section>
+
+    <nav class="level-strip" id="levelStrip" aria-label="关卡"></nav>
+
+    <section class="game-shell">
+      <section class="island-card" aria-labelledby="missionTitle">
+        <div class="card-heading">
+          <div>
+            <p class="section-label" id="chapterLabel">第一案 · 双族徽章</p>
+            <h2 id="missionTitle">谁只说真话？</h2>
+          </div>
+          <button class="round-button" id="hintBtn" type="button" aria-label="提示">💡</button>
+        </div>
+
+        <div class="island-scene" id="islandScene">
+          <div class="sun" aria-hidden="true"></div>
+          <div class="cloud cloud--one" aria-hidden="true"></div>
+          <div class="cloud cloud--two" aria-hidden="true"></div>
+          <div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="island" aria-hidden="true">
+            <span class="palm palm--one">🌴</span>
+            <span class="palm palm--two">🌴</span>
+            <span class="hut hut--one"></span>
+            <span class="hut hut--two"></span>
+          </div>
+          <div class="path path--left" id="leftPath" aria-hidden="true"><span>◀</span></div>
+          <div class="path path--right" id="rightPath" aria-hidden="true"><span>▶</span></div>
+          <div class="gate" id="moonGate" aria-hidden="true"><span>☾</span></div>
+          <div class="treasure" id="treasure" aria-hidden="true">✨<span>▰</span></div>
+
+          <article class="villager villager--mia" id="miaVillager">
+            <div class="speech" id="miaSpeech"></div>
+            <div class="portrait portrait--mia" aria-hidden="true"><span>●</span></div>
+            <strong id="miaName">米娅</strong>
+            <small class="badge-slot" id="miaBadge">?</small>
+            <span class="point-arrow" aria-hidden="true">➜</span>
+          </article>
+          <article class="villager villager--noah" id="noahVillager">
+            <div class="speech" id="noahSpeech"></div>
+            <div class="portrait portrait--noah" aria-hidden="true"><span>◆</span></div>
+            <strong id="noahName">诺亚</strong>
+            <small class="badge-slot" id="noahBadge">?</small>
+            <span class="point-arrow" aria-hidden="true">➜</span>
+          </article>
+
+          <div class="status" id="status" role="status" aria-live="polite">
+            给两位村民贴上身份徽章，再检查两句话。
+          </div>
+        </div>
+      </section>
+
+      <aside class="detective-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-label" data-t="notebook">推理手账</p>
+            <h2 id="panelTitle">身份排除</h2>
+          </div>
+          <button class="round-button round-button--reset" id="resetBtn" type="button" aria-label="重开本关">↻</button>
+        </div>
+        <div class="workspace" id="workspace"></div>
+        <div class="logic-key" id="logicKey"></div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <section class="modal-card">
+      <div class="modal-magic" id="modalMagic" aria-hidden="true">🏝️✨</div>
+      <p class="modal-kicker" data-t="caseSolved">案件破解</p>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+      <button class="primary-button" id="nextBtn" type="button"></button>
+    </section>
+  </div>
+
+  <script src="main.js?v=8d325971"></script>
+</body>
+</html>

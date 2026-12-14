@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>平方根建筑师 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=7921e3ee" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="square-root-lab",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill back-pill" href="../../index.html" aria-label="返回平台">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title"><span aria-hidden="true">📐</span> <span data-t="title">平方根建筑师</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill lang-pill" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <section class="control-card" aria-labelledby="missionTitle">
+      <div class="intro">
+        <p class="eyebrow" data-t="eyebrow">AREA → SIDE · 面积反推边长</p>
+        <h2 id="missionTitle" data-t="mission">给我正方形的面积，我来找边长。</h2>
+        <p class="intro__hint" data-t="hint">输入一个不小于 0 的数，看看哪条边乘自己刚好得到它。</p>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="学习模式">
+        <button class="mode-tab is-active" id="exploreTab" type="button" role="tab" aria-selected="true" aria-controls="explorePanel" data-mode="explore" data-t="exploreTab">自由探索</button>
+        <button class="mode-tab" id="challengeTab" type="button" role="tab" aria-selected="false" aria-controls="challengePanel" data-mode="challenge" data-t="challengeTab">闯关</button>
+      </div>
+
+      <div class="mode-panel" id="explorePanel" role="tabpanel" aria-labelledby="exploreTab">
+        <label class="input-label" for="areaInput" data-t="areaLabel">正方形面积 A</label>
+        <div class="input-row">
+          <div class="number-box">
+            <span aria-hidden="true">A =</span>
+            <input id="areaInput" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" value="72" aria-describedby="inputHelp" />
+          </div>
+          <button class="primary-btn" id="calculateBtn" type="button" data-t="calculate">开始测量</button>
+        </div>
+        <p class="sr-only" id="inputHelp" data-t="inputHelp">请输入零到一万亿之间的数</p>
+        <div class="quick-picks" aria-label="快速示例">
+          <span data-t="try">试一试</span>
+          <button type="button" data-value="2">2</button>
+          <button type="button" data-value="9">9</button>
+          <button type="button" data-value="20">20</button>
+          <button type="button" data-value="72">72</button>
+          <button type="button" data-value="144">144</button>
+        </div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <div class="result-card" id="resultCard">
+          <p class="result-kicker" data-t="blueprint">建筑蓝图</p>
+          <output class="result-value" id="resultValue" for="areaInput">√72 = 6√2 ≈ 8.4853</output>
+          <p class="bounds" id="boundsText">8² &lt; 72 &lt; 9²</p>
+        </div>
+      </div>
+
+      <div class="mode-panel" id="challengePanel" role="tabpanel" aria-labelledby="challengeTab" hidden>
+        <div class="challenge-head">
+          <span class="level-badge" id="levelBadge">1 / 5</span>
+          <span class="streak" id="streak">◇ ◇ ◇ ◇ ◇</span>
+        </div>
+        <h3 class="challenge-prompt" id="challengePrompt">一块正方形地砖面积是 49 cm²，边长是多少？</h3>
+        <div class="choice-grid" id="choiceGrid"></div>
+        <p class="challenge-feedback" id="challengeFeedback" role="status" aria-live="polite"></p>
+        <button class="primary-btn next-btn" id="nextChallenge" type="button" hidden data-t="next">下一题</button>
+      </div>
+    </section>
+
+    <section class="drafting-card" aria-labelledby="drawingTitle">
+      <div class="drafting-head">
+        <div>
+          <p class="eyebrow" data-t="drawingEyebrow">LIVE BLUEPRINT · 实时蓝图</p>
+          <h2 id="drawingTitle" data-t="drawingTitle">这条边，就是 √A</h2>
+        </div>
+        <div class="area-stamp" id="areaStamp">A = 72</div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="squareCanvas" aria-label="平方根面积示意图"></canvas>
+      </div>
+      <div class="equation-ribbon" aria-live="polite">
+        <span id="sideEquation">8.4853 × 8.4853 ≈ 72</span>
+        <span class="ribbon-mark" aria-hidden="true">✓</span>
+      </div>
+      <div class="insight-strip">
+        <span class="insight-icon" aria-hidden="true">💡</span>
+        <p id="insightText">√72 在 8 和 9 之间，因为 8² = 64，9² = 81。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js?v=356a533f"></script>
+</body>
+</html>

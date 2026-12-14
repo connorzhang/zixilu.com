@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>激光镜屋 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=a30029db" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="laser-mirrors",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill pill--back" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1><span aria-hidden="true">🔦</span> <span data-t="title">激光镜屋</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill pill--icon" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="course">
+    <section class="mission card">
+      <div class="room-mark" aria-hidden="true"><span>R</span><b id="roomNumber">01</b></div>
+      <div class="mission__copy">
+        <p id="roomKicker">入门廊 · 单镜转向</p>
+        <h2 id="roomTitle">一面镜子，第一次转弯</h2>
+        <p id="roomText">先想好路线，再把斜镜放进格子。通电后才能看见光。</p>
+      </div>
+      <nav class="room-nav" id="roomNav" aria-label="镜屋房间"></nav>
+    </section>
+
+    <section class="workspace">
+      <section class="stage card">
+        <div class="stage__hud">
+          <p class="status" id="status" role="status" aria-live="polite">选一面斜镜，再点格子摆放。</p>
+          <span class="mirror-count"><span data-t="mirrors">镜子</span> <b id="placedCount">0</b>/<b id="mirrorLimit">1</b></span>
+        </div>
+        <div class="board-shell">
+          <canvas id="laserCanvas" aria-hidden="true"></canvas>
+          <div class="grid-board" id="gridBoard" role="grid" aria-label="镜子摆放网格"></div>
+          <div class="power-glow" id="powerGlow" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside class="console card">
+        <div class="console__head">
+          <div>
+            <p data-t="mirrorRack">MIRROR RACK / 镜架</p>
+            <strong id="roomGoal">点亮 1 颗水晶</strong>
+          </div>
+          <span class="room-code" id="roomCode">L-01</span>
+        </div>
+
+        <div class="tool-rack" role="group" aria-label="镜子工具">
+          <button class="mirror-tool selected" type="button" data-tool="slash" aria-pressed="true">
+            <span aria-hidden="true">╱</span><b data-t="slashMirror">右斜镜</b>
+          </button>
+          <button class="mirror-tool" type="button" data-tool="backslash" aria-pressed="false">
+            <span aria-hidden="true">╲</span><b data-t="backslashMirror">左斜镜</b>
+          </button>
+        </div>
+
+        <div class="legend" id="legend">
+          <span><i class="legend__source"></i><b data-t="source">发射器</b></span>
+          <span><i class="legend__crystal"></i><b data-t="crystal">水晶</b></span>
+          <span><i class="legend__fixed"></i><b data-t="fixed">固定装置</b></span>
+        </div>
+
+        <div class="lesson" id="lesson">
+          <span aria-hidden="true">↗</span>
+          <p id="lessonText">45° 斜镜会让横向光转成竖向光。</p>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--ghost" id="clearBtn" type="button"><span aria-hidden="true">↺</span> <span data-t="clear">收回镜子</span></button>
+          <button class="btn btn--ghost" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">轻提示</span></button>
+          <button class="btn btn--power" id="powerBtn" type="button"><span aria-hidden="true">⚡</span> <span data-t="power">通电看光路</span></button>
+          <button class="btn btn--next" id="nextBtn" type="button" hidden><span data-t="next">下一间</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="completeModal" hidden>
+    <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="crystal-crown" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p data-t="finalKicker">四间镜屋恢复供电</p>
+      <h2 id="completeTitle" data-t="finalTitle">全屋水晶依次亮起来了！</h2>
+      <p data-t="finalText">你先在脑中走完光路，再让每一面镜子把预测变成了亮光。</p>
+      <button class="btn btn--power" id="playAgainBtn" type="button" data-t="playAgain">再巡一次镜屋</button>
+    </section>
+  </div>
+
+  <script src="main.js?v=4c3e6558"></script>
+</body>
+</html>

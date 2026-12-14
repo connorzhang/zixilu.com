@@ -6,7 +6,28 @@ const manifest = JSON.parse(
 );
 
 // 依赖 three.js/WebGL 的重课件，CI 软件渲染下需要更长超时
-const HEAVY_WEBGL_COURSES = new Set(['plant-lab', 'magic-cube']);
+const HEAVY_WEBGL_COURSES = new Set([
+  'plant-lab',
+  'magic-cube',
+  'huarong-dao',
+  'venn-port',
+  'optics-lab',
+  'solar-explorer',
+  'welcome',
+  'statistics-sampling-lab',
+  'ice-maker-lab',
+  'density-detective-lab',
+  'ph-lab',
+]);
+
+async function storedValue(page, key) {
+  const state = await page.context().storageState();
+  const origin = new URL(page.url()).origin;
+  return state.origins
+    .find((entry) => entry.origin === origin)
+    ?.localStorage.find((entry) => entry.name === key)
+    ?.value ?? null;
+}
 
 function observeFailures(page) {
   const failures = [];
@@ -114,13 +135,124 @@ test.describe('main site', () => {
     await expect.poll(() => cards.count()).toBe(initialCount);
     const mobileMenu = await page.locator('#menuBtn').isVisible();
     if (mobileMenu) await page.locator('#menuBtn').click();
-    await page.locator('#catList li:nth-child(2) button').click();
+    await page.locator('#catList button[data-cat="math"]').click();
     await expect.poll(() => cards.count()).toBeLessThan(initialCount);
     if (mobileMenu) {
       await expect.poll(() =>
         page.locator('#sidebar').evaluate((sidebar) =>
           Math.round(sidebar.getBoundingClientRect().right))).toBeLessThanOrEqual(0);
     }
+    await expectHealthyPage(page, failures);
+  });
+
+  test('special category filters show recently explored and newly created courseware', async ({ page }) => {
+    const primary = manifest.courses.filter((course) => !course.pinned && course.levels.includes('primary'));
+    const older = primary[0];
+    const newer = primary[1];
+    const newestCourses = primary.filter((course) => course.badge === 'new');
+    expect(newestCourses.length).toBeGreaterThan(0);
+
+    await page.addInitScript(({ olderId, newerId }) => {
+      localStorage.setItem('kidslab.lang', 'zh');
+      localStorage.setItem(`kidslab.progress.${olderId}`, JSON.stringify({
+        status: 'played',
+        stage: 'started',
+        updatedAt: 1_000,
+      }));
+      localStorage.setItem(`kidslab.progress.${newerId}`, JSON.stringify({
+        status: 'completed',
+        stage: 'final',
+        updatedAt: 2_000,
+      }));
+    }, { olderId: older.id, newerId: newer.id });
+
+    await page.goto('/');
+    const cards = page.locator('#grid .card');
+    await expect(cards.first()).toBeVisible();
+
+    const openMenuIfNeeded = async () => {
+      if (await page.locator('#menuBtn').isVisible()) await page.locator('#menuBtn').click();
+    };
+
+    await openMenuIfNeeded();
+    await expect(page.locator('#catList button[data-cat="recent"] .cat__name')).toHaveText('最近探索的');
+    await expect(page.locator('#catList button[data-cat="newest"] .cat__name')).toHaveText('最新创建的');
+    await expect(page.locator('#catList button[data-cat="recent"] .cat__count')).toHaveText('2');
+    await page.locator('#catList button[data-cat="recent"]').click();
+
+    await expect.poll(async () => cards.count()).toBe(3); /* welcome 置顶 + 2 个探索过 */
+    await expect(cards.nth(1)).toHaveAttribute('href', newer.path);
+    await expect(cards.nth(2)).toHaveAttribute('href', older.path);
+
+    await openMenuIfNeeded();
+    await page.locator('#catList button[data-cat="newest"]').click();
+    await expect.poll(async () => {
+      const hrefs = await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+      return hrefs.filter((href) => href !== 'courseware/welcome/index.html').length;
+    }).toBe(newestCourses.length);
+
+    const visibleNewest = await cards.evaluateAll((nodes) =>
+      nodes
+        .map((node) => node.getAttribute('href'))
+        .filter((href) => href && href !== 'courseware/welcome/index.html'));
+    const expectedNewest = [...newestCourses]
+      .sort((a, b) => (b.order ?? 0) - (a.order ?? 0) || a.id.localeCompare(b.id))
+      .map((course) => course.path);
+    expect(visibleNewest).toEqual(expectedNewest);
+
+    await page.locator('#langBtn').click();
+    await openMenuIfNeeded();
+    await expect(page.locator('#catList button[data-cat="recent"] .cat__name')).toHaveText('Recently explored');
+    await expect(page.locator('#catList button[data-cat="newest"] .cat__name')).toHaveText('Newly created');
+  });
+
+  test('knowledge star map searches, focuses results, switches layouts, and persists sound', async ({ page }) => {
+    const failures = observeFailures(page);
+    const searchable = manifest.courses.find((course) => !course.pinned && course.title?.zh);
+    await page.addInitScript(() => localStorage.setItem('kidslab.lang', 'zh'));
+    await page.goto('/');
+    await page.locator('#starmapBtn').click();
+
+    const atlas = page.locator('#starmap');
+    await expect(atlas).toBeVisible();
+    await expect(atlas.locator('.starmap__modes button')).toHaveCount(6);
+    await expect(atlas.locator('[data-layout="nebula"]')).toHaveAttribute('aria-pressed', 'true');
+
+    await atlas.locator('[data-layout="knowledge"]').click();
+    await expect(atlas.locator('[data-layout="knowledge"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(atlas.locator('[data-layout="nebula"]')).toHaveAttribute('aria-pressed', 'false');
+
+    await atlas.locator('[data-layout="blackhole"]').click();
+    await expect(atlas.locator('[data-layout="blackhole"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(atlas.locator('.starmap__hint')).toContainText(/黑洞|black hole/i);
+
+    /* 点击画布中心进入/退出黑洞内部预览（穿膜过场以 data-bh-fx 标记） */
+    const canvas = atlas.locator('canvas');
+    const box = await canvas.boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(atlas.locator('.starmap__hint')).toContainText(/内部|Inside/i, { timeout: 4000 });
+    await expect(atlas).not.toHaveAttribute('data-bh-fx', 'cross', { timeout: 4000 });
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(atlas.locator('.starmap__hint')).toContainText(/穿梭|tunnels/i, { timeout: 4000 });
+    await expect(atlas).not.toHaveAttribute('data-bh-fx', 'cross', { timeout: 4000 });
+
+    const starSearch = atlas.locator('#starmapSearch');
+    await starSearch.fill(searchable.title.zh);
+    await expect(atlas.locator('.starmap__results')).toBeVisible();
+    await expect(atlas.locator('.starmap__result').first()).toContainText(searchable.title.zh);
+    await atlas.locator('.starmap__result').first().click();
+    await expect(atlas.locator('.starmap__info')).toBeVisible();
+    await expect(atlas.locator('.starmap__info')).toContainText(searchable.title.zh);
+    await expect(atlas.locator('.starmap__info a')).toHaveAttribute('href', searchable.path);
+
+    const sound = atlas.locator('.starmap__sound');
+    await expect(sound).toHaveAttribute('aria-pressed', 'false');
+    await sound.click();
+    await expect(sound).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('kidslab.sound.muted'))).toBe('1');
+
+    await atlas.locator('.starmap__close').click();
+    await expect(atlas).toBeHidden();
     await expectHealthyPage(page, failures);
   });
 
@@ -220,19 +352,32 @@ test.describe('high-risk knowledge models', () => {
 
     await expect(page.getByText('小角近似周期 2π√(L/g)')).toBeVisible();
     await expect(page.getByText('仿真测得周期')).toBeVisible();
-    await expect(page.getByText('参考重力下的理想环境；公式适用于约 15° 以内的小摆角。')).toBeVisible();
+    await expect(page.getByText('参考重力下的理想摆：公式适用于约 15° 以内的小摆角；阻力是简化的线性模型。')).toBeVisible();
   });
 
   test('pH lab exposes approximation limits and bleach safety', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('kidslab.lang', 'zh'));
     await page.goto('/courseware/ph-lab/');
 
-    await expect(page.getByText('选择一杯样品（不会混合）')).toBeVisible();
+    const canvas = page.locator('#scene');
+    await expect(canvas).toBeVisible();
+    const canvasBox = await canvas.boundingBox();
+    expect(canvasBox?.width ?? 0).toBeGreaterThan(300);
+    expect(canvasBox?.height ?? 0).toBeGreaterThan(150);
+    await expect(page.getByText('换一杯水，看看颜色怎么变')).toBeVisible();
+    await expect(page.getByText('换一杯新样品')).toBeVisible();
+
+    await page.locator('#formulaFold summary').click();
     await expect(page.locator('#hIon')).toContainText('估算 [H₃O⁺] ≈');
+    await expect(page.getByText('这是示意估算，不是精确活度。')).toBeVisible();
+
+    await page.locator('#safetyFold summary').click();
     await expect(page.getByText('仅为虚拟模拟。现实中切勿混合漂白水与氨水、食醋、柠檬汁或其他清洁剂。')).toBeVisible();
 
     await page.getByRole('button', { name: /牛奶/ }).click();
     await expect(page.locator('#phTag')).toHaveText('酸性');
+    await expect(page.locator('#sampleName')).toHaveText('牛奶');
+    await expect(page.locator('#coachLine')).toContainText('新样品');
   });
 });
 
@@ -423,6 +568,8 @@ test.describe('SDK source-page pilots', () => {
 
   for (const path of pilots) {
     test(`${path} runs before build`, async ({ page }) => {
+      const courseId = path.split('/').at(-2);
+      if (HEAVY_WEBGL_COURSES.has(courseId)) test.slow();
       const failures = observeFailures(page);
       await page.addInitScript(() => {
         localStorage.setItem('kidslab.lang', 'zh');
@@ -430,10 +577,10 @@ test.describe('SDK source-page pilots', () => {
       });
       await page.goto(path);
       await page.locator('#langBtn').click();
-      await expect.poll(() => page.evaluate(() => localStorage.getItem('kidslab.lang'))).toBe('en');
+      await expect.poll(() => storedValue(page, 'kidslab.lang')).toBe('en');
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
       await page.locator('#themeBtn').click();
-      await expect.poll(() => page.evaluate(() => localStorage.getItem('kidslab.theme'))).toBe('dark');
+      await expect.poll(() => storedValue(page, 'kidslab.theme')).toBe('dark');
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
       await expectHealthyPage(page, failures);
     });
@@ -446,6 +593,7 @@ test.describe('courseware manifest', () => {
       localStorage.setItem('kidslab.lang', 'zh');
       localStorage.setItem('kidslab.theme', 'light');
     });
+
     await page.goto(`/${manifest.courses[0].path}`);
 
     const result = await page.evaluate(() => {
@@ -584,8 +732,7 @@ test.describe('courseware manifest', () => {
       await expect(themeBtn).toBeVisible();
       await themeBtn.click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-      await expect.poll(() =>
-        page.evaluate(() => localStorage.getItem('kidslab.theme'))).toBe('light');
+      await expect.poll(() => storedValue(page, 'kidslab.theme')).toBe('light');
       await expectHealthyPage(page, failures);
 
       failures.length = 0;
@@ -595,7 +742,56 @@ test.describe('courseware manifest', () => {
       await page.reload();
       await page.waitForTimeout(200);
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+      if (course.id === 'optics-lab') {
+        await page.locator('#objectDistance').fill('30');
+        await page.locator('#focalLength').fill('10');
+        await expect(page.locator('#imageDistanceValue')).toHaveText('15.0 cm');
+        await page.getByRole('button', { name: '让屏幕自动对焦' }).click();
+        await expect(page.locator('#focusStatus')).toContainText('清晰倒像');
+        await page.getByRole('button', { name: '放大镜' }).click();
+        await expect(page.locator('#modeBadge')).toHaveText('虚像');
+        await expect(page.locator('#focusStatus')).toContainText('屏幕接不到');
+        const topView = page.getByRole('button', { name: '俯视' });
+        await topView.click();
+        await expect(topView).toHaveAttribute('aria-pressed', 'true');
+        const haze = page.locator('#hazeBtn');
+        await expect(haze).toHaveAttribute('aria-label', '关闭微雾显光');
+        await haze.click();
+        await expect(haze).toHaveAttribute('aria-pressed', 'false');
+      }
       await expectHealthyPage(page, failures);
     });
   }
+});
+
+test.describe('solar explorer motion cues', () => {
+  test('stellar parallax follows moving frames and reduced-motion preference', async ({ page }) => {
+    test.slow();
+    const failures = observeFailures(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('kidslab.lang', 'zh');
+      localStorage.setItem('kidslab.theme', 'dark');
+    });
+
+    await page.goto('/courseware/solar-explorer/index.html');
+    await expect(page.locator('#loading')).toBeHidden();
+    await expect(page.locator('#parallaxValue')).toHaveText('55%');
+    await expect(page.locator('#parallaxRange')).toBeEnabled();
+
+    await page.locator('#parallaxRange').fill('80');
+    await expect(page.locator('#parallaxValue')).toHaveText('80%');
+
+    await page.locator('[data-frame="none"]').click();
+    await expect(page.locator('#parallaxRange')).toBeDisabled();
+    await expect(page.locator('#parallaxHint')).toContainText('没有整体前进');
+
+    await page.locator('[data-frame="galaxy"]').click();
+    await expect(page.locator('#parallaxRange')).toBeEnabled();
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await expect(page.locator('#loading')).toBeHidden();
+    await expect(page.locator('#parallaxValue')).toHaveText('0%');
+    await expectHealthyPage(page, failures);
+  });
 });

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>⚗️ 质量守恒实验室 · KidsLab</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <script src="../../scripts/sdk/core.js" data-kidslab-sdk></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 质量守恒实验台"></canvas>
+  <p class="nogl" id="nogl" hidden data-t="nogl">浏览器暂不支持 WebGL，请用右侧读数继续观察。</p>
+
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title">⚗️ <span data-t="title">质量守恒实验室</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-pressed="false" aria-label="关闭声音">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="天平读数">
+    <div class="hud__chip"><span class="hud__label" data-t="before">反应前</span><b>100.0 g</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="after">反应后</span><b id="afterReading">—</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="escaped">逸出 CO₂</span><b id="escapedReading">—</b></div>
+  </section>
+  <strong id="scaleReading" hidden>100.0</strong>
+
+  <div class="coach" id="coach" role="status" aria-live="polite">
+    <span class="coach__icon">◎</span>
+    <div>
+      <b id="coachTitle">先看天平，再对照两杯</b>
+      <p id="feedback">选敞口或密闭罩，倒入醋，看气泡和读数一起变。</p>
+    </div>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel__quick">
+      <button class="btn btn--big" id="runBtn" type="button"><span data-t="run">倒入醋，开始称量</span></button>
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="hintBtn" type="button" aria-expanded="false">💡 <span data-t="hint">给我一点提示</span></button>
+        <button class="btn btn--ghost" id="resetBtn" type="button">↻ <span data-t="reset">重新实验</span></button>
+      </div>
+    </div>
+    <button class="panel__handle" id="panelHandle" type="button" aria-expanded="true">
+      <span data-t="panelTitle">观测台</span><i id="panelArrow">▾</i>
+    </button>
+    <div class="panel__body" id="panelBody">
+      <section class="panel__group">
+        <p class="panel__label" data-t="vesselTitle">装置</p>
+        <div class="seg" role="group" aria-label="装置选择">
+          <button id="openBtn" class="seg__btn is-on" type="button" data-vessel="open"><span data-t="open">敞口烧杯</span></button>
+          <button id="sealedBtn" class="seg__btn" type="button" data-vessel="sealed"><span data-t="sealed">密闭罩</span></button>
+        </div>
+        <p class="panel__hint" data-t="vesselHint">先敞口看气泡飞走，再给第二杯盖上罩。</p>
+      </section>
+
+      <section class="panel__group">
+        <p class="panel__label"><span data-t="notebookTitle">对照记录</span><b id="trialCount" class="panel__val">0 / 2</b></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-t="tableVessel">装置</th>
+                <th data-t="tableBefore">前 / g</th>
+                <th data-t="tableAfter">后 / g</th>
+                <th data-t="tableGas">逸出</th>
+              </tr>
+            </thead>
+            <tbody id="trialRows"><tr><td colspan="4" data-t="empty">先做第一杯。</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="observe-card" id="completeCard" hidden>
+        <b data-t="complete">密闭罩把“跑掉的”质量找回来了。</b>
+        <p id="conclusionStatus" data-t="rightConclusion">敞口变轻是因为 CO₂ 离开了天平；密闭系统里反应前后总质量不变。</p>
+      </section>
+
+      <p id="hintText" class="panel__hint" hidden data-t="hintText">天平只称到放在它上面的东西。看气泡有没有离开系统。</p>
+      <p class="model-note" data-t="modelNote">教学示意：气泡代表二氧化碳。真实实验请在教师指导下进行。</p>
+    </div>
+  </aside>
+
+  <p class="foot-tip" data-t="footTip">拖空白转视角 · 滚轮缩放 · 倒醋看读数</p>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

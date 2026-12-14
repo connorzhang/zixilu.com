@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>墨迹怪物 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=440e900b" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="inkblot-monsters",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title"><span aria-hidden="true">🎨</span> <span data-t="title">墨迹怪物</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="course">
+    <section class="mission card">
+      <div class="chapter-stamp">
+        <span data-t="chapter">实验</span>
+        <strong id="chapterNumber">01</strong>
+      </div>
+      <div class="mission__copy">
+        <p class="eyebrow" id="missionKicker">怪物孵化室</p>
+        <h2 id="missionTitle">甩墨再对折</h2>
+        <p id="missionText">在纸的左半边留下至少 3 团墨，再沿虚线对折。</p>
+      </div>
+      <nav class="mission-nav" id="missionNav" aria-label="实验关卡"></nav>
+    </section>
+
+    <section class="workspace">
+      <section class="stage card">
+        <div class="stage__hud">
+          <p class="status" id="status" role="status" aria-live="polite">先选工具，再往左半张纸甩墨！</p>
+          <div class="progress-badge"><span id="progressLabel">墨团</span> <strong id="progressValue">0/3</strong></div>
+        </div>
+        <div class="canvas-shell" id="canvasShell">
+          <canvas id="inkCanvas" tabindex="0" role="button" aria-label="墨迹实验纸"></canvas>
+          <div class="result-burst" id="resultBurst" aria-hidden="true"></div>
+          <div class="fold-line" aria-hidden="true"><span>✂</span></div>
+        </div>
+      </section>
+
+      <aside class="console card">
+        <section class="panel create-panel" id="createPanel">
+          <div class="panel__heading">
+            <div>
+              <p data-t="inkDesk">墨水工作台</p>
+              <strong data-t="chooseSplash">选颜色与墨迹</strong>
+            </div>
+            <span class="jar" aria-hidden="true">🫙</span>
+          </div>
+          <div class="palette" id="palette" aria-label="墨水颜色">
+            <button type="button" data-color="berry" aria-label="莓果红" class="selected"><span></span></button>
+            <button type="button" data-color="ocean" aria-label="海洋蓝"><span></span></button>
+            <button type="button" data-color="lime" aria-label="青柠绿"><span></span></button>
+          </div>
+          <div class="tools" id="tools" aria-label="墨迹形状">
+            <button type="button" data-tool="blob" class="selected"><span aria-hidden="true">●</span><b data-t="toolBlob">圆墨团</b></button>
+            <button type="button" data-tool="splat"><span aria-hidden="true">✦</span><b data-t="toolSplat">爆墨花</b></button>
+            <button type="button" data-tool="drip"><span aria-hidden="true">💧</span><b data-t="toolDrip">长墨滴</b></button>
+          </div>
+          <div class="primary-actions">
+            <button class="btn btn--splash" id="splashBtn" type="button"><span aria-hidden="true">💥</span> <span data-t="splash">甩一团墨</span></button>
+            <button class="btn btn--fold" id="foldBtn" type="button"><span aria-hidden="true">👐</span> <span id="foldLabel">沿虚线对折</span></button>
+          </div>
+        </section>
+
+        <section class="panel mirror-panel" id="mirrorPanel" hidden>
+          <div class="panel__heading">
+            <div>
+              <p data-t="mirrorDesk">镜像修复台</p>
+              <strong id="mirrorRound">第 1 个斑点</strong>
+            </div>
+            <span class="jar" aria-hidden="true">🪞</span>
+          </div>
+          <p class="panel__prompt" data-t="mirrorPrompt">哪一个候选点和左边墨点离虚线一样远？</p>
+          <p class="sr-only" id="mirrorA11y"></p>
+          <div class="mirror-choices" id="mirrorChoices" aria-label="镜像候选点" aria-describedby="mirrorA11y">
+            <button type="button" data-choice="0">A</button>
+            <button type="button" data-choice="1">B</button>
+            <button type="button" data-choice="2">C</button>
+          </div>
+          <div class="distance-rule"><span>↔</span><b data-t="sameDistance">对应点到对称轴的距离相等</b><span>↔</span></div>
+        </section>
+
+        <section class="panel detective-panel" id="detectivePanel" hidden>
+          <div class="panel__heading">
+            <div>
+              <p data-t="detectiveDesk">图鉴审查台</p>
+              <strong data-t="findFake">找出冒牌怪</strong>
+            </div>
+            <span class="jar" aria-hidden="true">🔎</span>
+          </div>
+          <p class="panel__prompt" data-t="detectivePrompt">轮廓看起来都很像，仔细检查眼睛、牙齿和斑点。</p>
+          <p class="sr-only" id="suspectA11y" data-t="suspectA11y">1 号两边细节成对；2 号右边多一个斑点；3 号两边细节成对。</p>
+          <div class="suspect-choices" id="suspectChoices" aria-label="怪物候选" aria-describedby="suspectA11y">
+            <button type="button" data-suspect="0"><span>①</span><b data-t="monsterOne">1 号怪</b></button>
+            <button type="button" data-suspect="1"><span>②</span><b data-t="monsterTwo">2 号怪</b></button>
+            <button type="button" data-suspect="2"><span>③</span><b data-t="monsterThree">3 号怪</b></button>
+          </div>
+        </section>
+
+        <div class="utility-actions">
+          <button class="btn btn--hint" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">轻提示</span></button>
+          <button class="btn btn--ghost" id="restartBtn" type="button"><span aria-hidden="true">↺</span> <span data-t="restart">重来本关</span></button>
+        </div>
+
+        <ol class="guide">
+          <li><span>1</span><b data-t="guideOne">先看虚线两边</b></li>
+          <li><span>2</span><b data-t="guideTwo">比较对应位置</b></li>
+          <li><span>3</span><b data-t="guideThree">每个细节都要对称</b></li>
+        </ol>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="completeModal" hidden>
+    <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="trophy" aria-hidden="true">👾</div>
+      <p data-t="finalKicker">怪物图鉴认证完成</p>
+      <h2 id="completeTitle" data-t="finalTitle">轴对称驯兽师！</h2>
+      <p data-t="finalText">你会用“折起来能重合”和“离对称轴一样远”检查每一个细节了。</p>
+      <div class="modal__actions">
+        <button class="btn btn--hint" id="sixfoldBtn" type="button" data-t="sixfoldButton">三折彩蛋</button>
+        <button class="btn btn--fold" id="playAgainBtn" type="button" data-t="playAgain">再孵一只</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="main.js?v=bf8579eb"></script>
+</body>
+</html>

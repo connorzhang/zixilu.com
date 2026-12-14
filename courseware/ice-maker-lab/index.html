@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="切开制冰机，灌水、开压缩机，观察蒸发器吸热结冰、冷凝器把热搬到房间。" />
+  <meta name="color-scheme" content="light dark" />
+  <title>制冰实验室 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=b4bf4ba8" />
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('kidslab.theme')
+          || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const lang = localStorage.getItem('kidslab.lang')
+          || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      } catch { /* private mode */ }
+    })();
+  </script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="ice-maker-lab",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 制冰机剖面"></canvas>
+  <p class="nogl" id="nogl" hidden data-t="nogl">这台设备暂时不能显示 3D 制冰机，请换用支持 WebGL 的浏览器。</p>
+
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title">🧊 <span data-t="title">制冰实验室</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-pressed="false" aria-label="关闭声音">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="仪器读数">
+    <div class="hud__chip"><span class="hud__label" data-t="moldTemp">冰格温度</span><b id="moldReading">22.0 °C</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="iceProgress">结冰</span><b id="iceReading">0%</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="roomHeat">搬到房间的热</span><b id="roomReading">0.0 kJ</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="cubes">冰块</span><b id="cubeReading">0</b></div>
+  </section>
+
+  <div class="coach" id="coach" role="status" aria-live="polite">
+    <span class="coach__icon">◎</span>
+    <div>
+      <b id="coachTitle">先灌水，再开压缩机</b>
+      <p id="feedback">热不会消失，只是被搬走。</p>
+    </div>
+  </div>
+
+  <div class="view-dock" role="group" aria-label="观察视角">
+    <button class="view-btn is-on" type="button" data-view="stage" aria-pressed="true"><span data-t="viewStage">整机</span></button>
+    <button class="view-btn" type="button" data-view="loop" aria-pressed="false"><span data-t="viewLoop">回路</span></button>
+    <button class="view-btn" type="button" data-view="condenser" aria-pressed="false"><span data-t="viewCond">散热</span></button>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel__quick">
+      <button class="btn btn--big" id="fillBtn" type="button">💧 <span data-t="fill">灌水</span></button>
+      <button class="btn btn--big btn--power" id="powerBtn" type="button" aria-pressed="false">⏻ <span data-t="power">开压缩机</span></button>
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="doorBtn" type="button" aria-pressed="false">🚪 <span data-t="door">打开箱门</span></button>
+        <button class="btn btn--ghost" id="harvestBtn" type="button" disabled>🧊 <span data-t="harvest">取冰</span></button>
+      </div>
+    </div>
+    <button class="panel__handle" id="panelHandle" type="button" aria-expanded="true">
+      <span data-t="panelTitle">观测台</span><i id="panelArrow">▾</i>
+    </button>
+    <div class="panel__body" id="panelBody">
+      <section class="panel__group">
+        <p class="panel__label" data-t="speed">压缩机快慢</p>
+        <div class="seg" role="group" aria-label="压缩机快慢">
+          <button class="seg__btn" type="button" data-speed="1"><span data-t="slow">慢</span></button>
+          <button class="seg__btn is-on" type="button" data-speed="2"><span data-t="mid">中</span></button>
+          <button class="seg__btn" type="button" data-speed="3"><span data-t="fast">快</span></button>
+        </div>
+      </section>
+
+      <section class="panel__group">
+        <p class="panel__label" data-t="loopTitle">冷媒四步旅行</p>
+        <ol class="loop" id="loopSteps">
+          <li data-step="comp"><b data-t="stepComp">① 压缩机</b><span data-t="stepCompD">加压变热</span></li>
+          <li data-step="cond"><b data-t="stepCond">② 冷凝器</b><span data-t="stepCondD">向房间放热</span></li>
+          <li data-step="exp"><b data-t="stepExp">③ 节流阀</b><span data-t="stepExpD">降压变冷</span></li>
+          <li data-step="evap"><b data-t="stepEvap">④ 蒸发器</b><span data-t="stepEvapD">吸走水的热</span></li>
+        </ol>
+      </section>
+
+      <section class="observe-card" id="foundCard" hidden>
+        <b data-t="foundTitle">热被搬走了，不是消失了</b>
+        <p id="foundText" data-t="foundText">冰格变冷结冰时，机器侧面的散热管会变热。水里的热加上压缩机做的功，都去了房间。</p>
+      </section>
+
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="hintBtn" type="button" aria-expanded="false">💡 <span data-t="hint">给我一点提示</span></button>
+        <button class="btn btn--ghost" id="resetBtn" type="button">↻ <span data-t="reset">重新实验</span></button>
+      </div>
+      <p id="hintText" class="panel__hint" hidden data-t="hintText">先灌水，关好门，开压缩机。盯着冰格温度往 0°C 掉；结冰还要再等一会儿，因为化成冰还得继续吸热。</p>
+      <p class="model-note" data-t="modelNote">教学示意：时间已加快，读数不是真实冰箱的精确值。</p>
+    </div>
+  </aside>
+
+  <p class="foot-tip" data-t="footTip">拖空白转视角 · 滚轮缩放 · 点部件看它在干什么</p>
+  <script type="module" src="main.js?v=c68eb85d"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "density-detective-lab",
+  "title": {
+    "zh": "密度侦探实验室",
+    "en": "Density Detective Lab"
+  },
+  "description": {
+    "zh": "在 3D 天平和量筒上称重、排水，用现场读数画出质量—体积线，看斜率锁定材料。",
+    "en": "Weigh and dunk three mystery metals on a 3D balance and cylinder. Live readings draw the mass–volume line and lock the material."
+  },
+  "category": "physics",
+  "levels": [
+    "junior"
+  ],
+  "grades": [
+    "g8"
+  ],
+  "tags": [
+    "密度",
+    "质量",
+    "体积",
+    "实验",
+    "3D"
+  ],
+  "icon": "⚖️",
+  "order": 34,
+  "badge": "new"
+}

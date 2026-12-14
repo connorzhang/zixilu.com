@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>折纸打孔妙妙屋 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=968be408" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="punch-origami",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body data-state="predict">
+  <header class="bar">
+    <a class="pill pill--back" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1><span aria-hidden="true">📄</span> <span data-t="title">折纸打孔妙妙屋</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill pill--icon" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="course">
+    <section class="brief card">
+      <div class="house-mark" aria-hidden="true"><span>✂</span><b id="levelNumber">01</b></div>
+      <div class="brief__copy">
+        <p id="levelKicker">第一间 · 半折门廊</p>
+        <h2 id="levelTitle">一折以后，孔会去哪？</h2>
+        <p id="levelText">纸的右半边向左合上，黑点是打孔位置。</p>
+      </div>
+      <nav class="level-nav" id="levelNav" aria-label="纸艺房间"></nav>
+    </section>
+
+    <section class="workbench">
+      <section class="stage card">
+        <div class="status-row">
+          <p class="status" id="status" role="status" aria-live="polite">在展开图上点出你预测的孔。</p>
+          <span class="counter"><span data-t="picked">已选</span> <b id="pickedCount">0</b>/<b id="targetCount">2</b></span>
+        </div>
+
+        <div class="paper-zone">
+          <div class="fold-model">
+            <canvas id="foldCanvas" aria-label="折叠纸张示意图"></canvas>
+            <span data-t="foldedView">折后纸包</span>
+          </div>
+          <div class="prediction-wrap">
+            <div class="axis axis--top" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+            <div class="axis axis--side" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+            <div class="prediction-grid" id="predictionGrid" role="grid" aria-label="展开纸张孔位预测"></div>
+          </div>
+        </div>
+
+        <div class="unfold" id="unfoldPanel" hidden>
+          <label for="unfoldSlider"><span data-t="unfold">拖住纸带，展开到底</span><b id="unfoldPercent">0%</b></label>
+          <input id="unfoldSlider" type="range" min="0" max="100" value="0" />
+        </div>
+      </section>
+
+      <aside class="control card">
+        <div class="control__head">
+          <div>
+            <p data-t="foldPlan">FOLD PLAN / 折叠路线</p>
+            <strong id="foldSummary">向左折 1 次</strong>
+          </div>
+          <span class="room-code" id="roomCode">F-01</span>
+        </div>
+
+        <div class="fold-strip" id="foldStrip" aria-label="折叠步骤"></div>
+
+        <div class="rule-note">
+          <span aria-hidden="true">↔</span>
+          <p id="ruleNote">展开一折，就把已有的孔沿折痕镜像一次。</p>
+        </div>
+
+        <div class="lesson" id="lesson" hidden>
+          <b id="lessonTitle">镜像成功</b>
+          <p id="lessonText">两个孔到折痕的距离一样远。</p>
+        </div>
+
+        <div class="control__actions">
+          <button class="secondary" id="clearBtn" type="button"><span aria-hidden="true">↺</span> <span data-t="clear">清空</span></button>
+          <button class="secondary" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">提示</span></button>
+          <button class="action" id="checkBtn" type="button"><span data-t="check">检查预测</span> <span aria-hidden="true">→</span></button>
+          <button class="action action--next" id="nextBtn" type="button" hidden><span data-t="next">下一间</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="completeModal" hidden>
+    <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="paper-flower" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p data-t="finalKicker">一孔，四次镜像</p>
+      <h2 id="completeTitle" data-t="finalTitle">纸上开出了十六朵花！</h2>
+      <p data-t="finalText">你没有靠猜，而是在脑中把每一道折痕倒着展开。</p>
+      <button class="action" id="playAgainBtn" type="button" data-t="playAgain">再折一次</button>
+    </section>
+  </div>
+
+  <script src="main.js?v=0e4d969d"></script>
+</body>
+</html>

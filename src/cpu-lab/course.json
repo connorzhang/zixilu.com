@@ -1,0 +1,18 @@
+{
+  "id": "cpu-lab",
+  "title": {
+    "zh": "电脑原理实验室",
+    "en": "Computer Principles Lab"
+  },
+  "description": {
+    "zh": "少文字、强动画：点零件认识电脑，看数据在 CPU 与内存之间飞来飞去，最后自己当 CPU 算出 7+5。",
+    "en": "Less text, more motion: tap parts, watch data fly between CPU and memory, then be the CPU to make 7+5."
+  },
+  "category": "programming",
+  "levels": ["primary", "junior"],
+  "grades": ["g4", "g5", "g6", "g7"],
+  "tags": ["计算机原理", "编程启蒙", "实验"],
+  "icon": "🖥️",
+  "order": 81,
+  "badge": "new"
+}

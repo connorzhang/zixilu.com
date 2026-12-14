@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="在气垫导轨上给小车打点，看 s-t、v-t 图自己长出来，比较匀速和斜面匀加速。" />
+  <meta name="color-scheme" content="light dark" />
+  <title>运动追踪实验室 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=ef037965" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="motion-tracker-lab",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <canvas id="stage" aria-label="3D 气垫导轨"></canvas>
+  <p class="nogl" id="nogl" hidden>
+    <strong data-t="noglTitle">这台设备暂时不能显示 3D 轨道</strong>
+    <span data-t="noglText">可以继续用面板打点看图；换一个支持 WebGL 的浏览器会更清楚。</span>
+  </p>
+  <div id="app" hidden></div>
+
+  <header class="bar">
+    <a class="pill" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1 class="bar__title">🎬 <span data-t="title">运动追踪实验室</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="musicBtn" type="button" aria-pressed="false" aria-label="关闭音乐">♫</button>
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-pressed="false" aria-label="关闭音效">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="live instruments">
+    <div class="hud__chip"><span class="hud__label" data-t="hudTime">时间 t</span><b id="timeReadout">0.00 s</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="hudS">路程 s</span><b id="sReadout">0.10 m</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="hudV">速度 v</span><b id="vReadout">0.40 m/s</b></div>
+  </section>
+
+  <div class="coach">
+    <span class="coach__icon">◎</span>
+    <div>
+      <b id="filmTitle" data-t="coachTitle">小车是匀速，还是越跑越快？</b>
+      <p id="tip" data-t="tip0">按播放看它跑，或打点让图自己长出来</p>
+    </div>
+  </div>
+
+  <div class="view-dock" role="group" aria-label="观察视角">
+    <button class="view-btn is-active" type="button" data-view="stage" aria-pressed="true"><span data-t="viewStage">斜视</span></button>
+    <button class="view-btn" type="button" data-view="side" aria-pressed="false"><span data-t="viewSide">侧面</span></button>
+    <button class="view-btn" type="button" data-view="top" aria-pressed="false"><span data-t="viewTop">俯视</span></button>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="panel__quick">
+      <button class="btn btn--big" id="playBtn" type="button" data-t="play">播放</button>
+      <div class="btnrow">
+        <button class="btn btn--ghost" id="markBtn" type="button" data-t="mark">给这一帧打点</button>
+        <button class="btn btn--ghost" id="resetBtn" type="button" data-t="reset">重新实验</button>
+      </div>
+    </div>
+    <button class="panel__handle" id="panelHandle" type="button" aria-expanded="true">
+      <span data-t="panelTitle">观测台</span><i id="panelArrow">▾</i>
+    </button>
+    <div class="panel__body" id="panelBody">
+      <section class="panel__group">
+        <p class="panel__label" data-t="trackTitle">这一次怎么跑</p>
+        <div class="seg">
+          <button class="seg__btn is-on" id="uniformBtn" type="button" data-kind="uniform" data-t="kindUniform">水平匀速</button>
+          <button class="seg__btn" id="accelBtn" type="button" data-kind="accelerated" data-t="kindAccel">斜面加速</button>
+        </div>
+        <div id="angleRow" hidden>
+          <p class="panel__label" data-t="angleTitle">斜面有多陡</p>
+          <div class="seg">
+            <button class="seg__btn" type="button" data-angle="10">10°</button>
+            <button class="seg__btn is-on" type="button" data-angle="20">20°</button>
+            <button class="seg__btn" type="button" data-angle="30">30°</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel__group">
+        <p class="panel__label"><span data-t="dataTitle">点变成图</span><b id="markCount" class="panel__val">0 / 8</b></p>
+        <p class="panel__hint" id="graphHint" data-t="graphEmpty">打出两个点，图就会开始长出来。</p>
+        <p class="graph-caption">s–t</p>
+        <svg class="evidence-graph" viewBox="0 0 220 140" aria-label="s-t">
+          <g class="graph-grid"><path d="M36 12V112H204 M36 87H204 M36 62H204 M36 37H204 M36 12H204"></path></g>
+          <path class="graph-fit" id="stFit" d=""></path>
+          <g id="stPoints"></g>
+        </svg>
+        <p class="graph-caption">v–t</p>
+        <svg class="evidence-graph" viewBox="0 0 220 140" aria-label="v-t">
+          <g class="graph-grid"><path d="M36 12V112H204 M36 87H204 M36 62H204 M36 37H204 M36 12H204"></path></g>
+          <path class="graph-fit" id="vtFit" d=""></path>
+          <g id="vtPoints"></g>
+        </svg>
+        <p class="panel__hint" id="slopeLine"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>n</th><th>t / s</th><th>s / m</th><th>v</th></tr></thead>
+            <tbody id="recordBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="panel__hint" id="observeNote" data-t="speedWords">速度，就是这一小段里小车走了多远、用了多久。</p>
+      <p id="filmFeedback" class="panel__hint"></p>
+    </div>
+  </aside>
+  <p class="foot-tip" data-t="footTip">点橙色小车打点 · 拖空白转视角</p>
+  <script type="module" src="main.js?v=3e3031bc"></script>
+</body>
+</html>

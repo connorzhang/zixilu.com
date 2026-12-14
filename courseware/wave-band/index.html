@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>声波乐团 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=9f85d603" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="wave-band",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill pill--back" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1><span aria-hidden="true">🎸</span> <span data-t="title">声波乐团</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill pill--lang" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="course">
+    <section class="brief card">
+      <div class="brief__number" aria-hidden="true"><small>LAB</small><strong id="missionNumber">01</strong></div>
+      <div class="brief__copy">
+        <p id="missionKicker">第一声部 · 音高</p>
+        <h2 id="missionTitle">把琴弦调成高音</h2>
+        <p id="missionText">绷紧琴弦，再拨一下。让示波器挤出更多波峰。</p>
+      </div>
+      <nav class="mission-nav" id="missionNav" aria-label="实验关卡"></nav>
+    </section>
+
+    <section class="lab">
+      <section class="stage card">
+        <div class="stage__top">
+          <p class="status" id="status" role="status" aria-live="polite">先拨一下琴弦，听听现在的声音。</p>
+          <div class="signal" id="signalBadge"><i></i><span data-t="signal">信号在线</span></div>
+        </div>
+
+        <div class="apparatus">
+          <div class="string-bench" id="stringBench">
+            <span class="bench-label" data-t="stringCam">高速琴弦相机</span>
+            <div class="peg peg--left" aria-hidden="true"></div>
+            <div class="string-wrap" aria-hidden="true"><i id="stringLine"></i></div>
+            <div class="peg peg--right" aria-hidden="true"></div>
+            <div class="pick" id="pick" aria-hidden="true">◆</div>
+            <div class="vibration-notes" aria-hidden="true"><span>♪</span><span>♫</span></div>
+          </div>
+
+          <div class="scope">
+            <div class="scope__head">
+              <span data-t="scope">波形观察窗</span>
+              <b id="scopeReadout">290 Hz</b>
+            </div>
+            <canvas id="waveCanvas" aria-label="声音波形图"></canvas>
+            <div class="scope__scale" aria-hidden="true"><span>TIME →</span><span>VOLT</span></div>
+          </div>
+
+          <div class="bell-jar" id="bellJar" hidden>
+            <span class="jar-label" data-t="vacuumJar">真空罩</span>
+            <div class="jar-glass">
+              <div class="alarm" id="alarm" aria-hidden="true"><i></i><b>⏰</b></div>
+              <div class="air-dots" id="airDots" aria-hidden="true"></div>
+            </div>
+            <div class="pump-hose" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="meters" aria-label="实时测量">
+          <div><span data-t="frequency">频率</span><strong id="frequencyValue">290 <small>Hz</small></strong></div>
+          <div><span data-t="amplitude">振幅</span><strong id="amplitudeValue">1 <small>/ 3</small></strong></div>
+          <div><span data-t="air">空气</span><strong id="airValue">100 <small>%</small></strong></div>
+        </div>
+      </section>
+
+      <aside class="console card">
+        <div class="console__head">
+          <div>
+            <p data-t="controlDesk">WAVE BAND / 控制台</p>
+            <strong id="consoleTitle">琴弦调音器</strong>
+          </div>
+          <span class="on-air" aria-hidden="true">ON AIR</span>
+        </div>
+
+        <section class="control-panel" id="pitchPanel">
+          <label for="tensionSlider">
+            <span data-t="tension">琴弦松紧</span>
+            <strong id="tensionLabel">松</strong>
+          </label>
+          <input id="tensionSlider" type="range" min="1" max="3" step="1" value="1" />
+          <div class="range-labels" aria-hidden="true"><span data-t="loose">松</span><span data-t="tight">紧</span></div>
+          <div class="target"><span data-t="target">演出目标</span><b data-t="pitchTarget">做出 510 Hz 的高音</b></div>
+          <button class="action action--pluck" id="pluckBtn" type="button"><span aria-hidden="true">✦</span> <span data-t="pluck">拨动琴弦</span></button>
+        </section>
+
+        <section class="control-panel" id="loudnessPanel" hidden>
+          <label for="strengthSlider">
+            <span data-t="pluckStrength">拨弦力度</span>
+            <strong id="strengthLabel">轻</strong>
+          </label>
+          <input id="strengthSlider" type="range" min="1" max="3" step="1" value="1" />
+          <div class="range-labels" aria-hidden="true"><span data-t="soft">轻</span><span data-t="strong">重</span></div>
+          <div class="target"><span data-t="target">演出目标</span><b data-t="loudTarget">保持音高，做出大振幅响音</b></div>
+          <button class="action action--pluck" id="loudPluckBtn" type="button"><span aria-hidden="true">✦</span> <span data-t="pluck">拨动琴弦</span></button>
+        </section>
+
+        <section class="control-panel" id="vacuumPanel" hidden>
+          <div class="vacuum-copy">
+            <span data-t="airBridge">空气桥</span>
+            <strong id="airLabel">满格 · 声音能传出</strong>
+          </div>
+          <div class="air-gauge" aria-hidden="true"><i id="airGauge"></i></div>
+          <div class="target"><span data-t="target">演出目标</span><b data-t="vacuumTarget">抽光空气，观察闹钟</b></div>
+          <div class="vacuum-actions">
+            <button class="action action--pump" id="pumpBtn" type="button"><span aria-hidden="true">⇣</span> <span data-t="pump">抽走空气</span></button>
+            <button class="action action--ghost" id="alarmBtn" type="button"><span aria-hidden="true">⏰</span> <span data-t="ring">敲响闹钟</span></button>
+          </div>
+          <button class="reset-link" id="refillBtn" type="button" data-t="refill">让空气回来</button>
+        </section>
+
+        <div class="lesson-card">
+          <span aria-hidden="true" id="lessonIcon">↟</span>
+          <p id="lessonText">弦越紧，每秒振动次数越多，音高越高。</p>
+        </div>
+
+        <div class="console__actions">
+          <button class="secondary" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">小提示</span></button>
+          <button class="action action--check" id="checkBtn" type="button"><span aria-hidden="true">✓</span> <span data-t="check">检查实验</span></button>
+          <button class="action action--next" id="nextBtn" type="button" hidden><span data-t="next">下一声部</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="completeModal" hidden>
+    <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="final-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p data-t="finalKicker">三种声音秘密全部看见</p>
+      <h2 id="completeTitle" data-t="finalTitle">首席声波指挥！</h2>
+      <p data-t="finalText">你用频率改变音高，用振幅改变响度，还发现声音离不开传播介质。</p>
+      <button class="action action--check" id="playAgainBtn" type="button" data-t="playAgain">再演一次</button>
+    </section>
+  </div>
+
+  <script src="main.js?v=79b9636f"></script>
+</body>
+</html>

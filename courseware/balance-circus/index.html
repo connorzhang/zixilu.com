@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>平衡马戏团 · KidsLab</title>
+  <link rel="stylesheet" href="style.css?v=0ae95ff8" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<script>(()=>{"use strict";const f=window,o=f.cool||{};if(o.sdkVersion)return;try{document.documentElement.style.touchAction="manipulation"}catch{}const E="balance-circus",m=location.pathname.split("/").filter(Boolean),C=m[m.length-1]||"",A=C.includes(".")?m[m.length-2]:C,p=E.startsWith("__")?A:E,a={get(t,r=null){try{const n=localStorage.getItem(t);return n===null?r:n}catch{return r}},set(t,r){try{return localStorage.setItem(t,r),!0}catch{return!1}},remove(t){try{return localStorage.removeItem(t),!0}catch{return!1}}},y=new Set,I=new Set(["zh","en"]),T=new Set(["light","dark"]),z=(navigator.language||"").toLowerCase().startsWith("zh")?"zh":"en";let w="light";try{w=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch{}let c=a.get("kidslab.lang",z),i=a.get("kidslab.theme",w);I.has(c)||(c=z),T.has(i)||(i=w);function b(){document.documentElement.lang=c==="zh"?"zh-CN":"en",document.documentElement.dataset.theme=i}function L(t,r){const n={kind:t,value:r};for(const s of[...y])s(n);f.dispatchEvent(new CustomEvent(`${t}change`,{detail:{[t]:r}}))}const $={get lang(){return c},get theme(){return i},setLang(t){if(!I.has(t))throw new RangeError(`Unsupported language: ${t}`);t!==c&&(c=t,a.set("kidslab.lang",t),b(),L("lang",t))},setTheme(t){if(!T.has(t))throw new RangeError(`Unsupported theme: ${t}`);t!==i&&(i=t,a.set("kidslab.theme",t),b(),L("theme",t))},toggleLang(){this.setLang(c==="zh"?"en":"zh")},toggleTheme(){this.setTheme(i==="light"?"dark":"light")},subscribe(t){if(typeof t!="function")throw new TypeError("Preference listener must be a function");return y.add(t),()=>y.delete(t)}};function D(t,r={}){if(!t||typeof t!="object")throw new TypeError("Messages must be an object");const n=r.root||document;if(!n.querySelectorAll&&!n.matches)throw new TypeError("i18n root must be a Document or Element");function s(e,...g){const d=t[c]?.[e]??t.zh?.[e]??t.en?.[e];return typeof d=="function"?d(...g):d??e}function u(e="lang"){const g=[];n.matches?.("[data-t]")&&g.push(n),n.querySelectorAll&&g.push(...n.querySelectorAll("[data-t]"));for(const d of g){const x=s(d.dataset.t);typeof x=="string"&&(d.textContent=x)}r.onChange?.({kind:e,lang:c,theme:i,t:s})}const h=$.subscribe(({kind:e})=>{e==="lang"?u("lang"):r.onChange?.({kind:e,lang:c,theme:i,t:s})});return u("init"),{t:s,render:u,destroy:h}}const l=p?`kidslab.progress.${p}`:"";function k(){if(!l)return null;try{const t=JSON.parse(a.get(l,"null"));return!t||!["played","completed"].includes(t.status)?null:t}catch{return null}}function _(t,r){if(!l)return null;const n=k()||{},s={status:n.status==="completed"?"completed":t,stage:r||n.stage||"",updatedAt:Date.now()};return a.set(l,JSON.stringify(s)),s}const M={get:k,clear(){return l?a.remove(l):!1}};o.sdkVersion=2,o.courseId=p,o.storage=a,o.preferences=$,o.bindI18n=D,o.progress=M,typeof o.track!="function"&&(o.track=()=>{}),o.stage=t=>{typeof t!="string"||!t||_("played",t.slice(0,48))},o.complete=()=>_("completed"),f.cool=o,b();function S(){if(!document.querySelector(".atelier"))return;const t=window.innerWidth<=720,r=1080,n=880,s=window.innerWidth,u=window.innerHeight,h=Math.min(s/r,u/n),e=document.body;e&&(e.style.width=`${r}px`,e.style.height=`${n}px`,e.style.transform=`scale(${h})`,e.style.transformOrigin="top left",e.style.position="absolute",e.style.left=`${(s-r*h)/2}px`,e.style.top=`${(u-n*h)/2}px`,e.style.overflow="hidden",e.style.margin="0",e.style.padding="0")}f.addEventListener("resize",S),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S):setTimeout(S,50)})();
+</script>
+<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\u8fd4\u56de\u661f\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>
+</head>
+<body>
+  <header class="bar">
+    <a class="pill pill--back" href="../../index.html">← <span data-t="back">返回平台</span></a>
+    <h1><span aria-hidden="true">🎪</span> <span data-t="title">平衡马戏团</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-label="关闭声音" aria-pressed="false">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button" aria-label="切换主题">🌙</button>
+      <button class="pill pill--lang" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="course">
+    <section class="playbill">
+      <div class="act-stamp"><small data-t="act">ACT</small><strong id="actNumber">1</strong><span>/ 3</span></div>
+      <div class="playbill__copy">
+        <p id="actKicker">开场 · 蒙面新星</p>
+        <h2 id="actTitle">让 x 独自站稳</h2>
+        <p id="actPrompt">两边必须同时撤走一样重的演员。</p>
+      </div>
+      <nav class="act-nav" id="actNav" aria-label="表演场次"></nav>
+    </section>
+
+    <section class="arena">
+      <section class="stage">
+        <div class="stage__top">
+          <p id="status" role="status" aria-live="polite">点击「两边都撤 10」，看看跷跷板会不会保持水平。</p>
+          <span class="live-badge"><i></i><span data-t="live">正在演出</span></span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="circusCanvas" aria-label="显示等式两边重量的马戏团跷跷板"></canvas>
+          <div class="spotlight" aria-hidden="true"></div>
+        </div>
+        <div class="sneak-row">
+          <button class="sneak" type="button" data-side="left"><span aria-hidden="true">🤫</span> <span data-t="sneakLeft">只动左边</span></button>
+          <button class="sneak" type="button" data-side="right"><span data-t="sneakRight">只动右边</span> <span aria-hidden="true">🤫</span></button>
+        </div>
+      </section>
+
+      <aside class="ringmaster">
+        <div class="equation-card">
+          <p data-t="nowOnStage">台上现在</p>
+          <div class="equation" id="equation" aria-live="polite"></div>
+        </div>
+
+        <section class="operation-panel">
+          <div class="panel-heading">
+            <div>
+              <small data-t="oneRule">唯一规则</small>
+              <h3 data-t="bothSides">两边做同一件事</h3>
+            </div>
+            <span aria-hidden="true">⚖</span>
+          </div>
+          <div class="operation-list" id="operationList"></div>
+        </section>
+
+        <div class="history">
+          <div class="history__head">
+            <strong data-t="yourMoves">你的解题动作</strong>
+            <button id="resetBtn" type="button" data-t="resetAct">重演本场</button>
+          </div>
+          <ol id="historyList"></ol>
+        </div>
+
+        <div class="ringmaster__foot">
+          <button class="hint" id="hintBtn" type="button"><span aria-hidden="true">💡</span> <span data-t="hint">递个提示</span></button>
+          <button class="next" id="nextBtn" type="button" hidden><span data-t="nextAct">下一场</span> <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="finale" id="finale" hidden>
+    <section class="finale__card" role="dialog" aria-modal="true" aria-labelledby="finaleTitle">
+      <div class="finale__lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p data-t="finalKicker">三场平衡绝技完成</p>
+      <h2 id="finaleTitle" data-t="finalTitle">蒙面演员揭面了！</h2>
+      <div class="reveal" aria-hidden="true"><span>?</span><strong id="revealWeight">8 kg</strong></div>
+      <p data-t="finalText">你刚才不是在搬演员，而是在用等式性质解方程。每一步都能写成数学！</p>
+      <div class="final-equations" id="finalEquations"></div>
+      <button class="next finale__again" id="playAgainBtn" type="button" data-t="playAgain">再演一次</button>
+    </section>
+  </div>
+
+  <script src="main.js?v=a6caabf2"></script>
+</body>
+</html>
