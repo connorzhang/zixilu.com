@@ -1,6 +1,8 @@
-# AGENT.md — KidsLab
+# AGENTS.md — KidsLab
 
-AI 编码代理工作指南。本项目是纯静态的 K12 互动课件平台，无后端、无框架运行时，由 GitHub Pages 与 Cloudflare Pages 双渠道托管。
+给编码代理的仓库合同。本项目是纯静态的 K12 互动课件平台，无后端、无框架运行时，由 GitHub Pages 与 Cloudflare Pages 双渠道托管。
+
+文件名必须是 `AGENTS.md`（不是 `AGENT.md`）。改课件前先读本文件和 `docs/courseware-plan/status.md`。
 
 ## 常用命令
 
@@ -14,7 +16,7 @@ npm run vendor    # 更新 three.js 到 src/welcome/vendor/
 npm run icons     # logo.svg 变更后重新生成 PWA 图标(assets/icons/)
 ```
 
-没有 lint;改动后必须运行 `npm run build` 与 `npm run test:e2e` 并确保通过(退出码 0)。课件改动提交前,还必须逐项过一遍下方「提交前自检清单」。
+没有 lint;改动后必须运行 `npm run build` 与 `npm run test:e2e` 并确保通过(退出码 0)。`npm run test:e2e` 是提交前必须在本地跑过的强制自检项,不在 GitHub Actions 中运行(见下方「部署」)。课件改动提交前,还必须逐项过一遍下方「提交前自检清单」。
 
 ## 目录结构与所有权
 
@@ -58,7 +60,7 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 
 ## 添加新课件
 
-1. 从模板起步:复制 `docs/courseware-template/` 五个文件到 `src/<courseware-id>/`(目录名即 `id`),模板通过平台 SDK 复用双语与深浅主题机制,用法见 `docs/courseware-template/README.md`
+1. 从模板起步:把 `docs/courseware-template/` 整目录复制到 `src/<courseware-id>/`(含 3D 场景、参数面板、BGM、vendor),删掉其中的 README。以后所有新课件都做观测/调试/实验,不做考试型。用法见 `docs/courseware-template/README.md`
 2. 编写 `index.html` + 样式脚本
 3. 添加 `course.json`(schema 见下)与 `facts.md`(格式见下),运行 `npm run build` 校验
 
@@ -130,25 +132,43 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 ## 课件编写约定
 
 - **完全独立**:每个课件自带全部资源,只用相对路径,不引用其他课件或主站 assets
-- **无构建依赖**:源码即浏览器可运行的原生 HTML/CSS/JS(ES Module 可用);第三方库以本地 vendor 文件引入(参考 `src/welcome/vendor/`),不用 CDN
+- **无构建依赖**:源码即浏览器可运行的原生 HTML/CSS/JS(ES Module 可用);第三方库以本地 vendor 文件引入(参考 `src/magic-cube/vendor/`),不用 CDN
 - **中英双语**:界面文案提供 zh/en,使用 `window.cool.bindI18n()` 与 `window.cool.preferences` 同步语言偏好
 - **主题适配**:使用 `window.cool.preferences` 切换深浅主题;主站配色变量见 `assets/css/app.css`
 - **面向 K12**:交互直观、文案友好,适合小学到高中学生;质量底线见下方「质量规约」
+- **观测实验,禁止考试型**:新课件必须是观测 / 调试 / 实验。孩子调参数、看 3D 变化、读仪器。禁止选择题、填空通关、开局预测再评分、把知识点做成试卷。对错反馈只服务实验(接线错了、超量程),不是考卷
+- **布局**:全屏 Three.js 场景 + 右侧可展开收拢的参数面板(手机改为底部抽屉)。对齐 `src/magic-cube/`、`src/huarong-dao/` 与 `docs/courseware-template/`
+- **3D 必做**:场景必须 three.js,精细模型(灯光、阴影、Standard/Physical 材质),禁止默认灰盒;WebGL 失败要有 `#nogl`
+- **BGM 必做**:本地可循环背景音乐 + 独立音乐/音效开关;首次用户手势后才播放
+- **逻辑必须可单测**:玩法抽成无 DOM 的 `*-model.js`,在 `tests/unit/<id>.test.mjs` 覆盖恒等式、边界、非法拒绝、失败恢复
 - **进度与行为埋点**:`window.cool?.stage('level2')` 始终把课件记为“玩过”;在最终通关边界调用 `window.cool?.complete?.()`,可无限复玩的课件则在首个完整成功闭环调用;`window.cool?.track('flip')` 仅在配置 analytics 时上报核心动作。给"孩子做了什么"起名而非"点了哪个按钮",每课件 5~10 个即可,详见 `docs/sdk.md` 与 `docs/analytics.md`
+
+## 初高中实验课壳（强制）
+
+参考实现：`src/magic-cube/`、`src/huarong-dao/`、`src/mass-conservation-lab/`。新课不要发明第三种壳。
+
+1. **观测调试，禁止考试型。** 孩子打开就能拧旋钮、倒液体、拖视角。不要用预测题、选择题或「答对才能继续」锁住仪器。规律由现场、读数和对照表自己长出来。
+2. **界面：全屏 3D + 右侧可收拢面板。** 底层铺满 canvas；顶栏返回/静音/主题/语言；左上 HUD 读数；中间一句 coach；右侧 `panel` 可展开/收拢（手机改底部抽屉）。禁止三栏说明书把舞台挤没。
+3. **必须用本地 three.js。** 复制 `src/welcome/vendor/three.module.min.js`、`src/magic-cube/vendor/RoomEnvironment.js`（及需要的 `RoundedBoxGeometry.js`）到本课件 `vendor/`。`importmap` 映射 `"three"`。标配：ACES、软阴影、`MeshStandardMaterial` / `MeshPhysicalMaterial`、环境反射。禁止 CDN。
+4. **仪器必须像真的。** 天平要有不锈钢秤盘，被称的烧杯/砝码必须放在盘上，正面 LCD 写质量和单位；不要做成旁边一个闹钟盒子。孩子 1 秒内要认出「这是什么仪器」。
+5. **Canvas 必须真的全屏。** `<canvas>` 是 replaced element，只写 `position:fixed; inset:0` 会卡在默认 **300×150**，场景等于没画。必须同时 `width:100%; height:100%; z-index:1`，并用 `innerWidth/innerHeight` 调用 `renderer.setSize`；resize 要记住上次宽高，避免 ResizeObserver 死循环把按钮点不了。
+6. **BGM + 音效。** 本地音频，首次用户手势后播放循环 BGM；一个静音键关掉全部声音并写入 `localStorage`。Web Audio 失败时静默降级。
 
 ## 质量规约(每个课件必须达标)
 
 用户是孩子。验收标准只有一条:孩子打开就想玩、30 秒内上手,玩的过程中不被粗糙的细节劝退。
 
 1. **场景要有真实感,拒绝粗糙**
-   - 场景/模型不能停留在"能看出是什么",要让孩子觉得可信、想伸手摸。动手前先想想真实物体长什么样:披萨要像披萨,桥要像桥
+   - 场景/模型不能停留在"能看出是什么",要让孩子觉得可信、想伸手摸。动手前先想想真实物体长什么样:披萨要像披萨,桥要像桥,天平要像天平
    - three.js 场景标配:环境光+方向光、阴影、`antialias: true`、`MeshStandardMaterial`(不用 Basic 材质糊弄);比例、圆角、细节装饰都要打磨
+   - 打开课件必须立刻看见可玩的 3D 舞台,不能是空白画布或 300×150 小块
    - 2D/Canvas 场景:用渐变、投影、动效点缀,禁止"默认灰盒子+黑描边"的程序员美术
 
-2. **文案说人话**
+2. **文案说人话，而且要克制**
    - 按目标学段写:小学低年级用短句+图标+演示动画,零阅读门槛;不堆术语,不写"请配置参数以初始化仿真"这类话
    - 术语必须出现时,先用孩子的语言解释一遍(如"pH 就是水的'脾气值'"),术语最后才轻轻出现
    - zh/en 两套文案都要用"这个年龄的孩子能看懂吗"过一遍
+   - 好课件的第一印象是想伸手玩,不是先看说明书;文字密度过大就是失败
 
 3. **零逻辑错误**
    - 知识本身必须正确:公式、单位、方向、比例、因果关系,拿不准就查证,宁可删功能不可教错
@@ -163,29 +183,42 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
    - 文字与背景对比度 ≥ 4.5:1,深浅两套主题分别检查;文字别压在花哨背景上,必要时加底衬
    - 关键信息不能只靠颜色区分(照顾色弱),配合图标/文字/形状
 
-5. **布局合理,少滚动**
+5. **布局合理,少滚动,舞台优先**
    - 核心玩法区+控制区一屏放下,不出现纵向滚动条;桌面 1280×800 和手机竖屏 375×667 两档都要验证
    - 用 flex/grid 自适应,不写死高度;信息多时用标签页/折叠/分步,不靠滚动堆叠
-   - 说明文字放侧边或收进提示按钮,别把玩法区挤出首屏
+   - 首屏必须看见能玩的东西;说明文字默认收进轻提示或交互后揭示,别把玩法区挤成说明书附录
 
 6. **拖拽必须平滑友好**
    - 用 Pointer Events + `setPointerCapture`,拖拽全程跟手:不跳变、不丢失、快速甩动不脱手
    - 可拖元素命中区 ≥ 40×40px;拖起有抬起/阴影/高亮反馈,松手有吸附或回弹动画,不生硬瞬移
    - 拖到有效落点时高亮提示"可以放这里";放错可撤销或自动归位,不惩罚手滑
 
-7. **提示恰到好处**
-   - 首次进入给一句话玩法提示或 2~3 步引导,不弹长篇教程;引导可跳过、随进度自动消失、不遮挡玩法区
-   - 每步关键操作有即时反馈(动画/音效/文案);原地卡住约 30 秒给一条轻提示
-   - 提示是"递台阶"不是"报答案":先提醒看哪里,再给方向,最后才演示
+7. **先玩后说,提示克制**
+   - 同时可见的说明最多 1 句动作邀请(十几个字就够),禁止把「任务说明 + 状态复述 + 规则卡 + 知识点 + 公式」叠在首屏
+   - 规则、原理、公式、图例默认收起;靠第一次操作、第一次对/错、轻提示按钮、或卡住约 30 秒再出现
+   - 知识点是玩出来的奖励,不是进门考卷;禁止在开局文案里写出答案或完整公式
+   - 首次进入不弹长篇教程;引导可跳过、随进度自动消失、不遮挡玩法区
+   - 每步关键操作有即时反馈(动画/音效/文案);提示是"递台阶"不是"报答案":先提醒看哪里,再给方向,最后才演示
+
+8. **交互音效有语义,默认可控,必须有 BGM**
+   - 每个课件必须有本地可循环背景音乐,足够吸引孩子但不要盖过音效;音乐开关与音效开关分开,均可持久化
+   - 核心玩法必须有交互音效;按玩法中实际存在的状态,至少覆盖直接操作确认(如拿起、落位、切换、发射)、正确/成功、错误/无效操作、关卡或完整闭环通关。普通导航按钮不要求逐个发声,不要为了凑数量制造噪音
+   - 同一类声音要表达稳定语义:成功与失败能听出区别,通关反馈明显但不过长;音效不能是唯一反馈,必须同时有动画、文字、图标或形状变化
+   - 每个有声音的课件必须提供用户可见的静音开关,命中区 ≥44×44px,并提供随语言变化的 `aria-label` 与正确的 `aria-pressed`;静音后要同时阻止后续一次性音效和循环/环境音,建议用 `localStorage` 持久化偏好
+   - 不得在首次用户手势前自动播放。`AudioContext` 创建或 `resume()` 失败、浏览器不支持音频时要静默降级,不能影响玩法或产生控制台错误;音频资源必须本地存放,不得依赖 CDN
+   - 拖拽只在拾起、进入有效落点、吸附成功、错误回弹等状态边界发声,禁止每个 `pointermove` 创建音源;碰撞和连续仿真必须做进入边界判定或节流/冷却,禁止在 `requestAnimationFrame` 或物理帧里持续堆叠音源
+   - 用 `GainNode` 和短包络控制响度、消除爆音,避免多个音效叠加削波;循环或环境音在静音、页面隐藏、离开课件时应停止或将增益降为零
 
 ## 提交前自检清单
 
 改完课件,逐项确认后再提交;有一项不过就回去修,不要跳过。
 
 - [ ] `npm run build` 通过(退出码 0),`src/` 与 `courseware/` 一起提交
-- [ ] `npm run test:e2e` 通过(退出码 0),新增课件已自动纳入桌面/手机 smoke
-- [ ] 以目标学段孩子的身份完整玩一遍:30 秒内上手,全程无需说明书
-- [ ] 场景经得起看:光影/材质/比例不粗糙,无默认灰盒、无穿模、无明显违和
+- [ ] `npm run test:e2e` 在本地通过(退出码 0),新增课件已自动纳入桌面/手机 smoke;这是提交前强制自检项,GitHub Actions 不再运行它
+- [ ] 以目标学段孩子的身份完整玩一遍:打开就想玩,30 秒内上手,全程无需说明书
+- [ ] 首屏不是说明书:规则/公式/知识点需交互或轻提示才出现,开局文案不报答案
+- [ ] 场景经得起看:光影/材质/比例不粗糙,无默认灰盒、无穿模、无明显违和;3D 画布铺满舞台,仪器一眼能认,被测物在正确位置(如烧杯在秤盘上)
+- [ ] 初高中实验课是观测台不是考卷:全屏 3D + 可收拢面板,没有答题锁仪器;有 BGM 与静音键
 - [ ] 文案全部说人话,zh/en 双语齐全,切换语言即时生效且无漏翻
 - [ ] `facts.md` 仅包含课件实际教授/依赖的知识,每条断言已按所引权威来源人工核对
 - [ ] 知识点、公式、单位、方向零错误
@@ -194,12 +227,29 @@ cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml �
 - [ ] 1280×800 与 375×667 下核心区域一屏放下,无纵向滚动条
 - [ ] 拖拽跟手平滑:指针捕获、有反馈、有吸附/归位,触屏可用(`touch-action: none`)
 - [ ] 首次引导 + 操作反馈 + 卡住轻提示齐备,不遮挡玩法区
+- [ ] 有本地 BGM(可循环、手势后播放、可单独关闭);核心操作、成功、错误与通关(按玩法实际状态)有语义明确的音效;静音开关可见可访问且能关闭全部声音,连续拖拽/物理循环不会高频堆叠音源,音频失败时可静默降级
+- [ ] 形态是观测/调试/实验,不是考试卷;左侧 3D 场景 + 右侧可收拢参数面板
+- [ ] 玩法模型有单测:恒等式、边界、非法输入拒绝、失败后可恢复
 - [ ] 深浅主题切换即时生效(含 Canvas/three.js 重绘),无硬编码颜色
 - [ ] 若完成或新增计划项,已同步更新 `docs/courseware-plan/status.md`、必要的学科规划文档和 README
 
 ## 部署
 
-push 到 `main` 自动触发 workflow:`npm ci` → 无 analytics 构建 → 安装 Chromium 并运行 `npm run test:e2e` → 按仓库变量重新生成发布产物 → 组装同一份 `_site`(index.html + manifest.webmanifest + sw.js + assets + courseware)→ 分别发布 GitHub Pages 与 Cloudflare Pages。Cloudflare Pages 项目名固定为 `kidslab-app`（`kidslab` 已被他人占用），自定义入口为 `https://kidslab.talkincode.net/`；首次启用需在 Cloudflare 创建 Pages 项目，Production branch 设为 `main`，配置 `CLOUDFLARE_PAGES_API_TOKEN`（需 Account → Cloudflare Pages → Edit；不要复用仅有 Worker 权限的 analytics token；多账号时同时配置 `CLOUDFLARE_ACCOUNT_ID`），在 Pages 项目 Custom domains 绑定 `kidslab.talkincode.net`，并确认 DNS 记录 `kidslab CNAME kidslab-app.pages.dev` 已生效。国内可达性必须依据多地区/多运营商实测记录更新 README，实测通过前不得承诺“国内稳定访问”。无需手动操作。
+push 到 `main` 自动触发 workflow:`npm ci` → `npm run test:unit` → `npm run build`(快速门禁,仅校验构建是否通过)→ 按仓库变量重新生成发布产物 → 组装同一份 `_site`(index.html + manifest.webmanifest + sw.js + assets + courseware)→ 分别发布 GitHub Pages 与 Cloudflare Pages。`npm run test:e2e`(Playwright 桌面+手机 smoke)不再在 GitHub Actions 中运行,改为提交前必须在本地跑过的强制自检项,不阻塞/参与发布流程;详见上方「常用命令」与「提交前自检清单」。Cloudflare Pages 项目名固定为 `kidslab-app`（`kidslab` 已被他人占用），自定义入口为 `https://kidslab.talkincode.net/`；首次启用需在 Cloudflare 创建 Pages 项目，Production branch 设为 `main`，配置 `CLOUDFLARE_PAGES_API_TOKEN`（需 Account → Cloudflare Pages → Edit；不要复用仅有 Worker 权限的 analytics token；多账号时同时配置 `CLOUDFLARE_ACCOUNT_ID`），在 Pages 项目 Custom domains 绑定 `kidslab.talkincode.net`，并确认 DNS 记录 `kidslab CNAME kidslab-app.pages.dev` 已生效。国内可达性必须依据多地区/多运营商实测记录更新 README，实测通过前不得承诺“国内稳定访问”。无需手动操作。
+
+## 修复即发布（强制）
+
+本条适用于**不是 GITEE、也不是 GERRIT 客户仓库**的项目。源码托管在 GITEE（含企业 Gitee）或 Gerrit 的客户仓库不执行本条，跟随该客户自己的发布流程，不得擅自提交、推送或部署。
+
+只要这次改动是修复（缺陷或行为修正，会改变运行结果）：
+
+1. **递增版本号**。语义化：缺陷修复升 PATCH，新增能力升 MINOR，破坏契约升 MAJOR。只改文档、记忆、看板时不升版本，也不为此发一版二进制。
+2. **远程编译**。走该项目已有的远程编译通道（`remote-ai-build`）。能在 Linux 上编过的产物，禁止在本机编译后拿去交付。
+3. **拉回产物**。按白名单把正式产物拉回本地，核对体积和校验值。
+4. **部署到线上**。本仓库推到 `main` 后由现有 workflow 发布到 GitHub Pages 与 Cloudflare Pages。没有线上环境时，在提交说明里写明「无线上目标」，不得假装已经部署。
+5. **提交并推送详情**。同一次交付里提交并推送到本仓库远端。标题带新版本号，正文写清改了什么、版本、产物校验、线上验证结果。
+
+用户当次明确说不要部署时，以当次指示为准。
 
 ## 注意事项
 
