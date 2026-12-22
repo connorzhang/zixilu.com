@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:46:34.275Z",
+  "generatedAt": "2026-12-22T11:40:31.276Z",
   "tags": {
     "3D": {
       "en": "3D",
@@ -382,8 +382,8 @@
     {
       "id": "welcome",
       "title": {
-        "zh": "欢迎来到KidsLab · 从一盏灯到宇宙",
-        "en": "Welcome to KidsLab · From a Lamp to the Cosmos"
+        "zh": "欢迎来到自习路 · 紫犀鹿陪你探索知识",
+        "en": "Welcome to ZiXiLu · Explore with Purple Rhino Deer"
       },
       "description": {
         "zh": "一场 Three.js 宇宙拉远之旅：从书桌上的一盏灯，穿过城市与地球，抵达银河与宇宙深处。四行诗与轻史诗配乐随尺度生长，点击底部圆点可在六个尺度间穿梭。",

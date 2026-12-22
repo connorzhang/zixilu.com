@@ -4,3 +4,9 @@ playwright-report/
 test-results/
 .DS_Store
 *.log
+.env
+deploy.zip
+deploy/
+*.b64
+ssh_deploy.py
+deploy_zixilu.py
