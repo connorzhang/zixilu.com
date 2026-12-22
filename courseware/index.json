@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T14:21:09.879Z",
+  "generatedAt": "2026-12-17T11:46:34.275Z",
   "tags": {
     "3D": {
       "en": "3D",
@@ -31,6 +31,10 @@
     },
     "人体": {
       "en": "Human Body",
+      "kind": "knowledge"
+    },
+    "人工智能": {
+      "en": "Artificial Intelligence",
       "kind": "knowledge"
     },
     "估算": {
@@ -257,10 +261,6 @@
       "en": "Puzzle Game",
       "kind": "form"
     },
-    "磁铁": {
-      "en": "Magnets",
-      "kind": "knowledge"
-    },
     "空气": {
       "en": "Air",
       "kind": "knowledge"
@@ -382,8 +382,8 @@
     {
       "id": "welcome",
       "title": {
-        "zh": "欢迎来到自习路 · 紫犀鹿陪你探索知识",
-        "en": "Welcome to ZiXiLu · Explore with Purple Rhino Deer"
+        "zh": "欢迎来到KidsLab · 从一盏灯到宇宙",
+        "en": "Welcome to KidsLab · From a Lamp to the Cosmos"
       },
       "description": {
         "zh": "一场 Three.js 宇宙拉远之旅：从书桌上的一盏灯，穿过城市与地球，抵达银河与宇宙深处。四行诗与轻史诗配乐随尺度生长，点击底部圆点可在六个尺度间穿梭。",
@@ -1025,8 +1025,8 @@
         "en": "Function Shapeshifter"
       },
       "description": {
-        "zh": "拖动 a、b、c 三个旋钮，亲眼看见一次函数、二次函数、反比例和正弦曲线如何变形。",
-        "en": "Drag the a, b, c knobs and watch linear, quadratic, inverse and sine curves morph in real time."
+        "zh": "在 3D 玻璃坐标台上拧旋钮：滑梯直线、喷泉抛物线、海浪正弦实时变形；锁一条幽灵对照轨，拖着发光滚珠读坐标和坡度，把发现记进观测本。",
+        "en": "Turn knobs on a 3D glass coordinate board and watch a slide line, fountain arc and sea wave morph live. Lock a ghost track to compare, slide a glowing bead to read coordinates and slope, and jot findings in a notebook."
       },
       "category": "math",
       "levels": [
@@ -1040,10 +1040,13 @@
         "g11"
       ],
       "tags": [
-        "函数"
+        "函数",
+        "实验",
+        "3D"
       ],
       "icon": "📈",
       "order": 20,
+      "badge": "new",
       "keywords": [
         "Functions",
         "function",
@@ -1054,7 +1057,16 @@
         "正弦",
         "sine",
         "图像",
-        "graph"
+        "graph",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
       ],
       "path": "courseware/function-grapher/index.html"
     },
@@ -3167,8 +3179,8 @@
         "en": "Solar System Tour"
       },
       "description": {
-        "zh": "用 JPL 轨道要素探索 3D 太阳系，切换参考系与多种视角，看太阳如何带着八大行星在银河中画出斜螺旋。",
-        "en": "Explore a 3D solar system built from JPL orbital elements, switch frames and viewpoints, and see the Sun carry all eight planets along a slanted helix."
+        "zh": "飞进一台 Three.js 3D 太阳系仪：发光的太阳和八大行星按开普勒第三定律公转。点一颗行星飞过去看档案，切到真实大小感受木星有多大，把时间调快看谁跑得最快。",
+        "en": "Fly into a Three.js 3D orrery: a glowing Sun and eight planets orbit by Kepler’s third law. Tap a planet to fly there and read its file, switch to true sizes to feel how huge Jupiter is, and speed up time to see who runs fastest."
       },
       "category": "science",
       "levels": [
@@ -3536,46 +3548,6 @@
         "nutrition"
       ],
       "path": "courseware/body-rafting/index.html"
-    },
-    {
-      "id": "magnet-hockey",
-      "title": {
-        "zh": "磁力冰球",
-        "en": "Magnet Hockey"
-      },
-      "description": {
-        "zh": "一场不许碰球的冰球赛！球是磁铁，你手里也是磁铁：翻面用吸力拉、斥力推，隔空把球送进球门。戴上磁场眼镜，看不见的磁力线第一次现出原形。",
-        "en": "Ice hockey where touching the puck is forbidden! The puck is a magnet and so is yours: flip N/S to pull or push it into the goal from a distance. Put on field goggles and see invisible field lines come alive."
-      },
-      "category": "science",
-      "levels": [
-        "primary"
-      ],
-      "grades": [
-        "g2",
-        "g3"
-      ],
-      "tags": [
-        "磁铁",
-        "实验"
-      ],
-      "icon": "🏒",
-      "order": 68,
-      "keywords": [
-        "Magnets",
-        "magnets",
-        "磁极",
-        "磁场",
-        "magnetic field",
-        "同极相斥",
-        "异极相吸",
-        "Experiment",
-        "experiment",
-        "simulation",
-        "lab",
-        "模拟"
-      ],
-      "path": "courseware/magnet-hockey/index.html"
     },
     {
       "id": "mini-pyramid",
@@ -4347,50 +4319,84 @@
       "path": "courseware/sudoku-zoo/index.html"
     },
     {
-      "id": "pattern-caterpillar",
+      "id": "neural-net-lab",
       "title": {
-        "zh": "规律毛毛虫",
-        "en": "Pattern Caterpillar"
+        "zh": "神经网络游乐场",
+        "en": "Neural Network Lab"
       },
       "description": {
-        "zh": "毛毛虫只吃「有规律的东西」：红-黄-红-黄-？喂对下一个它就长一节，颜色、声音、动作三种规律轮番登场。吃饱结茧，破茧的蝴蝶翅膀就是它吃过的规律花纹！",
-        "en": "This caterpillar only eats things that follow a pattern: red-yellow-red-yellow-? Feed the right next item and it grows. Colors, sounds and moves — then it spins a cocoon, and the butterfly's wings wear every pattern it ate!"
+        "zh": "亲手训练一个真正的小神经网络：看 3D 地形像折纸一样一步步弯折，把珊瑚队和青色队分开；加一层隐藏层，解开环岛、棋盘和螺旋星系。",
+        "en": "Train a real tiny neural network and watch a 3D terrain fold, step by step, to split the coral team from the cyan team. Add hidden layers to untangle rings, checkerboards and spirals."
       },
-      "category": "logic",
+      "category": "programming",
       "levels": [
-        "primary"
+        "primary",
+        "junior",
+        "senior"
       ],
       "grades": [
-        "g1",
-        "g2"
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
       ],
       "tags": [
-        "找规律",
-        "推理"
+        "人工智能",
+        "分类",
+        "函数",
+        "实验",
+        "3D"
       ],
-      "icon": "🐛",
+      "icon": "🧠",
       "order": 73,
+      "badge": "new",
       "keywords": [
-        "Patterns",
-        "patterns",
-        "模式识别",
-        "pattern recognition",
-        "逻辑启蒙",
-        "Reasoning",
-        "reasoning",
-        "演绎推理",
-        "deduction",
-        "排除法",
-        "elimination",
-        "逻辑网格",
-        "logic grid",
-        "逆向推理",
-        "backward reasoning",
-        "证据",
-        "evidence",
-        "inference"
+        "Artificial Intelligence",
+        "artificial intelligence",
+        "ai",
+        "machine learning",
+        "机器学习",
+        "神经网络",
+        "neural network",
+        "neural networks",
+        "深度学习",
+        "deep learning",
+        "感知机",
+        "perceptron",
+        "反向传播",
+        "backpropagation",
+        "梯度下降",
+        "gradient descent",
+        "决策边界",
+        "decision boundary",
+        "Classification",
+        "classification",
+        "categorize",
+        "Functions",
+        "function",
+        "二次函数",
+        "quadratic",
+        "抛物线",
+        "parabola",
+        "正弦",
+        "sine",
+        "图像",
+        "graph",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
       ],
-      "path": "courseware/pattern-caterpillar/index.html"
+      "path": "courseware/neural-net-lab/index.html"
     },
     {
       "id": "triangle-lab",
@@ -4535,6 +4541,99 @@
         "游戏"
       ],
       "path": "courseware/detective-board/index.html"
+    },
+    {
+      "id": "llm-next-word-lab",
+      "title": {
+        "zh": "大模型接龙实验室",
+        "en": "LLM Next-Word Lab"
+      },
+      "description": {
+        "zh": "走进 3D 概率发射台：大模型不是查标准答案，而是给每个候选词算概率再掷骰子接龙。拧温度和 Top-K 看水晶光柱削峰填谷，锁幽灵对照，一词一词接出太空、森林和侦探小故事。",
+        "en": "Step onto a 3D probability stage: a language model does not look up the answer — it gives every next word a probability and rolls the dice. Turn temperature and Top-K to reshape crystal pillars, lock a ghost to compare, and build space, forest and detective stories word by word."
+      },
+      "category": "programming",
+      "levels": [
+        "primary",
+        "junior",
+        "senior"
+      ],
+      "grades": [
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "tags": [
+        "人工智能",
+        "统计与抽样",
+        "算法",
+        "实验",
+        "3D"
+      ],
+      "icon": "🔮",
+      "order": 74,
+      "badge": "new",
+      "keywords": [
+        "Artificial Intelligence",
+        "artificial intelligence",
+        "ai",
+        "machine learning",
+        "机器学习",
+        "神经网络",
+        "neural network",
+        "neural networks",
+        "深度学习",
+        "deep learning",
+        "感知机",
+        "perceptron",
+        "反向传播",
+        "backpropagation",
+        "梯度下降",
+        "gradient descent",
+        "决策边界",
+        "decision boundary",
+        "Statistics & Sampling",
+        "statistics",
+        "sampling",
+        "抽样",
+        "样本",
+        "sample",
+        "总体",
+        "population",
+        "分层抽样",
+        "stratified sampling",
+        "整群抽样",
+        "cluster sampling",
+        "便利抽样",
+        "convenience sampling",
+        "简单随机抽样",
+        "simple random sampling",
+        "标准误",
+        "standard error",
+        "置信区间",
+        "confidence interval",
+        "抽样分布",
+        "sampling distribution",
+        "Algorithms",
+        "algorithms",
+        "algorithm",
+        "Experiment",
+        "experiment",
+        "simulation",
+        "lab",
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
+      ],
+      "path": "courseware/llm-next-word-lab/index.html"
     },
     {
       "id": "venn-port",
@@ -5122,8 +5221,8 @@
         "en": "Computer Principles Lab"
       },
       "description": {
-        "zh": "少文字、强动画：点零件认识电脑，看数据在 CPU 与内存之间飞来飞去，最后自己当 CPU 算出 7+5。",
-        "en": "Less text, more motion: tap parts, watch data fly between CPU and memory, then be the CPU to make 7+5."
+        "zh": "走进一块会发光的 3D 微型电脑主板：程序和数据一起住在内存里，CPU 跟着时钟取指、译码、执行。看地址、数据和控制光包在总线上飞，改改内存里的数字，比比总共要走几个周期。",
+        "en": "Step onto a glowing 3D toy motherboard: programs and data live together in memory, and the CPU follows the clock — fetch, decode, execute. Watch address, data and control packets race along the buses, change the numbers in memory and compare how many cycles each run takes."
       },
       "category": "programming",
       "levels": [
@@ -5134,12 +5233,15 @@
         "g4",
         "g5",
         "g6",
-        "g7"
+        "g7",
+        "g8",
+        "g9"
       ],
       "tags": [
         "计算机原理",
         "编程启蒙",
-        "实验"
+        "实验",
+        "3D"
       ],
       "icon": "🖥️",
       "order": 81,
@@ -5174,7 +5276,11 @@
         "experiment",
         "simulation",
         "lab",
-        "模拟"
+        "模拟",
+        "3D",
+        "3d",
+        "三维",
+        "three.js"
       ],
       "path": "courseware/cpu-lab/index.html"
     },

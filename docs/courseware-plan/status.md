@@ -31,8 +31,8 @@ KidsLab 应该是一组孩子打开就想玩的交互课件，而不是题库或
 
 - 主站课程浏览：`index.html`、`assets/js/app.js` 支持学段、年级、分类、搜索、双语、主题、强调色与置顶课件。
 - 静态构建发布：`scripts/build.mjs` 校验 `course.json`、压缩资源、生成 `courseware/index.json`；GitHub Pages workflow 在 `main` 推送后构建发布。
-- 课件源码库：当前 `src/` 下有 106 个课件目录，其中小学规划内按 ID 直接完成 84 个，初高中两轮规划内已上线 16 个。
-- 小学课件规划：`docs/courseware-plan/` 覆盖数学、编程、逻辑、科学 84 个小学目标课件。
+- 课件源码库：当前 `src/` 下有 106 个课件目录，其中小学规划内按 ID 直接完成 82 个，初高中两轮规划内已上线 16 个。
+- 小学课件规划：`docs/courseware-plan/` 覆盖数学、编程、逻辑、科学 82 个小学目标课件（`pattern-caterpillar`、`magnet-hockey` 已于 2026-12 作为过时粗糙课件下线并移出规划）。
 - 学段战略（方案 B）：初高中入口保持可见，产品语言与小学游戏叙事分开；决策记录在 [`README.md`](./README.md)，初中物理试点路径见 [`junior-physics.md`](./junior-physics.md)。
 - 课件模板：`docs/courseware-template/` 提供双语、主题、静态独立课件起点。
 - 交互音效：当前游戏课件含语义交互音效与静音控制（含新建 `cpu-lab` 与 `mini-pyramid`）；`huarong-dao` 与 `venn-port` 使用 ScoreKit 循环配乐和通关短曲；存量改进优先级见 `docs/courseware-audio-audit.md`。
@@ -70,9 +70,9 @@ Agent 每次完成计划项后必须同步更新：
 | --- | ---: | ---: | ---: | --- |
 | 数学 | 32 | 32 | 0 | P0 已完成；规划项已全部完成 |
 | 编程 | 15 | 15 | 0 | P0 已完成；规划项已全部完成 |
-| 逻辑 | 15 | 15 | 0 | P0 已完成；规划项已全部完成；`magic-cube`、`huarong-dao` 为规划外补充 |
-| 科学 | 22 | 22 | 0 | `plant-xray`、`creature-workshop`、`eco-island`、`mini-pyramid` 与 `air-garage` 已按规划 ID 上线；`plant-lab` 仍是规划外养成实验 |
-| 合计 | 84 | 84 | 0 | 另有 11 个规划外已上线课件 |
+| 逻辑 | 14 | 14 | 0 | P0 已完成；规划项已全部完成；`magic-cube`、`huarong-dao` 为规划外补充；`pattern-caterpillar` 已下线并移出规划 |
+| 科学 | 21 | 21 | 0 | `magnet-hockey` 已下线并移出规划；`plant-xray`、`creature-workshop`、`eco-island`、`mini-pyramid` 与 `air-garage` 已按规划 ID 上线；`plant-lab` 仍是规划外养成实验 |
+| 合计 | 82 | 82 | 0 | 另有 11 个规划外已上线课件 |
 
 初高中采用独立规划口径，不计入上方小学汇总。第一轮 26 个见 [`secondary-labs.md`](./secondary-labs.md)；第二轮 20 个见 [`secondary-labs-wave2.md`](./secondary-labs-wave2.md)；合计 46 个目标。
 
@@ -153,7 +153,6 @@ Agent 每次完成计划项后必须同步更新：
 
 - [x] 汉诺塔挑战 `hanoi-tower`
 - [x] 数独动物园 `sudoku-zoo`
-- [x] 规律毛毛虫 `pattern-caterpillar`
 - [x] 维恩太空港 `venn-port`
 - [x] 侦探线索板 `detective-board`
 - [x] 狐狸的石子 `fox-stones`
@@ -171,8 +170,7 @@ Agent 每次完成计划项后必须同步更新：
 
 - [x] 神秘盒子 `mystery-box`
 - [x] 变形旅馆 `metamorph-hotel`
-- [x] 太阳系漫游 `solar-explorer`
-- [x] 磁力冰球 `magnet-hockey`
+- [x] 太阳系漫游 `solar-explorer`（2026-12 升级为全屏 Three.js 3D 太阳系仪：程序化纹理太阳/八大行星/月球、土星与天王星光环、小行星带与银河星空；开普勒第三定律公转、观赏/真实大小比例、行星聚焦跟随与科学档案、探索记录本 3 颗闭环；`facts.md` 已按 NASA 事实表重写）
 - [x] 小小港湾 `tiny-harbor`
 - [x] 云朵工厂 `cloud-factory`
 - [x] 分子迪斯科 `molecule-disco`
@@ -274,13 +272,15 @@ Agent 每次完成计划项后必须同步更新：
 | `magic-cube` 魔方小达人 | logic | primary/junior/senior | 作为逻辑扩展课件，若纳入规划需补条目 |
 | `pyramid-cube` 金属金字塔魔方 | logic | primary/junior/senior | 魔方小达人姊妹篇：三阶 Pyraminx，金属材质，三档难度，一步提示与还原演示 |
 | `huarong-dao` 华容道 · 木关智局 | logic | primary/junior/senior | 作为空间规划与滑块算法扩展课件；含经典阵、十二步练习与求解演示 |
-| `function-grapher` 函数变形记 | math | junior/senior · `g8-g11` | 已归属 [`secondary-labs.md`](./secondary-labs.md) 存量数学；`grades` 已补。第二轮一次/二次函数是专题加深，不替换它 |
+| `function-grapher` 函数变形记 | math | junior/senior · `g8-g11` | 已归属 [`secondary-labs.md`](./secondary-labs.md) 存量数学；2026-12 已升级为全屏 Three.js 3D 函数观测台（一次/二次/正弦三族、幽灵对照轨、探针滚珠读坐标与坡度、观测记录本），已补齐 `facts.md` 与单测/E2E；反比例函数下线。第二轮一次/二次函数是专题加深，不替换它 |
 | `square-root-lab` 平方根建筑师 | math | junior/senior | 已纳入初高中实验规划；按实验合同复核 |
 | `pendulum-lab` 单摆实验室 | physics | junior/senior · `g8,g11` | 已归属 [`junior-physics.md`](./junior-physics.md) 试点第 1 课 + 第一轮存量；`grades` 已补。升级债：重复测量与拟合 |
 | `optics-lab` 光学实验室 | physics | junior/senior | 已纳入初高中实验规划与初中物理路径；补记录与归纳闭环 |
 | `ph-lab` 酸碱魔法水 | chemistry | junior/senior · `g8-g10` | 已归属 [`secondary-labs.md`](./secondary-labs.md) 存量化学；3D 观测壳已完成，L3 稀释/中和/滴定仍待做 |
-| `ice-maker-lab` 制冰实验室 | physics | primary/junior | 已升级为全屏 three.js 观测实验：灌水/压缩机/开门对照，热账本 Q_h=Q_c+W；不计入小学 84 项规划 ID |
-| `cpu-lab` 电脑原理实验室 | programming | primary/junior | 计算机组成/冯·诺依曼与取指-译码-执行扩展，不计入小学 84 项规划 ID |
+| `ice-maker-lab` 制冰实验室 | physics | primary/junior | 已升级为全屏 three.js 观测实验：灌水/压缩机/开门对照，热账本 Q_h=Q_c+W；不计入小学 82 项规划 ID |
+| `cpu-lab` 电脑原理实验室 | programming | primary/junior · `g4-g9` | 计算机组成/冯·诺依曼与取指-译码-执行扩展，不计入小学 82 项规划 ID；2026-12 已升级为全屏 Three.js 3D 微型电脑主板（16 格 RAM、CU+PC/IR+时钟晶振、ALU 棱镜、ACC/Z 寄存器胶囊、OUT 屏与地址/数据/控制三色总线光包），8 位示教指令集（LOAD/ADD/SUB/STORE/JMP/JZ/OUT/HALT），加法/倒计时循环/连加乘法 3 个程序可改内存输入，微步/整条指令/自动运行，实验记录本 3 条闭环；`facts.md` 已补齐 |
+| `neural-net-lab` 神经网络游乐场 | programming | primary/junior/senior · `g5-g12` | 现代 AI 方向新课件：全屏 Three.js 3D 决策地形，亲手训练 0–2 层隐藏层的小神经网络，对比 0 层与 1 层能否解开环岛/螺旋；规划外科创扩展，不计入小学 82 项或初高中 46 项规划 ID |
+| `llm-next-word-lab` 大模型接龙实验室 | programming | primary/junior/senior · `g4-g12` | 现代 AI 方向新课件：全屏 Three.js 3D 概率发射台，带温度 Softmax、Top-K 截断、香农熵、按真实概率采样接龙（太空/森林/侦探三场景各 4 步分支）、幽灵对照快照与实验记录本；规划外科创扩展，不计入小学 82 项或初高中 46 项规划 ID |
 
 ## 方向与意图
 
@@ -288,7 +288,7 @@ Agent 每次完成计划项后必须同步更新：
 - `plant-xray` 已按规划玩法单独上线；`plant-lab` 保留为规划外养成实验，不再用它顶替透视园条目。
 - 为主站过滤、课件核心交互和构建发布补充可重复验收证据；当前主要依赖 `npm run build` 与人工走查。
 - 按 `docs/courseware-audio-audit.md` 的 P0 → P1 → P2 顺序补齐交互音效；先消除高频堆叠音源，再统一静音控制，最后分批覆盖无音频课件。
-- 初高中扩展按方案 B：产品语言与小学分开，入口不隐藏。清单仍按 `secondary-labs.md` 与 `secondary-labs-wave2.md` 独立维护，不混入小学 84 项状态。初中物理试点顺序见 `junior-physics.md`。优先完成第一轮剩余 P0；若要先补主站数学/生物空洞，可将第二轮 P0 的一次函数、二次函数、单位圆、光合、孟德尔与第一轮 P0 交错。第二轮 P1 的光电效应、DNA、导数不要插队。实现前同步扩充 taxonomy 与模型单测。
+- 初高中扩展按方案 B：产品语言与小学分开，入口不隐藏。清单仍按 `secondary-labs.md` 与 `secondary-labs-wave2.md` 独立维护，不混入小学 82 项状态。初中物理试点顺序见 `junior-physics.md`。优先完成第一轮剩余 P0；若要先补主站数学/生物空洞，可将第二轮 P0 的一次函数、二次函数、单位圆、光合、孟德尔与第一轮 P0 交错。第二轮 P1 的光电效应、DNA、导数不要插队。实现前同步扩充 taxonomy 与模型单测。
 
 ## 完成的样子
 
@@ -323,6 +323,9 @@ Agent 每次完成计划项后必须同步更新：
 | 密度侦探实验室 | 高 | 已覆盖：桌面与触屏完成三次天平/排水现场读数、数据入表、质量—体积图，并由斜率锁定铝 | 已覆盖：先浸没被拒绝后可称重并原地改正 | 不适用：纯静态无角色 | 已覆盖：静音选择重载后保持；非法操作不写入数据表 | `tests/e2e/density-detective-lab.spec.js`；`tests/unit/density-detective-lab.test.mjs` |
 | 运动追踪实验室 | 高 | 已覆盖：桌面与触屏完成水平匀速打点、s-t / v-t 图生长、20° 斜面加速对照，以及直播播放让图自己长出来；中英与深浅主题切换无控制台错误 | 已覆盖：未点到小车被拒绝且不写入打点 | 不适用：纯静态无角色 | 已覆盖：打偏后可继续打点；音效静音选择重载后保持 | `tests/e2e/motion-tracker-lab.spec.js`；`tests/unit/motion-tracker-lab.test.mjs` |
 | 欧姆定律实验室 | 高 | 已覆盖：桌面与触屏完成预测、10 Ω/20 Ω 各两组 U-I 读数、两条图线比较、结论与 20 Ω/0.30 A 设计验证；中英/深浅主题、可读控件与无控制台错误均受测 | 已覆盖：电流表并联保护、伏特表/电流表超量程均拒绝记录且给出可修复反馈 | 不适用：纯静态无角色 | 已覆盖：错误接线/量程后保留已有数据；部分实验重载恢复，重新实验清空本课和平台进度 | `tests/e2e/ohms-law-lab.spec.js`；`tests/unit/ohms-law-lab.test.mjs` |
+| 大模型接龙实验室 | 中 | 已覆盖：桌面与触屏拖温度/Top-K 联动光柱与读数、锁定幽灵对照对比削峰填谷、采样接龙 4 步成句、点 3D 光柱查看得分并手选接龙、记录 3 条不同实验写入完成进度；中英/深浅主题与视角切换无控制台错误 | 已覆盖：Top-K 门外的词不能被选用、重复记录被拒绝 | 不适用：纯静态无角色 | 已覆盖：退一步/重新开始恢复接龙；设置、句子与记录本重载后恢复，脏 localStorage 数据由单测验证可容错恢复 | `tests/e2e/llm-next-word-lab.spec.js`；`tests/unit/llm-next-word-lab.test.mjs` |
+| 电脑原理实验室 | 中 | 已覆盖：桌面与触屏微步走完取指→译码→执行、整条指令与自动运行跑完加法到停机并写回内存/记录本；切换倒计时与乘法程序、改内存输入后周期数与输出变化；点 3D 芯片查看职责与实时数值；3 条不同记录写入完成进度；中英/深浅主题与视角切换无控制台错误 | 已覆盖：停机后单步/整条指令被禁用、同组数据重复运行不重复记录、运行中改输入回到 PC=0 重新装载 | 不适用：纯静态无角色 | 已覆盖：重置恢复内存与寄存器；记录本与程序设置重载后保持；损坏的记录本存储自动清理 | `tests/e2e/cpu-lab.spec.js`；`tests/unit/cpu-lab.test.mjs` |
+| 太阳系漫游 | 中 | 已覆盖：桌面与触屏点行星芯片与 3D 行星聚焦跟随并显示档案（日距/周期/开普勒周期/卫星数）、三种视角预设、时间流速四档（暂停时渲染循环停止重绘、飞快时日期推进）、真实大小下木星/地球半径比≈11.2、轨道线与标签开关、回到今天；记录本 3 颗不同行星解锁观测小问题并写入完成进度；中英/深浅主题切换无控制台错误 | 已覆盖：重复访问同一颗行星不重复记录、太阳与非法 id 不计入记录本（单测） | 不适用：纯静态无角色 | 已覆盖：清空记录本后恢复初始态；设置与记录本重载后保持；损坏的记录本/设置存储回退为默认值继续可玩 | `tests/e2e/solar-explorer.spec.js`；`tests/unit/solar-explorer.test.mjs` |
 | 质量守恒实验室 | 高 | 已覆盖：桌面与触屏完成预测、敞口与密闭两次反应称量，并由对照完成质量守恒结论 | 已覆盖：未完成两个装置时结论按钮不可用；错误“质量消失”结论保留两条记录并可原地改正 | 不适用：纯静态无角色 | 已覆盖：实验中途重载恢复；重新实验清空本课状态和平台进度 | `tests/e2e/mass-conservation-lab.spec.js`；`tests/unit/mass-conservation-lab.test.mjs` |
 | 显微细胞实验室 | 高 | 已覆盖：桌面与触屏完成低倍对焦、记下 4×/10× 洋葱视野，再换口腔上皮完成植物/动物对照 | 已覆盖：40× 时粗准焦被拒绝且载物台位置不变；模糊视野不能写入记录 | 不适用：纯静态无角色 | 已覆盖：中途重载恢复记录；重新观察清空本课状态；错误操作后可继续记录 | `tests/e2e/microscope-cell-lab.spec.js`；`tests/unit/microscope-cell-lab.test.mjs` |
 | 抛体运动实验室 | 高 | 已覆盖：桌面与触屏完成平抛/自由落体对照记录，再以 30°、8 m/s 穿过铁环完成闭环；中英与深浅主题切换无控制台错误 | 已覆盖：未发射与飞行中记录均被拒绝且笔记本不被写入 | 不适用：纯静态无角色 | 已覆盖：中途重载恢复记录；重新实验清空本课状态；错误操作后可继续发射并记录 | `tests/e2e/projectile-motion-lab.spec.js`；`tests/unit/projectile-motion-lab.test.mjs` |

@@ -18,6 +18,9 @@ const HEAVY_WEBGL_COURSES = new Set([
   'ice-maker-lab',
   'density-detective-lab',
   'ph-lab',
+  'function-grapher',
+  'llm-next-word-lab',
+  'cpu-lab',
 ]);
 
 async function storedValue(page, key) {
@@ -74,41 +77,6 @@ async function dragOrchardField(page, startIndex, endIndex) {
   await page.mouse.down();
   await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2);
   await page.mouse.up();
-}
-
-async function magnetPuckCenterX(page) {
-  return page.locator('#rink').evaluate((canvas) => {
-    const context = canvas.getContext('2d');
-    const image = context.getImageData(0, 0, canvas.width, canvas.height);
-    const colors = ['--north', '--south'].map((name) => {
-      const hex = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-      return [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16));
-    });
-    const y0 = Math.floor(canvas.height * 0.42);
-    const y1 = Math.ceil(canvas.height * 0.58);
-    const columns = [];
-    for (let x = 0; x < canvas.width; x += 1) {
-      let matches = 0;
-      for (let y = y0; y < y1; y += 1) {
-        const offset = (y * canvas.width + x) * 4;
-        if (colors.some(([r, g, b]) =>
-          Math.abs(image.data[offset] - r) < 4 &&
-          Math.abs(image.data[offset + 1] - g) < 4 &&
-          Math.abs(image.data[offset + 2] - b) < 4)) {
-          matches += 1;
-        }
-      }
-      if (matches > 3) columns.push(x);
-    }
-    const groups = [];
-    for (const x of columns) {
-      const group = groups.at(-1);
-      if (!group || x - group.at(-1) > 5) groups.push([x]);
-      else group.push(x);
-    }
-    const puck = groups.at(-1);
-    return (puck[0] + puck.at(-1)) / 2 / (canvas.width / canvas.getBoundingClientRect().width);
-  });
 }
 
 test.describe('main site', () => {
@@ -330,20 +298,24 @@ test.describe('fraction pizzeria', () => {
 
 test.describe('high-risk knowledge models', () => {
   test('function grapher explains degenerate parameters instead of misclassifying them', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('kidslab.lang', 'zh'));
+    await page.addInitScript(() => {
+      localStorage.setItem('kidslab.lang', 'zh');
+      localStorage.removeItem('kidslab.function-grapher.params');
+      localStorage.removeItem('kidslab.function-grapher.family');
+    });
     await page.goto('/courseware/function-grapher/');
+    if (await page.locator('#panelHandle').getAttribute('aria-expanded') === 'false') await page.locator('#panelHandle').click();
 
-    await page.getByRole('tab', { name: '二次函数' }).click();
-    await page.locator('#sliders input').first().fill('0');
-    await expect(page.locator('#info')).toContainText('a = 0 时不再是二次函数');
+    await page.locator('#param-k').fill('0');
+    await expect(page.locator('#note')).toContainText('常函数');
 
-    await page.getByRole('tab', { name: '反比例' }).click();
-    await page.locator('#sliders input').first().fill('0');
-    await expect(page.locator('#info')).toContainText('k = 0 时不属于反比例函数');
+    await page.locator('[data-family="quadratic"]').click();
+    await page.locator('#param-a').fill('0');
+    await expect(page.locator('#note')).toContainText('a = 0 时不再是二次函数');
 
-    await page.getByRole('tab', { name: '正弦函数' }).click();
-    await page.locator('#sliders input').first().fill('0');
-    await expect(page.locator('#info')).toContainText('没有最小正周期');
+    await page.locator('[data-family="sine"]').click();
+    await page.locator('#param-A').fill('0');
+    await expect(page.locator('#note')).toContainText('没有最小正周期');
   });
 
   test('pendulum lab distinguishes the approximation from its simulated measurement', async ({ page }) => {
@@ -528,28 +500,6 @@ test.describe('orchard orders special challenge', () => {
     await expect(page.locator('#liveMath')).toHaveText('已经播种 36 / 36 个苹果');
     await page.getByRole('button', { name: '浇水交货' }).click();
     await expect(page.locator('#tip')).toContainText('4×6 + 4×3 = 36', { timeout: 5_000 });
-  });
-});
-
-test.describe('magnet hockey polarity', () => {
-  test('matching facing poles repel the puck', async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.setItem('kidslab.lang', 'zh');
-      localStorage.setItem('kidslab.theme', 'light');
-    });
-    await page.goto('/courseware/magnet-hockey/');
-
-    const canvas = page.locator('#rink');
-    await canvas.scrollIntoViewIfNeeded();
-    const box = await canvas.boundingBox();
-    const before = await magnetPuckCenterX(page);
-    await page.mouse.move(box.x + box.width * 0.08, box.y + box.height * 0.5);
-    await page.mouse.down();
-    await page.waitForTimeout(700);
-    await page.mouse.up();
-    const after = await magnetPuckCenterX(page);
-
-    expect(after, 'facing S poles should push the puck away from the hand magnet').toBeGreaterThan(before + 3);
   });
 });
 
@@ -762,36 +712,4 @@ test.describe('courseware manifest', () => {
       await expectHealthyPage(page, failures);
     });
   }
-});
-
-test.describe('solar explorer motion cues', () => {
-  test('stellar parallax follows moving frames and reduced-motion preference', async ({ page }) => {
-    test.slow();
-    const failures = observeFailures(page);
-    await page.addInitScript(() => {
-      localStorage.setItem('kidslab.lang', 'zh');
-      localStorage.setItem('kidslab.theme', 'dark');
-    });
-
-    await page.goto('/courseware/solar-explorer/index.html');
-    await expect(page.locator('#loading')).toBeHidden();
-    await expect(page.locator('#parallaxValue')).toHaveText('55%');
-    await expect(page.locator('#parallaxRange')).toBeEnabled();
-
-    await page.locator('#parallaxRange').fill('80');
-    await expect(page.locator('#parallaxValue')).toHaveText('80%');
-
-    await page.locator('[data-frame="none"]').click();
-    await expect(page.locator('#parallaxRange')).toBeDisabled();
-    await expect(page.locator('#parallaxHint')).toContainText('没有整体前进');
-
-    await page.locator('[data-frame="galaxy"]').click();
-    await expect(page.locator('#parallaxRange')).toBeEnabled();
-
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.reload();
-    await expect(page.locator('#loading')).toBeHidden();
-    await expect(page.locator('#parallaxValue')).toHaveText('0%');
-    await expectHealthyPage(page, failures);
-  });
 });
