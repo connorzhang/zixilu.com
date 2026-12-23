@@ -1,0 +1,39 @@
+# 所有文本文件统一以 LF 存储与检出。
+#
+# 背景：Windows 开发机 core.autocrlf=true 会把工作区文件还原成 CRLF，而仓库 blob 是 LF。
+# scripts/build.mjs 按“工作区文件字节”计算内容指纹（?v=xxxxxxxx），于是本机构建写出的指纹
+# 在 Linux（GitHub Actions）检出 LF 后全部失效：tests/unit/build-cache-bust.test.mjs 判定
+# “内容指纹已过期”，deploy.yml 的 Run unit tests 步骤失败，部署从 2026-07 起一直无法通过。
+# 显式声明 eol=lf 后，工作区与 blob 一致为 LF，本地与 CI 构建结果相同。
+* text=auto eol=lf
+
+# 二进制资源不做行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.bmp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.m4a binary
+*.flac binary
+*.mp4 binary
+*.webm binary
+*.mov binary
+*.glb binary
+*.fbx binary
+*.wasm binary
+*.zip binary
+*.gz binary
+*.pdf binary
+*.psd binary
+*.ai binary
