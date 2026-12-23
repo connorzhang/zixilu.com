@@ -40,9 +40,8 @@ scripts/track.js    # 埋点脚本源码,构建时内联注入课件(见 docs/an
 scripts/report.mjs  # 行为分析终端报表: npm run report
 tests/e2e/          # Playwright smoke:主站筛选与全部清单课件 + PWA/离线验收
 playwright.config.js # 桌面 1280×800 + 手机 375×667 两档配置
-cloudflare/analytics/  # 埋点接收 Worker(push 时经 deploy-analytics.yml 自动部署)
+server/analytics/   # 自建 Rust 埋点接收与统计服务(axum + rusqlite,部署在 A6 宝塔 Go 项目)
 .github/workflows/deploy.yml  # push main → 自动构建发布 GitHub Pages + Cloudflare Pages
-.github/workflows/deploy-analytics.yml  # cloudflare/analytics 变更 → 自动部署 Worker
 ```
 
 **关键规则:改课件只改 `src/`,然后 `npm run build` 重新生成 `courseware/`,两者一起提交。改主站 assets 或 scripts/sw.js 后同样要重新 build(index.html 指纹与 sw.js 会更新),产物一起提交。**

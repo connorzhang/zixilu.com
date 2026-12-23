@@ -113,7 +113,7 @@ gh secret set CLOUDFLARE_PAGES_API_TOKEN
 gh secret set CLOUDFLARE_ACCOUNT_ID
 ```
 
-`cloudflare/analytics/` Worker 可继续使用 `CLOUDFLARE_API_TOKEN`；Pages 发布优先读取 `CLOUDFLARE_PAGES_API_TOKEN`，避免把 Worker token 扩权。
+`CLOUDFLARE_PAGES_API_TOKEN` 仅用于 Pages 发布，不要复用其它用途的 token。
 
 自定义域名绑定：
 

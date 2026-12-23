@@ -7,7 +7,9 @@ async function ensurePanelOpen(page) {
 }
 
 test.describe('sampling statistics lab', () => {
-  test.describe.configure({ timeout: 90000 });
+  // CI / 自建构建机无 GPU，3D 场景走 SwiftShader 软渲染（实测约 6 帧/秒），
+  // 90s 会在慢机器上把本文件的用例误判为超时。
+  test.describe.configure({ timeout: process.env.CI ? 240000 : 90000 });
 
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {

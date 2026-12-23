@@ -7,13 +7,13 @@
 ## 架构
 
 ```
-课件页面 ──sendBeacon(text/plain JSON)──▶ Cloudflare Worker ──writeDataPoint──▶ Analytics Engine
-   ▲                                        cloudflare/analytics/                （SQL API 查询）
+课件页面 ──sendBeacon(text/plain JSON)──▶ nginx(443, *.rry.net 证书) ──▶ Rust 接收端 ──▶ SQLite
+   ▲                                     cl-api.rry.net                server/analytics   kidslab_events.db
    └── scripts/track.js 构建时内联注入（scripts/build.mjs）
 ```
 
-- **埋点脚本** `scripts/track.js`：约 2KB，构建时压缩内联进每个课件的 `index.html`。endpoint 优先取 env `KIDSLAB_ANALYTICS_ENDPOINT`（Pages 构建会读同名仓库变量），否则取 `package.json` 的 `kidslab.analyticsEndpoint`，**均未配置则完全不注入**，构建产物与从前一致。
-- **接收端** `cloudflare/analytics/`：约 60 行 Worker，push main 时由 `.github/workflows/deploy-analytics.yml` 自动部署（需一次性配置 `CLOUDFLARE_API_TOKEN` secret），也可本地 wrangler 部署，见其 [README](../cloudflare/analytics/README.md)。免费档 10 万写/天、SQL 1 万查/天、留存 3 个月。
+- **埋点脚本** `scripts/track.js`：约 2KB，构建时压缩内联进每个课件的 `index.html`。endpoint 优先取 env `KIDSLAB_ANALYTICS_ENDPOINT`，否则取 `package.json` 的 `kidslab.analyticsEndpoint`，**均未配置则完全不注入**，构建产物与从前一致。
+- **接收端** `server/analytics/`：自建 Rust 服务（axum + rusqlite），无第三方依赖。请求体协议、状态码、体量上限与字段截断规则都刻意与旧 Cloudflare Worker 对齐，前端无需改动。部署与运维见下方「运维」。
 
 ## 事件字典
 
@@ -37,22 +37,52 @@ window.cool?.track('score', {value: 3}); // 可带数值；{stage: 'x'} 可覆�
 
 防刷设计：同名动作连发在客户端合并成一行（`k`=次数，`streak`=最长连击），孩子连点 50 次 = 1 行 `k=50`；自定义事件每会话 ≤500 条。
 
-## Analytics Engine 列映射
+## 数据表
 
-dataset：`kidslab_events`；`index1` = 课件 id（采样键）。
+单表 `events`，一行一个事件：
 
 | 列 | 含义 | | 列 | 含义 |
 |---|---|---|---|---|
-| `blob1` | 事件名（`enter`/`beat`/`leave`/`stage`/`act:*`） | | `double1` | 距进入毫秒数 |
-| `blob2` | 课件 id | | `double2` | 合并重复计数 k |
-| `blob3` | 会话 id | | `double3` | 连续同动作 streak |
-| `blob4` | 匿名设备 id | | `double4` | 自定义数值 value |
-| `blob5` | 阶段 stage | | `double5` | 该设备第几次玩 |
-| `blob6` | 语言 zh/en | | `double6` | 是否首次 1/0 |
-| `blob7` | touch/mouse | | `double7` | 累计活跃秒数 |
-| `blob8` | 国家（粗粒度） | | `double8` | 区间点击数 |
+| `ts` | 服务端收到的秒级时间戳 | | `t_ms` | 距进入毫秒数 |
+| `name` | 事件名（`enter`/`beat`/`leave`/`stage`/`act:*`） | | `k` | 合并重复计数 |
+| `course` | 课件 id | | `streak` | 连续同动作次数 |
+| `session` | 会话 id | | `val` | 自定义数值 |
+| `device` | 匿名设备 id | | `visits` | 该设备第几次玩 |
+| `stage` | 阶段 | | `first` | 是否首次 1/0 |
+| `lang` | 语言 zh/en | | `active_s` | 累计活跃秒数 |
+| `pointer` | touch/mouse | | `taps` | 区间点击数 |
+| `country` | 国家（粗粒度，仅反代显式提供时才落） | | | |
 
-## 查询手册（SQL API）
+## 运维（自建接收端）
+
+服务跑在 A6 的宝塔「Go 项目」里（项目名 `kidslab_analytics`），开机自启由面板托管：
+
+| 项 | 值 |
+|---|---|
+| 可执行文件 | `/www/wwwroot/go/kidslab_analytics/kidslab_analytics` |
+| 监听 | `127.0.0.1:20880`（仅本机，外网一律走 nginx 反代） |
+| 数据库 | `/www/wwwroot/go/kidslab_analytics/kidslab_events.db`（WAL） |
+| 对外入口 | `https://cl-api.rry.net`（复用 `*.rry.net` 泛域名证书） |
+| 启动脚本 | `/www/server/go_project/vhost/scripts/kidslab_analytics.sh` |
+| 运行日志 | `/www/wwwlogs/go/kidslab_analytics.log` |
+| 访问日志 | `/www/wwwlogs/kidslab_analytics.log` |
+
+环境变量（在面板项目设置里，或改 `env_list`）：`KIDSLAB_BIND`、`KIDSLAB_DB`、`KIDSLAB_ALLOWED_ORIGINS`（逗号分隔来源白名单，留空则不校验）。
+
+重新构建与发布：
+
+```bash
+# 1. 远程编译（Rust 一律走 remote-ai-build），产物回捞到 server/analytics/dist/
+python C:\Users\connor\.local\bin\mutagen\mutagen_build.py --no-sync \
+  --pull=server/analytics/dist/kidslab-analytics \
+  'export PATH="$HOME/.cargo/bin:$PATH" && export CARGO_TARGET_DIR=/dev/shm/target_coollearn && \
+   cd server/analytics && cargo build --release && mkdir -p dist && \
+   cp $CARGO_TARGET_DIR/release/kidslab-analytics dist/ && sha256sum dist/kidslab-analytics'
+# 2. 上传替换 /www/wwwroot/go/kidslab_analytics/kidslab_analytics（chmod 755, www:www）
+# 3. 面板重启 Go 项目 kidslab_analytics；核对 sha256 与体积
+```
+
+## 查询
 
 最省事的方式——仓库自带终端报表（复玩率/沉浸度/退出点/探索路径/循环行为/触屏对比一次出全）：
 
@@ -61,77 +91,73 @@ npm run report            # 最近 7 天
 npm run report -- 30      # 最近 30 天
 ```
 
-凭据取 env `CLOUDFLARE_API_TOKEN`（需 `Account Analytics: Read`），未设置时回退读 macOS 钥匙串条目 `CLOUDFLARE_KIDSLAB_TOKEN`。
+它直接调接收端的 `GET /api/report?days=N`，一次拿回下面六张表的原始行；`KIDSLAB_ANALYTICS_URL` 可覆盖基址（本机调试用 `http://127.0.0.1:20880`）。
 
-要自己写查询时，直接调 SQL API：
+要自己写查询时，在服务器上直接开 SQLite：
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/analytics_engine/sql" \
-  -H "Authorization: Bearer <API_TOKEN>" -d "<SQL>"
+sqlite3 /www/wwwroot/go/kidslab_analytics/kidslab_events.db
 ```
-
-API Token 需要 `Account Analytics: Read` 权限。计数类聚合一律乘 `_sample_interval`（量小时恒为 1，量大触发采样后仍准确）。注意 AE 的 SQL 方言限制：`ORDER BY` 的列必须出现在 `SELECT` 中；子查询最多嵌套一层。
 
 **① 哪些课件孩子主动回来玩第二次（复玩率）**
 
 ```sql
-SELECT blob2 AS courseware,
-       SUM(_sample_interval) AS opens,
-       SUM(IF(double5 >= 2, _sample_interval, 0)) AS repeat_opens
-FROM kidslab_events
-WHERE blob1 = 'enter' AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY courseware ORDER BY repeat_opens DESC
+SELECT course AS courseware,
+       COUNT(DISTINCT device) AS devices,
+       COUNT(*) AS opens,
+       SUM(CASE WHEN visits >= 2 THEN 1 ELSE 0 END) AS repeat_opens
+FROM events
+WHERE name = 'enter' AND ts > strftime('%s','now') - 7*86400
+GROUP BY course ORDER BY repeat_opens DESC
 ```
 
 **② 哪些课件玩了 10 分钟还不腻**
 
 ```sql
-SELECT blob2 AS courseware, COUNT(DISTINCT blob3) AS sessions_over_10min
-FROM kidslab_events
-WHERE double7 >= 600 AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY courseware ORDER BY sessions_over_10min DESC
+SELECT course AS courseware, COUNT(*) AS sessions_over_10min
+FROM (SELECT course, session, MAX(active_s) AS m FROM events
+      WHERE ts > strftime('%s','now') - 7*86400 GROUP BY course, session)
+WHERE m >= 600
+GROUP BY course ORDER BY sessions_over_10min DESC
 ```
 
 **③ 平均停留时长**
 
 ```sql
-SELECT blob2 AS courseware, AVG(double7) AS avg_active_s, MAX(double7) AS max_active_s
-FROM kidslab_events
-WHERE blob1 = 'leave' AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY courseware ORDER BY avg_active_s DESC
+SELECT course AS courseware, AVG(m) AS avg_active_s, MAX(m) AS max_active_s
+FROM (SELECT course, session, MAX(active_s) AS m FROM events
+      WHERE ts > strftime('%s','now') - 7*86400 GROUP BY course, session)
+GROUP BY course ORDER BY avg_active_s DESC
 ```
 
-（`leave` 在每次切后台都会发，均值略偏低；求精确值时按 `blob3` 取每会话 `MAX(double7)`。）
+（按 `session` 取 `MAX(active_s)`——`leave` 在每次切后台都会发，直接对 `leave` 求均值会偏低。）
 
 **④ 哪一步退出**
 
 ```sql
-SELECT blob2 AS courseware, blob5 AS stage, SUM(_sample_interval) AS leaves
-FROM kidslab_events
-WHERE blob1 = 'leave' AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY courseware, stage ORDER BY leaves DESC
+SELECT course AS courseware, stage, COUNT(*) AS leaves
+FROM events WHERE name = 'leave' AND ts > strftime('%s','now') - 7*86400
+GROUP BY course, stage ORDER BY leaves DESC
 ```
 
 **⑤ 哪一步开始探索（各阶段到达率与到达耗时）**
 
 ```sql
-SELECT blob2 AS courseware, blob5 AS stage,
-       COUNT(DISTINCT blob3) AS sessions_reached,
-       AVG(double1) / 1000 AS avg_seconds_to_reach
-FROM kidslab_events
-WHERE blob1 = 'stage' AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY courseware, stage ORDER BY courseware, avg_seconds_to_reach
+SELECT course AS courseware, stage,
+       COUNT(DISTINCT session) AS sessions_reached,
+       AVG(t_ms) / 1000 AS avg_seconds_to_reach
+FROM events WHERE name = 'stage' AND ts > strftime('%s','now') - 7*86400
+GROUP BY course, stage ORDER BY course, avg_seconds_to_reach
 ```
 
 **⑥ 循环行为——被孩子重复玩最多的动作**
 
 ```sql
-SELECT blob2 AS courseware, blob1 AS action,
-       MAX(double3) AS longest_streak,
-       SUM(double2 * _sample_interval) AS total_times
-FROM kidslab_events
-WHERE blob1 LIKE 'act:%' AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY courseware, action ORDER BY longest_streak DESC LIMIT 20
+SELECT course AS courseware, SUBSTR(name, 5) AS action,
+       MAX(streak) AS longest_streak,
+       SUM(k) AS total_times
+FROM events WHERE name LIKE 'act:%' AND ts > strftime('%s','now') - 7*86400
+GROUP BY course, action ORDER BY longest_streak DESC LIMIT 20
 ```
 
 `longest_streak >= 50` 的动作就是你要找的"这个动作本身就很好玩"——考虑把它做成一个正式玩法。
@@ -139,14 +165,13 @@ GROUP BY courseware, action ORDER BY longest_streak DESC LIMIT 20
 **⑦ 触屏 vs 鼠标的活跃度差异（拖拽体验回归）**
 
 ```sql
-SELECT blob2 AS courseware, blob7 AS pointer, AVG(double7) AS avg_active_s
-FROM kidslab_events
-WHERE blob1 = 'leave' AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY courseware, pointer
+SELECT course AS courseware, pointer, AVG(active_s) AS avg_active_s
+FROM events WHERE name = 'leave' AND ts > strftime('%s','now') - 7*86400
+GROUP BY course, pointer
 ```
 
 ## 隐私边界（面向儿童，从严）
 
-- 设备 id 是浏览器本地生成的随机串，无法关联真实身份；不采 IP（Worker 只落国家码）、不采 UA、不采坐标、不录屏。
+- 设备 id 是浏览器本地生成的随机串，无法关联真实身份；接收端**不落 IP、不落 UA、不落坐标**，国家码只在反向代理显式给出 `cf-ipcountry` / `x-country-code` 时才记录（宝塔 nginx 默认不给，因此通常为空）。
 - 尊重 `DNT: 1` 与 Global Privacy Control；家长/学校可设 `localStorage.setItem('kidslab.track', 'off')` 一键退出。
-- 数据仅 3 个月留存，用于课件迭代，不用于画像。
+- 数据留在自己的服务器上，不流向任何第三方；仅用于课件迭代，不用于画像。留存时长由自己掌握，需要时直接清表或定期清理。

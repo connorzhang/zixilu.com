@@ -155,7 +155,8 @@ test.describe('organic builder lab', () => {
   });
 
   test('happy path: fullscreen 3D, methane angle, reagent matrix, one isomer', async ({ page }) => {
-    test.setTimeout(90000);
+    // CI / 自建构建机无 GPU，3D 场景走 SwiftShader 软渲染，90s 会在慢机器上误报超时。
+    test.setTimeout(process.env.CI ? 240000 : 90000);
     await expect(page.locator('.mobile-nav')).toHaveCount(0);
     await expect(page.locator('[data-prediction]')).toHaveCount(0);
     await expect(page.locator('#testBtn')).toHaveCount(0);
@@ -257,7 +258,7 @@ test.describe('organic builder lab', () => {
   });
 
   test('the isomer challenge separates ethanol from dimethyl ether by wiring alone', async ({ page }) => {
-    test.setTimeout(90000);
+    test.setTimeout(process.env.CI ? 240000 : 90000);
     await openConsole(page);
     await page.locator('[data-station="isomer"]').click();
     await expect(page.locator('#isomerFormula')).toHaveText('C₂H₆O');
@@ -288,7 +289,7 @@ test.describe('organic builder lab', () => {
   });
 
   test('completing every station marks the courseware finished', async ({ page }) => {
-    test.setTimeout(180000);
+    test.setTimeout(process.env.CI ? 360000 : 180000);
     for (const build of [buildMethane, buildEthene, buildEthanol, buildAceticAcid]) {
       await build(page);
       for (const reagent of REAGENTS) await dripReagent(page, reagent);

@@ -23,7 +23,9 @@ async function expectFitsViewport(page) {
 }
 
 test.describe('3D Huarong Dao', () => {
-  test.describe.configure({ mode: 'serial', timeout: 90000 });
+  // CI / 自建构建机无 GPU，three.js 走 SwiftShader 软渲染（实测约 6 帧/秒），
+  // 90s 会在慢机器上把本文件的用例误判为超时。
+  test.describe.configure({ mode: 'serial', timeout: process.env.CI ? 240000 : 90000 });
 
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -39,6 +41,10 @@ test.describe('3D Huarong Dao', () => {
   });
 
   test('recovers from an invalid direction, follows a hint, and undoes it', async ({ page }) => {
+    // 引导模式下开局约 1.3s 会自动选中第一个可动棋块，并把 coach 文案改成
+    // 「已选中：卒」。按键若与之抢先，就会在软渲染的低帧率下丢掉那段短暂的
+    // 「这边被挡住了」文本（帧率越低轮询越粗，必现）。先等自动提示落定。
+    await expect(page.locator('#coachTitle')).toContainText('已选中');
     await page.keyboard.press('ArrowUp');
     await expect(page.locator('#coachTitle')).toHaveText('这边被挡住了');
 

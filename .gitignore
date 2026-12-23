@@ -10,3 +10,8 @@ deploy/
 *.b64
 ssh_deploy.py
 deploy_zixilu.py
+server/analytics/target/
+server/analytics/dist/
+*.db
+*.db-wal
+*.db-shm

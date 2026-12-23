@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test';
 
-test.describe.configure({ timeout: 90000 });
+// CI / 自建构建机没有 GPU，three.js 走 SwiftShader 软件渲染（实测约 6 帧/秒）。
+// 圆轨判定要跑满一整圈（1440 个仿真步），有 GPU 时约 9 秒，软渲染下实测约 36 秒，
+// 因此这几个等待轨道判定的断言在 CI 下必须放宽，否则会在慢机器上误报失败。
+const KIND_TIMEOUT = process.env.CI ? 90000 : 25000;
+
+test.describe.configure({ timeout: process.env.CI ? 180000 : 90000 });
 
 async function ensurePanelOpen(page) {
   if (await page.locator('#panelHandle').getAttribute('aria-expanded') === 'true') return;
@@ -23,7 +28,7 @@ async function setAltitude(page, km) {
 
 async function launchAndWait(page, expectedKind) {
   await page.locator('#launchBtn').click();
-  await expect(page.locator('#kindVal')).toHaveText(expectedKind, { timeout: 25000 });
+  await expect(page.locator('#kindVal')).toHaveText(expectedKind, { timeout: KIND_TIMEOUT });
 }
 
 test.describe('circular orbit lab', () => {
@@ -97,7 +102,7 @@ test.describe('circular orbit lab', () => {
     await expect(page.locator('#feedback')).toContainText('还在飞');
     await expect(page.locator('#trialRows tr')).toHaveCount(0);
 
-    await expect(page.locator('#kindVal')).toHaveText('圆轨', { timeout: 25000 });
+    await expect(page.locator('#kindVal')).toHaveText('圆轨', { timeout: KIND_TIMEOUT });
     await page.locator('#recordBtn').click();
     await expect(page.locator('#trialRows tr')).toHaveCount(1);
   });

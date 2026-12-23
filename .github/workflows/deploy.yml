@@ -41,10 +41,9 @@ jobs:
         run: npm run test:e2e
 
       - name: Build deploy courseware
+        # 埋点 endpoint 的唯一真源是 package.json 的 kidslab.analyticsEndpoint（自建接收端 cl-api.rry.net），
+        # 不再读取仓库变量，避免旧值覆盖导致数据继续发往已弃用的第三方。
         run: npm run build
-        env:
-          # 发布产物可选注入 analytics；测试始终使用无网络依赖的构建
-          KIDSLAB_ANALYTICS_ENDPOINT: ${{ vars.KIDSLAB_ANALYTICS_ENDPOINT }}
 
       - name: Stage site
         run: |

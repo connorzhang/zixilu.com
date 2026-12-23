@@ -9,7 +9,10 @@ async function logTrial(page, specimenId) {
 }
 
 test.describe('density detective lab', () => {
-  test.describe.configure({ timeout: 60000 });
+  // CI / 自建构建机没有 GPU，场景走 SwiftShader 软件渲染并由 three.js
+  // setAnimationLoop 持续主循环，实测约 6 帧/秒，每次点击都要等元素稳定两帧。
+  // 这里一旦硬编码 60000，就会低于 config 在 CI 下的 180000，导致慢机器上误报超时。
+  test.describe.configure({ timeout: process.env.CI ? 240000 : 60000 });
 
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
@@ -35,7 +38,7 @@ test.describe('density detective lab', () => {
     await expect(page.locator('#graphPoints circle')).toHaveCount(3);
     await expect(page.locator('#conclusionStatus')).toContainText('铝');
     await expect.poll(() => page.evaluate(() =>
-      JSON.parse(localStorage.getItem('kidslab.progress.density-detective-lab') || 'null')?.status), { timeout: 8000 }).toBe('completed');
+      JSON.parse(localStorage.getItem('kidslab.progress.density-detective-lab') || 'null')?.status), { timeout: process.env.CI ? 30000 : 8000 }).toBe('completed');
   });
 
   test('rejects dunking before weighing and lets the student recover in place', async ({ page }) => {
@@ -101,7 +104,7 @@ test.describe('density detective lab', () => {
     await page.reload();
 
     await page.locator('#weighBtn').click();
-    await expect.poll(() => page.evaluate(() => window.__densityToneStarts), { timeout: 8000 }).toBeGreaterThan(0);
+    await expect.poll(() => page.evaluate(() => window.__densityToneStarts), { timeout: process.env.CI ? 30000 : 8000 }).toBeGreaterThan(0);
     const startsBeforeMute = await page.evaluate(() => window.__densityToneStarts);
     await page.locator('#soundBtn').click();
     await expect(page.locator('#soundBtn')).toHaveAttribute('aria-pressed', 'true');

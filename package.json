@@ -1,11 +1,11 @@
 {
   "name": "kidslab",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "KidsLab — K12 互动课件学习平台 / Interactive courseware platform for K12 students",
   "type": "module",
   "kidslab": {
-    "analyticsEndpoint": ""
+    "analyticsEndpoint": "https://cl-api.rry.net"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

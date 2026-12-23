@@ -16,13 +16,15 @@ test.describe('ice maker lab', () => {
   });
 
   test('fills, freezes, harvests, and shows heat moved into the room', async ({ page }) => {
-    test.setTimeout(45000);
+    // CI / 自建构建机无 GPU，3D 场景走 SwiftShader 软渲染（实测约 6 帧/秒），
+    // 45s 会在慢机器上把本用例误判为超时。
+    test.setTimeout(process.env.CI ? 180000 : 45000);
     await page.locator('[data-speed="3"]').click();
     await page.locator('#fillBtn').click();
     await expect(page.locator('#feedback')).toContainText('灌满');
     await page.locator('#powerBtn').click();
     await expect(page.locator('#powerBtn')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#harvestBtn')).toBeEnabled({ timeout: 25000 });
+    await expect(page.locator('#harvestBtn')).toBeEnabled({ timeout: process.env.CI ? 120000 : 25000 });
     await expect(page.locator('#iceReading')).toContainText('100%');
     await page.locator('#harvestBtn').click();
     await expect(page.locator('#cubeReading')).toHaveText('6');
@@ -79,7 +81,7 @@ test.describe('ice maker lab', () => {
   });
 
   test('keeps the 3D canvas fitted after shrinking the viewport and does not bounce back', async ({ page }) => {
-    test.setTimeout(45000);
+    test.setTimeout(process.env.CI ? 180000 : 45000);
     const measure = () => page.evaluate(() => {
       const scene = document.querySelector('#scene');
       const rect = scene.getBoundingClientRect();
@@ -135,7 +137,7 @@ test.describe('ice maker lab', () => {
     await scene.evaluate((el) => {
       el.dispatchEvent(new WheelEvent('wheel', { deltaY: 80, bubbles: true, cancelable: true }));
     });
-    await expect.poll(async () => Number(await scene.getAttribute('data-orbit-radius')), { timeout: 2000 })
+    await expect.poll(async () => Number(await scene.getAttribute('data-orbit-radius')), { timeout: process.env.CI ? 30000 : 2000 })
       .toBeGreaterThan(before + 0.15);
 
     const zoomed = Number(await scene.getAttribute('data-orbit-radius'));

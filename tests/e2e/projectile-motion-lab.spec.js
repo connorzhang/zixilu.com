@@ -7,7 +7,11 @@ async function ensurePanelOpen(page) {
 }
 
 test.describe('projectile motion lab', () => {
-  test.describe.configure({ timeout: 90000 });
+  // CI / 自建构建机无 GPU，3D 场景走 SwiftShader 软渲染（实测约 6 帧/秒），
+  // 抛物线的每帧步长被 dt 上限钳住，落地耗时被拉长数倍，90s 的用例预算不够。
+  test.describe.configure({ timeout: process.env.CI ? 240000 : 90000 });
+  // 同因：8s 在低帧率下等不到「落地」。
+  const LAND_TIMEOUT = process.env.CI ? 30000 : 8000;
 
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => {
@@ -30,7 +34,7 @@ test.describe('projectile motion lab', () => {
     await expect(page.locator('#angleVal')).toHaveText('0°');
 
     await page.locator('#compareBtn').click();
-    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: 8000 });
+    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: LAND_TIMEOUT });
     await expect(page.locator('#feedback')).toContainText('同一时刻落地');
 
     await page.locator('#recordBtn').click();
@@ -46,7 +50,7 @@ test.describe('projectile motion lab', () => {
     await expect(page.locator('#speedVal')).toHaveText('8.0 m/s');
 
     await page.locator('#launchBtn').click();
-    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: 8000 });
+    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: LAND_TIMEOUT });
     await expect(page.locator('#feedback')).toContainText('铁环');
     await page.locator('#recordBtn').click();
     await expect(page.locator('#completeCard')).toBeVisible();
@@ -66,7 +70,7 @@ test.describe('projectile motion lab', () => {
     await expect(page.locator('#feedback')).toContainText('还在飞');
     await expect(page.locator('#trialRows tr')).toHaveCount(0);
 
-    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: 8000 });
+    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: LAND_TIMEOUT });
     await page.locator('#recordBtn').click();
     await expect(page.locator('#trialRows tr')).toHaveCount(1);
   });
@@ -79,7 +83,7 @@ test.describe('projectile motion lab', () => {
     });
 
     await page.locator('#compareBtn').click();
-    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: 8000 });
+    await expect(page.locator('#statusVal')).toHaveText('落地', { timeout: LAND_TIMEOUT });
     await page.locator('#recordBtn').click();
     await expect(page.locator('#trialRows tr')).toHaveCount(1);
     await page.reload();

@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test.setTimeout(45000);
+// CI / 自建构建机无 GPU，three.js 走 SwiftShader 软渲染（实测约 6 帧/秒），
+// 45s 会在慢机器上把本文件的用例误判为超时，因此 CI 下放宽到与 config 一致。
+test.setTimeout(process.env.CI ? 180000 : 45000);
 
 async function slide(page, id, value) {
   await page.locator(`#${id}`).fill(String(value));

@@ -4,6 +4,11 @@ import { test, expect } from '@playwright/test';
 const manifest = JSON.parse(
   readFileSync(new URL('../../courseware/index.json', import.meta.url), 'utf8'),
 );
+// 埋点是尽力而为语义（AGENTS.md：离线时自然丢弃，无离线队列）。上报被浏览器中断
+// （如 reload 期间 beacon 被 net::ERR_ABORTED）不算页面健康问题，这里按端点放行。
+const analyticsEndpoint = JSON.parse(
+  readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
+).kidslab.analyticsEndpoint;
 
 // 依赖 three.js/WebGL 的重课件，CI 软件渲染下需要更长超时
 const HEAVY_WEBGL_COURSES = new Set([
@@ -21,6 +26,7 @@ const HEAVY_WEBGL_COURSES = new Set([
   'function-grapher',
   'llm-next-word-lab',
   'cpu-lab',
+  'neural-net-lab',
 ]);
 
 async function storedValue(page, key) {
@@ -39,6 +45,7 @@ function observeFailures(page) {
   });
   page.on('pageerror', (error) => failures.push(`page: ${error.message}`));
   page.on('requestfailed', (request) => {
+    if (analyticsEndpoint && request.url().startsWith(analyticsEndpoint)) return;
     failures.push(`request: ${request.url()} (${request.failure()?.errorText || 'failed'})`);
   });
   page.on('response', (response) => {
@@ -328,6 +335,9 @@ test.describe('high-risk knowledge models', () => {
   });
 
   test('pH lab exposes approximation limits and bleach safety', async ({ page }) => {
+    // 无 GPU 的 runner 用 SwiftShader 软渲，1280×800 下点击样品要等十余秒才落地，
+    // 默认 60s 预算不够；与下方重 WebGL 课件加载用例同样放宽 ×3。
+    test.slow();
     await page.addInitScript(() => localStorage.setItem('kidslab.lang', 'zh'));
     await page.goto('/courseware/ph-lab/');
 
@@ -606,10 +616,11 @@ test.describe('courseware manifest', () => {
   });
 
   test('analytics extends the platform SDK', async ({ page }) => {
-    await page.goto(`/${manifest.courses[0].path}`);
-    const result = await page.evaluate(async () => {
-      const preferences = window.cool.preferences;
+    // endpoint 已配置，构建时 track.js 已内联进课件页。先拦截 sendBeacon 再加载，
+    // 捕获页面自身进入课件时发出的 enter 上报。
+    await page.addInitScript(() => {
       const beacons = [];
+      window.__beacons = beacons;
       Object.defineProperty(navigator, 'sendBeacon', {
         configurable: true,
         value: (url) => {
@@ -617,24 +628,28 @@ test.describe('courseware manifest', () => {
           return true;
         },
       });
-      const tracker = await fetch('/scripts/track.js').then((response) => response.text());
-      const script = document.createElement('script');
-      script.textContent = tracker
-        .replaceAll('__ANALYTICS_ENDPOINT__', '/sdk-analytics')
-        .replaceAll('__COURSE_ID__', 'sdk-test');
-      document.head.appendChild(script);
-      const duplicate = document.createElement('script');
-      duplicate.textContent = script.textContent;
-      document.head.appendChild(duplicate);
+    });
+    await page.goto(`/${manifest.courses[0].path}`);
+
+    const result = await page.evaluate(async () => {
+      const preferences = window.cool.preferences;
+      const before = window.__beacons.length;
       window.cool.stage('ready');
       window.cool.track('tap');
+      // 重复注入同一 tracker：应被 __analyticsReady 守卫拦住，不重复上报、不替换 preferences
+      const tracker = await fetch('/scripts/track.js').then((response) => response.text());
+      const duplicate = document.createElement('script');
+      duplicate.textContent = tracker
+        .replaceAll('__ANALYTICS_ENDPOINT__', 'https://duplicate.invalid')
+        .replaceAll('__COURSE_ID__', 'sdk-test');
+      document.head.appendChild(duplicate);
       return {
         samePreferences: window.cool.preferences === preferences,
         track: typeof window.cool.track,
         stage: typeof window.cool.stage,
         progressStatus: window.cool.progress.get().status,
-        beacon: beacons[0],
-        beaconCount: beacons.length,
+        beacons: window.__beacons.slice(),
+        duplicateBeacons: window.__beacons.length - before,
       };
     });
 
@@ -643,8 +658,8 @@ test.describe('courseware manifest', () => {
       track: 'function',
       stage: 'function',
       progressStatus: 'played',
-      beacon: '/sdk-analytics',
-      beaconCount: 1,
+      beacons: [analyticsEndpoint],
+      duplicateBeacons: 0,
     });
   });
 

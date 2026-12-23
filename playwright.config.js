@@ -18,8 +18,14 @@ export default defineConfig({
         ['html', { open: 'never', outputFolder: 'playwright-report' }],
       ]
     : 'list',
-  // CI runner 无 GPU，WebGL 课件（three.js）软件渲染更慢，放宽超时
-  timeout: process.env.CI ? 60000 : 30000,
+  // CI runner 无 GPU，WebGL 课件（three.js）软件渲染更慢，放宽超时。
+  // 自建构建机（Docker + SwiftShader，/dev/dri 无法硬件加速）比 GitHub runner 更慢：
+  // 单帧软渲染可达数百毫秒，一次点击/一次断言可能被主线程阻塞数十秒。
+  timeout: process.env.CI ? 180000 : 30000,
+  expect: {
+    // 断言轮询同样要覆盖一次被渲染阻塞的窗口，否则会在页面恢复响应前就判定失败
+    timeout: process.env.CI ? 20000 : 5000,
+  },
   use: {
     baseURL: e2eBaseURL,
     screenshot: 'only-on-failure',

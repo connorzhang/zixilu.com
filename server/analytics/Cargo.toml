@@ -1,0 +1,19 @@
+[package]
+name = "kidslab-analytics"
+version = "1.4.0"
+edition = "2021"
+description = "KidsLab 埋点接收与统计服务（自建，替代 Cloudflare Worker + Analytics Engine）"
+license = "MIT"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = true
