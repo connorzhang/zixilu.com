@@ -7,16 +7,20 @@
  *
  * 数据源：自建 Rust 接收端（server/analytics），默认 https://cl-api.rry.net，
  * 可用 env KIDSLAB_ANALYTICS_URL 覆盖（如本机调试 http://127.0.0.1:20880）。
+ * `/api/report` 需要鉴权：设置 env KIDSLAB_ANALYTICS_TOKEN（对应服务端 KIDSLAB_API_TOKEN）
+ * 走 `Authorization: Bearer`；未设置时按匿名请求，服务端会返回 401。
  * 事件字典与列映射见 docs/analytics.md。
  */
 
 const BASE = (process.env.KIDSLAB_ANALYTICS_URL || 'https://cl-api.rry.net').replace(/\/+$/, '');
+const TOKEN = (process.env.KIDSLAB_ANALYTICS_TOKEN || '').trim();
 const DAYS = Math.max(1, parseInt(process.argv[2], 10) || 7);
 
 async function fetchReport(days) {
+  const init = TOKEN ? { headers: { authorization: `Bearer ${TOKEN}` } } : undefined;
   let res;
   try {
-    res = await fetch(`${BASE}/api/report?days=${days}`);
+    res = await fetch(`${BASE}/api/report?days=${days}`, init);
   } catch (err) {
     console.error(`✗ 无法连接埋点服务 ${BASE}：${err.message}`);
     process.exit(1);
