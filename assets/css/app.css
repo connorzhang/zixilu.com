@@ -27,7 +27,7 @@
   --c-science: #f8961e;
   --c-logic: #ffd166;
 
-  --radius-lg: 22px;
+  --radius-lg: 26px;
   --radius-md: 14px;
   --radius-sm: 10px;
   --sidebar-w: 264px;
@@ -66,6 +66,8 @@
   --search-bg: #fffdf7;
   --kbd-bg: #f0e8d8;
   --cover-emoji-bg: rgba(255, 255, 255, 0.34);
+  /* 卡片暖底：上半张染一层奶油暖色，往下回到卡片白 */
+  --card-grad: linear-gradient(180deg, color-mix(in srgb, var(--warm-cream) 68%, var(--card)), var(--card) 48%);
 }
 
 :root[data-theme="dark"] {
@@ -86,6 +88,7 @@
   --search-bg: #221d40;
   --kbd-bg: #191537;
   --cover-emoji-bg: rgba(10, 8, 24, 0.26);
+  --card-grad: linear-gradient(180deg, color-mix(in srgb, var(--warm-1) 14%, var(--card)), var(--card) 48%);
 }
 
 /* ---------- base ---------- */
@@ -539,15 +542,28 @@ button { font-family: inherit; color: inherit; }
 :root[data-theme="dark"] .ico-moon { display: block; }
 :root[data-theme="dark"] .ico-sun { display: none; }
 
-/* hero */
-.hero { padding: 22px 6px 4px; }
+/* hero —— 暖色沉浸头图：奶油暖底 + 学科彩光，第一眼就想玩 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin: 4px 0 10px;
+  padding: 30px 28px 26px;
+  border: 2.5px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 150% at 90% -30%, color-mix(in srgb, var(--warm-3) 78%, transparent), transparent 62%),
+    radial-gradient(85% 130% at 4% 128%, color-mix(in srgb, var(--warm-2) 36%, transparent), transparent 64%),
+    linear-gradient(132deg, color-mix(in srgb, var(--warm-1) 30%, var(--card)) 0%, color-mix(in srgb, var(--warm-3) 24%, var(--card)) 100%);
+  box-shadow: 7px 8px 0 var(--shadow);
+}
 .hero__title {
+  position: relative;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(25px, 3.4vw, 38px);
+  font-size: clamp(30px, 4.2vw, 50px);
   letter-spacing: 0.3px;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 .hero__wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; transform-origin: 72% 78%; }
 @keyframes wave {
@@ -555,7 +571,7 @@ button { font-family: inherit; color: inherit; }
   10% { transform: rotate(16deg); } 20% { transform: rotate(-7deg); }
   30% { transform: rotate(14deg); } 42% { transform: rotate(-4deg); }
 }
-.hero__sub { margin: 7px 0 0 2px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.hero__sub { position: relative; margin: 10px 0 0; max-width: 44ch; font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--ink-soft); }
 .hero__sub b { color: var(--accent-deep, var(--accent)); }
 
 /* 分类卷轴 category rail —— 首屏横向滑动选学科，字大、好点、颜色随学科 */
@@ -622,9 +638,9 @@ button { font-family: inherit; color: inherit; }
 /* ============ GRID / CARDS ============ */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
-  padding: 16px 2px 10px;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 28px;
+  padding: 20px 2px 12px;
 }
 
 .card {
@@ -633,11 +649,11 @@ button { font-family: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  background: var(--card);
+  background: var(--card-grad);
   border: 2.5px solid var(--line-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 5px 6px 0 var(--shadow);
+  box-shadow: 6px 7px 0 var(--shadow);
   transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
   animation: pop-in 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
   animation-delay: calc(var(--i, 0) * 55ms);
@@ -647,36 +663,37 @@ button { font-family: inherit; color: inherit; }
   to { opacity: 1; transform: none; }
 }
 .card:hover {
-  transform: translate(-2px, -5px) rotate(-0.5deg);
-  box-shadow: 9px 11px 0 var(--shadow);
+  transform: translate(-2px, -7px) rotate(-0.6deg);
+  box-shadow: 12px 14px 0 var(--shadow);
 }
-.card:active { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--shadow); }
+.card:active { transform: translate(1px, 1px); box-shadow: 4px 4px 0 var(--shadow); }
 
 .card__cover {
   position: relative;
-  height: 168px;
+  height: 232px;
   display: grid;
   place-items: center;
   background:
-    radial-gradient(circle at 18px 18px, rgba(255, 255, 255, 0.28) 2.5px, transparent 3px),
-    linear-gradient(135deg, color-mix(in srgb, var(--cat-c) 88%, #fff) 0%, var(--cat-c) 55%, color-mix(in srgb, var(--cat-c) 72%, #1a1430) 100%);
-  background-size: 34px 34px, 100% 100%;
+    radial-gradient(circle at 18px 18px, rgba(255, 255, 255, 0.30) 2.5px, transparent 3px),
+    radial-gradient(120% 120% at 82% -12%, color-mix(in srgb, var(--warm-3) 46%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--cat-c) 90%, #fff) 0%, var(--cat-c) 52%, color-mix(in srgb, var(--cat-c) 62%, #1a1430) 100%);
+  background-size: 34px 34px, 100% 100%, 100% 100%;
   border-bottom: 2.5px solid var(--line-strong);
 }
 .card__emoji {
   display: grid;
   place-items: center;
-  width: 94px;
-  height: 94px;
-  font-size: 54px;
+  width: 122px;
+  height: 122px;
+  font-size: 70px;
   background: var(--cover-emoji-bg);
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  border-radius: 26px;
+  border: 2.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 34px;
   backdrop-filter: blur(3px);
-  box-shadow: 0 8px 22px rgba(10, 6, 30, 0.25);
+  box-shadow: 0 10px 26px rgba(10, 6, 30, 0.28);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.card:hover .card__emoji { transform: scale(1.12) rotate(6deg); }
+.card:hover .card__emoji { transform: scale(1.14) rotate(7deg); }
 
 .card__pin {
   position: absolute;
@@ -723,50 +740,49 @@ button { font-family: inherit; color: inherit; }
   box-shadow: 2px 2px 0 var(--shadow);
 }
 
-.card__body { padding: 15px 17px 6px; }
+.card__body { padding: 18px 20px 8px; }
 .card__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 20.5px;
+  font-size: 23px;
   font-weight: 800;
   letter-spacing: 0.2px;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 .card__desc {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.62;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--ink-soft);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.9em;
 }
 
 .card__meta {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 16px 15px;
+  gap: 7px;
+  padding: 12px 18px 16px;
   margin-top: auto;
 }
 .chip {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 800;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 99px;
   border: 1.8px solid var(--line-strong);
 }
 .chip--cat { background: var(--cat-c); color: #fff; box-shadow: 1.5px 1.5px 0 var(--shadow); }
 :root[data-theme="light"] .chip--logic-fix { color: #4a3200; }
-.card__levels { display: flex; gap: 4px; margin-left: auto; }
+.card__levels { display: flex; gap: 5px; margin-left: auto; }
 .lv {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  font-size: 10.5px;
+  width: 24px;
+  height: 24px;
+  font-size: 11.5px;
   font-weight: 800;
   border-radius: 8px;
   color: var(--ink-soft);
@@ -845,8 +861,8 @@ button { font-family: inherit; color: inherit; }
   .search kbd { display: none; }
   .grade-filter { align-items: flex-start; margin-top: 3px; padding: 8px; }
   .grade-filter__label { padding-top: 8px; }
-  .grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
-  .hero { padding-top: 16px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+  .hero { padding: 24px 22px 22px; }
 }
 @media (max-width: 480px) {
   .grade-filter { flex-direction: column; gap: 7px; }
@@ -854,10 +870,13 @@ button { font-family: inherit; color: inherit; }
   .grade-list { width: 100%; }
   .grade-list button { flex: 1 1 calc(50% - 6px); }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .card__cover { height: 104px; }
-  .card__emoji { width: 60px; height: 60px; font-size: 34px; }
+  .card__cover { height: 132px; }
+  .card__emoji { width: 76px; height: 76px; font-size: 44px; border-radius: 24px; }
   .card__desc { display: none; }
-  .card__title { font-size: 15.5px; }
+  .card__body { padding: 13px 14px 6px; }
+  .card__title { font-size: 16px; }
+  .card__meta { padding: 10px 13px 13px; }
+  .hero { padding: 22px 18px 20px; }
   .main { padding: 12px 12px 22px; }
 }
 
