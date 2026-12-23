@@ -12,7 +12,7 @@
    └── scripts/track.js 构建时内联注入（scripts/build.mjs）
 ```
 
-- **埋点脚本** `scripts/track.js`：约 2KB，构建时压缩内联进每个课件的 `index.html`。endpoint 优先取 env `KIDSLAB_ANALYTICS_ENDPOINT`，否则取 `package.json` 的 `kidslab.analyticsEndpoint`，**均未配置则完全不注入**，构建产物与从前一致。
+- **埋点脚本** `scripts/track.js`：约 2KB，构建时压缩内联进每个课件的 `index.html`。endpoint 优先取 env `KIDSLAB_ANALYTICS_ENDPOINT`，否则取 `package.json` 的 `kidslab.analyticsEndpoint`，**均未配置则完全不注入**，构建产物与从前一致。**本地预览地址**（`localhost` / `127.0.0.1` / `::1` / 局域网私有网段）与 DNT / GPC / `kidslab.track='off'` 一样整体空转：远端构建紧接着要跑 Playwright e2e（`127.0.0.1:4173`），这道守卫保证测试流量绝不写进生产库。
 - **接收端** `server/analytics/`：自建 Rust 服务（axum + rusqlite），无第三方依赖。请求体协议、状态码、体量上限与字段截断规则都刻意与旧 Cloudflare Worker 对齐，前端无需改动。部署与运维见下方「运维」。
 - **数据看板**：接收端内嵌只读看板页，浏览器打开 `https://cl-api.rry.net/` 登录后即见（账号来自 `users` 表，见下方「数据看板与账号」）。不引入第三方 BI。
 
@@ -42,7 +42,7 @@ window.cool?.track('score', {value: 3}); // 可带数值；{stage: 'x'} 可覆�
 
 主站首页页脚显示站点累计 PV / UV，**由自建接收端提供**（不依赖任何第三方计数）：
 
-- 脚本 `scripts/visits.js`：构建时经 `scripts/build.mjs` 压缩内联注入主站 `index.html`（与埋点同一 endpoint）。
+- 脚本 `scripts/visits.js`：构建时经 `scripts/build.mjs` 压缩内联注入主站 `index.html`（与埋点同一 endpoint）；本地预览/私有网段地址同样不上报。
 - `POST /api/visit`：body `{"isNewUv":bool}`，PV 恒 +1，`isNewUv` 为真时 UV +1，返回 `{site_pv,site_uv}` 写回页脚 `#visit-pv` / `#visit-uv`。是否新访客由浏览器 `localStorage: zixilu.visits` 判定。
 - `GET /api/visits`：只读返回 `{site_pv,site_uv}`，计数失败时前端退化为只读展示（不重复计数）。
 - 计数落在 `visit_counts` 单行表；`init_db` 仅在首次建表时写入种子 `site_pv=1419 / site_uv=1270`（承接迁移前第三方现值，之后的访问在此之上累加）。

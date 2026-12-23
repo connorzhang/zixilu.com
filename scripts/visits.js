@@ -1,8 +1,15 @@
 /* 自习路站点访问计数：向自建接收端 POST 记一次访问并写回页脚 PV/UV。
- * 构建时由 scripts/build.mjs 注入主站 index.html（详见 docs/analytics.md）。 */
+ * 构建时由 scripts/build.mjs 注入主站 index.html（详见 docs/analytics.md）。
+ * 本地预览地址（localhost / 127.0.0.1 / ::1 / 局域网私有网段）不上报，
+ * 避免 npm run preview 与 Playwright e2e 污染生产计数。 */
 (() => {
   const ENDPOINT = '__VISITS_ENDPOINT__';
   const KEY = 'zixilu.visits';
+
+  const LOCAL = /^(localhost|127(\.\d+){3}|\[?::1\]?|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/i;
+  try {
+    if (LOCAL.test(location.hostname)) return;
+  } catch { /* 忽略 */ }
 
   let isNewUv = true;
   try {

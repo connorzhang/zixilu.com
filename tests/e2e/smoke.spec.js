@@ -615,9 +615,8 @@ test.describe('courseware manifest', () => {
     });
   });
 
-  test('analytics extends the platform SDK', async ({ page }) => {
-    // endpoint 已配置，构建时 track.js 已内联进课件页。先拦截 sendBeacon 再加载，
-    // 捕获页面自身进入课件时发出的 enter 上报。
+  test('analytics extends the platform SDK without polluting production from local hosts', async ({ page }) => {
+    // endpoint 已配置，构建时 track.js 已内联进课件页。先拦截 sendBeacon 再加载。
     await page.addInitScript(() => {
       const beacons = [];
       window.__beacons = beacons;
@@ -631,7 +630,7 @@ test.describe('courseware manifest', () => {
     });
     await page.goto(`/${manifest.courses[0].path}`);
 
-    const result = await page.evaluate(async () => {
+    const result = await page.evaluate(async (endpoint) => {
       const preferences = window.cool.preferences;
       const before = window.__beacons.length;
       window.cool.stage('ready');
@@ -643,23 +642,30 @@ test.describe('courseware manifest', () => {
         .replaceAll('__ANALYTICS_ENDPOINT__', 'https://duplicate.invalid')
         .replaceAll('__COURSE_ID__', 'sdk-test');
       document.head.appendChild(duplicate);
+      // 内联进页面的脚本应带着构建配置的 endpoint（注入本身没坏）
+      const inlined = [...document.querySelectorAll('script')]
+        .map((script) => script.textContent)
+        .join('\n');
       return {
         samePreferences: window.cool.preferences === preferences,
         track: typeof window.cool.track,
         stage: typeof window.cool.stage,
         progressStatus: window.cool.progress.get().status,
+        // e2e 跑在 127.0.0.1，命中 track.js 的本地守卫 → 整体空转，一条都不上报
         beacons: window.__beacons.slice(),
         duplicateBeacons: window.__beacons.length - before,
+        endpointInlined: endpoint ? inlined.includes(endpoint) : true,
       };
-    });
+    }, analyticsEndpoint);
 
     expect(result).toEqual({
       samePreferences: true,
       track: 'function',
       stage: 'function',
       progressStatus: 'played',
-      beacons: [analyticsEndpoint],
+      beacons: [],
       duplicateBeacons: 0,
+      endpointInlined: true,
     });
   });
 

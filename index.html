@@ -192,5 +192,7 @@
 
   <script src="assets/js/app.js?v=cdc1d417"></script>
   <script src="assets/js/starmap.js?v=2077e845"></script>
+<script data-zixilu-visits>(()=>{const i="https://cl-api.rry.net",o="zixilu.visits",u=/^(localhost|127(\.\d+){3}|\[?::1\]?|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/i;try{if(u.test(location.hostname))return}catch{}let s=!0;try{localStorage.getItem(o)?s=!1:localStorage.setItem(o,"1")}catch{}const c=t=>{if(!t)return;const n=document.getElementById("visit-pv"),e=document.getElementById("visit-uv");n&&t.site_pv!=null&&(n.textContent=String(t.site_pv)),e&&t.site_uv!=null&&(e.textContent=String(t.site_uv))},r=(t,n)=>fetch(t,n).then(e=>e.ok?e.json():Promise.reject(new Error(String(e.status)))),l=()=>{r(`${i}/api/visit`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({isNewUv:s}),keepalive:!0}).then(c).catch(()=>{r(`${i}/api/visits`).then(c).catch(()=>{})})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",l,{once:!0}):l()})();
+</script>
 </body>
 </html>

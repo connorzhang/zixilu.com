@@ -15,6 +15,8 @@
  *   window.cool?.track('score', {value: 3})  // 可附带数值
  *
  * 隐私守卫：尊重 DNT / GPC / localStorage kidslab.track === 'off'，命中任一则整体空转。
+ * 另：在本地预览地址（localhost / 127.0.0.1 / ::1 / 局域网私有网段）下同样整体空转，
+ * 避免 `npm run preview`、Playwright e2e（跑在 127.0.0.1）把测试流量写进生产埋点库。
  * 设备 id 是本地生成的随机串，与真实身份无关；上报仅含事件名/计数/时长。
  *
  * 占位符 ANALYTICS_ENDPOINT / COURSE_ID（双下划线包裹）由 build.mjs 替换；未配置 endpoint 时不注入。
@@ -28,11 +30,17 @@
   const persistStage = typeof cool.stage === 'function' ? cool.stage.bind(cool) : () => {};
 
   let optOut = false;
+  let localHost = false;
   try {
     optOut = navigator.doNotTrack === '1' || !!navigator.globalPrivacyControl ||
       localStorage.getItem('kidslab.track') === 'off';
   } catch { /* 忽略 */ }
-  if (!ENDPOINT || ENDPOINT.charAt(0) === '_' || optOut) {
+  try {
+    // 本地 / 私有网段：预览与 e2e 的地址，绝不写生产
+    localHost = /^(localhost|127(\.\d+){3}|\[?::1\]?|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/i
+      .test(location.hostname);
+  } catch { /* 忽略 */ }
+  if (!ENDPOINT || ENDPOINT.charAt(0) === '_' || optOut || localHost) {
     if (typeof cool.track !== 'function') cool.track = () => {};
     if (typeof cool.stage !== 'function') cool.stage = () => {};
     w.cool = cool;
