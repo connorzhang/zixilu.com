@@ -359,6 +359,10 @@ async function bustAssets(visits = '') {
     html = html.replaceAll(new RegExp(`${asset.replaceAll('/', '\\/')}(\\?v=[0-9a-f]+)?`, 'g'), () => `${asset}?v=${v}`);
     if (!html.includes(`${asset}?v=${v}`)) fail(`index.html 未找到对 ${asset} 的引用，cache-busting 失效`);
   }
+  /* 把 package.json 版本写入 <html data-app-version>，供家长中心「版本」显示 */
+  const { version } = JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8'));
+  html = html.replace(/data-app-version="[^"]*"/, `data-app-version="${version}"`);
+
   html = injectVisits(html, visits);
   if (html !== before) await writeFile(page, html);
   ok('index.html 资源引用已注入内容指纹（cache-busting）');

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light" data-accent="candy">
+<html lang="zh-CN" data-theme="light" data-accent="candy" data-app-version="1.3.0">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="自习路 ZiXiLu — 紫犀鹿陪你 探索知识的每一步 / Every step of exploring knowledge" />
+  <meta name="description" content="自习路 — 紫犀鹿陪你 探索知识的每一步 / Every step of exploring knowledge" />
   <meta name="color-scheme" content="light dark" />
-  <title>自习路 ZiXiLu · 紫犀鹿陪你探索知识的每一步</title>
+  <title>自习路 · 紫犀鹿陪你探索知识的每一步</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#2b2440" />
@@ -14,7 +14,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/app.css?v=9c57d368" />
+  <link rel="stylesheet" href="assets/css/app.css?v=e19dd1b1" />
 </head>
 <body>
   <div class="app" id="app">
@@ -22,7 +22,7 @@
     <!-- ======= 侧栏 Sidebar ======= -->
     <aside class="sidebar" id="sidebar" aria-label="导航">
       <div class="sidebar__head">
-        <a class="brand" href="./" aria-label="ZiXiLu 首页"> 
+        <a class="brand" href="./" aria-label="自习路 首页"> 
           <img class="brand__mark" src="assets/logo.svg" alt="" width="42" height="42" />
           <span class="brand__text">
             <b data-i18n="siteName">自习路</b>
@@ -55,7 +55,11 @@
         <button class="progress-clear" id="clearProgressBtn" type="button" data-i18n="clearProgress" hidden>
           清除本机进度
         </button>
-        <p class="sidebar__ver">ZiXiLu <span id="courseTotal"></span></p>
+        <button class="parent-entry" id="parentBtn" type="button">
+          <span class="parent-entry__ico" aria-hidden="true">🧸</span>
+          <span class="parent-entry__txt" data-i18n="parentCenter">家长中心</span>
+        </button>
+        <p class="sidebar__ver">自习路 <span id="courseTotal"></span></p>
       </div>
     </aside>
 
@@ -91,6 +95,11 @@
         </button>
 
         <div class="topbar__actions">
+          <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-pressed="true"
+                  aria-label="声音开关" title="声音开关">
+            <span class="sound-btn__on" aria-hidden="true">🔊</span>
+            <span class="sound-btn__off" aria-hidden="true">🔇</span>
+          </button>
           <button class="icon-btn" id="themeBtn" type="button" data-i18n-title="tipTheme" title="切换深浅主题">
             <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
                  stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -116,6 +125,8 @@
         <p class="hero__sub"><span id="crumb"></span> · <span id="countText"></span></p>
       </section>
 
+      <nav class="cat-rail" id="catRail" aria-label="分类卷轴"></nav>
+
       <section class="grid" id="grid" aria-live="polite"></section>
 
       <section class="empty" id="emptyBox" hidden>
@@ -136,6 +147,35 @@
       </footer>
     </main>
   </div>
+
+  <!-- ======= 紫犀鹿引导员 Mascot guide ======= -->
+  <div class="mascot" id="mascot">
+    <p class="mascot__bubble" id="mascotBubble" hidden></p>
+    <button class="mascot__btn" id="mascotBtn" type="button" aria-label="和紫犀鹿说句话"
+            data-i18n-aria="mascotAria">
+      <img src="assets/logo.svg" alt="" width="60" height="60" />
+    </button>
+  </div>
+
+  <!-- ======= 家长中心（算术题童锁） Parent centre ======= -->
+  <section class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate__card">
+      <button class="gate__close" id="gateClose" type="button" aria-label="关闭家长中心">✕</button>
+      <div class="gate__lock" id="gateLock">
+        <div class="gate__emoji" aria-hidden="true">🔒</div>
+        <h2 class="gate__title" id="gateTitle" data-i18n="parentCenter">家长中心</h2>
+        <p class="gate__sub" data-i18n="gateSub">这道小题只有大人答得出，答对就进去～</p>
+        <p class="gate__q"><b id="gateQuestion">7 × 8 = ?</b></p>
+        <form class="gate__form" id="gateForm">
+          <input class="gate__input" id="gateInput" type="text" inputmode="numeric" autocomplete="off"
+                 data-i18n-aria="gateAnswerPh" data-i18n-placeholder="gateAnswerPh" />
+          <button class="gate__ok" type="submit" data-i18n="gateEnter">进入</button>
+        </form>
+        <p class="gate__hint" id="gateHint" aria-live="polite"></p>
+      </div>
+      <div class="gate__panel" id="gatePanel" hidden></div>
+    </div>
+  </section>
 
   <!-- ======= 星图模式 Star Map ======= -->
   <section class="starmap" id="starmap" hidden role="dialog" aria-modal="true" aria-label="知识星图 Knowledge Star Map">
@@ -190,8 +230,10 @@
     <div class="starmap__status" aria-live="polite"></div>
   </section>
 
-  <script src="assets/js/app.js?v=cdc1d417"></script>
+  <script src="assets/js/app.js?v=56a8128d"></script>
   <script src="assets/js/starmap.js?v=2077e845"></script>
+<script data-zixilu-visits>(()=>{const i="https://cl-api.rry.net",o="zixilu.visits",u=/^(localhost|127(\.\d+){3}|\[?::1\]?|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/i;try{if(u.test(location.hostname))return}catch{}let s=!0;try{localStorage.getItem(o)?s=!1:localStorage.setItem(o,"1")}catch{}const c=t=>{if(!t)return;const n=document.getElementById("visit-pv"),e=document.getElementById("visit-uv");n&&t.site_pv!=null&&(n.textContent=String(t.site_pv)),e&&t.site_uv!=null&&(e.textContent=String(t.site_uv))},r=(t,n)=>fetch(t,n).then(e=>e.ok?e.json():Promise.reject(new Error(String(e.status)))),l=()=>{r(`${i}/api/visit`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({isNewUv:s}),keepalive:!0}).then(c).catch(()=>{r(`${i}/api/visits`).then(c).catch(()=>{})})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",l,{once:!0}):l()})();
+</script>
 <script data-zixilu-visits>(()=>{const i="https://cl-api.rry.net",o="zixilu.visits",u=/^(localhost|127(\.\d+){3}|\[?::1\]?|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2})$/i;try{if(u.test(location.hostname))return}catch{}let s=!0;try{localStorage.getItem(o)?s=!1:localStorage.setItem(o,"1")}catch{}const c=t=>{if(!t)return;const n=document.getElementById("visit-pv"),e=document.getElementById("visit-uv");n&&t.site_pv!=null&&(n.textContent=String(t.site_pv)),e&&t.site_uv!=null&&(e.textContent=String(t.site_uv))},r=(t,n)=>fetch(t,n).then(e=>e.ok?e.json():Promise.reject(new Error(String(e.status)))),l=()=>{r(`${i}/api/visit`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({isNewUv:s}),keepalive:!0}).then(c).catch(()=>{r(`${i}/api/visits`).then(c).catch(()=>{})})};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",l,{once:!0}):l()})();
 </script>
 </body>

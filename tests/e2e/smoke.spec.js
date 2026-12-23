@@ -267,6 +267,70 @@ test.describe('main site', () => {
       Object.keys(localStorage).filter((key) => key.startsWith('kidslab.progress.')))).toEqual([]);
   });
 
+  test('subject rail filters courseware and mirrors the sidebar category', async ({ page }) => {
+    const failures = observeFailures(page);
+    await page.goto('/');
+    await expect(page.locator('#grid .card').first()).toBeVisible();
+
+    const cards = page.locator('#grid .card');
+    const initialCount = await cards.count();
+    const railMath = page.locator('#catRail button[data-cat="math"]');
+    await expect(railMath).toBeVisible();
+    await railMath.click();
+    await expect(railMath).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => cards.count()).toBeLessThan(initialCount);
+
+    await page.locator('#catRail button[data-cat="all"]').click();
+    await expect.poll(() => cards.count()).toBe(initialCount);
+    await expectHealthyPage(page, failures);
+  });
+
+  test('top bar sound button toggles mute state and persists it', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#grid .card').first()).toBeVisible();
+    const soundBtn = page.locator('#soundBtn');
+    await expect(soundBtn).toHaveAttribute('aria-pressed', 'true');
+    await soundBtn.click();
+    await expect(soundBtn).toHaveAttribute('aria-pressed', 'false');
+    await expect(soundBtn).toHaveClass(/is-muted/);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('kidslab.sound.muted'))).toBe('1');
+    await soundBtn.click();
+    await expect(soundBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => localStorage.getItem('kidslab.sound.muted'))).toBe('');
+  });
+
+  test('parent centre gate unlocks only with the correct arithmetic answer', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('kidslab.lang', 'zh'));
+    await page.goto('/');
+    await expect(page.locator('#grid .card').first()).toBeVisible();
+
+    if (await page.locator('#menuBtn').isVisible()) await page.locator('#menuBtn').click();
+    await page.locator('#parentBtn').click();
+
+    const gate = page.locator('#gate');
+    await expect(gate).toBeVisible();
+    await expect(page.locator('#gateLock')).toBeVisible();
+    await expect(page.locator('#gatePanel')).toBeHidden();
+
+    /* 错误答案：面板仍然锁着并给出提示 */
+    await page.locator('#gateInput').fill('1');
+    await page.locator('.gate__ok').click();
+    await expect(page.locator('#gateHint')).toHaveText('再想想～答案是几呢？');
+    await expect(page.locator('#gatePanel')).toBeHidden();
+
+    /* 按生成的算式算出正确答案：解锁设置面板 */
+    const question = await page.locator('#gateQuestion').textContent();
+    const [a, b] = question.split('×').map((part) => Number.parseInt(part, 10));
+    await page.locator('#gateInput').fill(String(a * b));
+    await page.locator('.gate__ok').click();
+    await expect(page.locator('#gatePanel')).toBeVisible();
+    await expect(page.locator('#gateLock')).toBeHidden();
+    await expect(page.locator('#gatePanel')).toContainText('家长中心');
+
+    await page.locator('#gateClose').click();
+    await expect(gate).toBeHidden();
+  });
+
   test('main site still works when browser storage becomes unavailable', async ({ page }) => {
     const failures = observeFailures(page);
     await page.addInitScript(() => {

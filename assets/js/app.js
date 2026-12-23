@@ -92,7 +92,7 @@
     zh: {
       siteName: '自习路',
       siteSub: '探索知识的每一步',
-      docTitle: '自习路 ZiXiLu · 紫犀鹿陪你探索知识的每一步',
+      docTitle: '自习路 · 紫犀鹿陪你探索知识的每一步',
       secLevel: '学段',
       secGrade: '年级',
       secCats: '分类',
@@ -132,11 +132,37 @@
         math: '数学', physics: '物理', chemistry: '化学',
         programming: '编程', science: '科学', logic: '逻辑', featured: '精选',
       },
+      railAria: '按学科快速挑选',
+      soundOn: '声音已开，点击静音',
+      soundOff: '已静音，点击打开声音',
+      mascotAria: '和紫犀鹿说句话',
+      mascotHello: '嗨，我是紫犀鹿！点我陪你逛～',
+      mascotTips: [
+        '点个课件，我们一起玩起来！',
+        '试试上面的搜索框，找找想玩的～',
+        '按 / 键，就能直接搜课件哦！',
+        '右上角可以换主题和语言～',
+        '滑一滑学科卷轴，看看有哪些好玩的！',
+      ],
+      parentCenter: '家长中心',
+      gateSub: '这道小题只有大人答得出，答对就进去～',
+      gateAnswerPh: '输入答案',
+      gateEnter: '进入',
+      gateBad: '再想想～答案是几呢？',
+      gateVer: '版本',
+      gateStats: '访问统计',
+      gateStatsNote: '本站累计访问（PV / UV）',
+      gateCache: '离线缓存',
+      gateCacheNote: '清理已下载的课件缓存，释放空间',
+      gateClear: '清理缓存',
+      gateCleared: (n) => `已清理 ${n} 项缓存`,
+      gateNoCache: '当前没有可清理的缓存',
+      gateNote: '这里是给大人看的设置，孩子的课件进度和偏好不会被清除。',
     },
     en: {
-      siteName: 'ZiXiLu',
+      siteName: '自习路',
       siteSub: 'Every step of exploring',
-      docTitle: 'ZiXiLu · Every Step of Exploring Knowledge', 
+      docTitle: '自习路 · Every Step of Exploring Knowledge',
       secLevel: 'Stage',
       secGrade: 'Grade',
       secCats: 'Subjects',
@@ -176,6 +202,32 @@
         math: 'Math', physics: 'Physics', chemistry: 'Chemistry',
         programming: 'Coding', science: 'Science', logic: 'Logic', featured: 'Featured',
       },
+      railAria: 'Pick a subject',
+      soundOn: 'Sound on, tap to mute',
+      soundOff: 'Muted, tap to turn sound on',
+      mascotAria: 'Say hi to Zixi the deer',
+      mascotHello: "Hi, I'm Zixi the deer! Tap me to explore~",
+      mascotTips: [
+        'Tap a course and let’s play together!',
+        'Try the search box up top to find one!',
+        'Press / to jump straight to search.',
+        'Top right: switch theme and language.',
+        'Swipe the subject rail to see more fun!',
+      ],
+      parentCenter: 'Parent centre',
+      gateSub: 'Only a grown-up can solve this one. Enter the answer to go in~',
+      gateAnswerPh: 'Your answer',
+      gateEnter: 'Enter',
+      gateBad: 'Hmm, try again — what’s the answer?',
+      gateVer: 'Version',
+      gateStats: 'Visits',
+      gateStatsNote: 'Total visits to this site (PV / UV)',
+      gateCache: 'Offline cache',
+      gateCacheNote: 'Clear downloaded course cache to free up space',
+      gateClear: 'Clear cache',
+      gateCleared: (n) => `Cleared ${n} cache ${n === 1 ? 'group' : 'groups'}`,
+      gateNoCache: 'Nothing to clear right now',
+      gateNote: 'Settings for grown-ups. Your child’s progress and preferences are kept.',
     },
   };
 
@@ -208,6 +260,11 @@
     grid: $('#grid'), empty: $('#emptyBox'), search: $('#searchInput'),
     heroTitle: $('#heroTitle'), crumb: $('#crumb'), countText: $('#countText'),
     courseTotal: $('#courseTotal'), clearProgress: $('#clearProgressBtn'),
+    catRail: $('#catRail'), soundBtn: $('#soundBtn'), parentBtn: $('#parentBtn'),
+    mascot: $('#mascot'), mascotBtn: $('#mascotBtn'), mascotBubble: $('#mascotBubble'),
+    gate: $('#gate'), gateClose: $('#gateClose'), gateLock: $('#gateLock'),
+    gatePanel: $('#gatePanel'), gateForm: $('#gateForm'), gateInput: $('#gateInput'),
+    gateQuestion: $('#gateQuestion'), gateHint: $('#gateHint'),
   };
 
   /* ---------- 主题 / 强调色 / 语言 ---------- */
@@ -221,9 +278,11 @@
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t()[n.dataset.i18n] ?? n.textContent; });
     document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.title = t()[n.dataset.i18nTitle] ?? n.title; });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((n) => { n.placeholder = t()[n.dataset.i18nPlaceholder] ?? ''; });
+    document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t()[n.dataset.i18nAria] ?? n.getAttribute('aria-label') ?? ''); });
     $('#langBtn').textContent = t().langBtn;
     const hero = t().heroTitle[state.level] || t().heroTitle.primary;
     el.heroTitle.innerHTML = `${hero}<span class="hero__wave">👋</span>`;
+    syncSoundBtn();
   }
 
   function persist() {
@@ -357,6 +416,32 @@
       b.addEventListener('click', () => { state.cat = cat.id; closeDrawer(); update(); });
       li.appendChild(b);
       el.catList.appendChild(li);
+    }
+  }
+
+  /* 首屏学科卷轴：横向滑动选学科，与侧栏分类保持同一份 state.cat */
+  function renderCatRail() {
+    if (!el.catRail) return;
+    el.catRail.setAttribute('aria-label', t().railAria);
+    el.catRail.innerHTML = '';
+    const visible = state.level === 'primary' ? CATS.filter((c) => PRIMARY_CATS.has(c.id)) : CATS;
+    for (const cat of visible) {
+      const n = state.courses.filter((c) => !c.pinned && inLevel(c) && inGrade(c) && matchesCat(c, cat.id)).length;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.cat = cat.id;
+      b.style.setProperty('--cat-c', cat.color);
+      b.classList.toggle('is-active', state.cat === cat.id);
+      b.setAttribute('aria-pressed', String(state.cat === cat.id));
+      b.innerHTML = `<span class="rail__ico" aria-hidden="true">${cat.icon}</span><span class="rail__name"></span><span class="rail__count">${n}</span>`;
+      b.querySelector('.rail__name').textContent = t().cats[cat.id];
+      b.addEventListener('click', () => {
+        sound.play('tap');
+        state.cat = cat.id;
+        closeDrawer();
+        update();
+      });
+      el.catRail.appendChild(b);
     }
   }
 
@@ -498,6 +583,8 @@
     meta.append(chip, lvs);
 
     a.append(cover, body, meta);
+    if (canHover) a.addEventListener('pointerenter', () => sound.play('hover'));
+    a.addEventListener('click', () => sound.play('enter'));
     return a;
   }
 
@@ -519,6 +606,7 @@
     renderLevels();
     renderGrades();
     renderCats();
+    renderCatRail();
     renderAccents();
     renderGrid();
     persist();
@@ -542,19 +630,26 @@
     el.backdrop.hidden = false;
   });
   el.backdrop.addEventListener('click', closeDrawer);
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (el.gate && !el.gate.hidden) { closeGate(); return; }
+    closeDrawer();
+  });
   if (local.get(LS.collapsed) === '1') el.app.classList.add('is-collapsed');
 
   /* ---------- 顶栏交互 ---------- */
   $('#themeBtn').addEventListener('click', () => {
+    sound.play('tap');
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     update();
   });
   $('#langBtn').addEventListener('click', () => {
+    sound.play('tap');
     state.lang = state.lang === 'zh' ? 'en' : 'zh';
     update();
   });
   $('#resetBtn').addEventListener('click', () => {
+    sound.play('tap');
     state.q = '';
     state.grade = 'all';
     state.cat = 'all';
@@ -582,6 +677,201 @@
       el.search.focus();
     }
   });
+
+  /* ---------- 音效 / 语音反馈（本地合成，无第三方资源；手势后才有声） ---------- */
+  const SOUND_STORE = 'kidslab.sound.muted';
+  const canHover = matchMedia('(hover: hover)').matches;
+  const sound = {
+    muted: local.get(SOUND_STORE) === '1',
+    ctx: null,
+    unlock() {
+      if (this.muted) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!this.ctx) this.ctx = new Ctx();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+      } catch { this.ctx = null; }
+    },
+    tone(freq, dur, type, at, vol) {
+      if (this.muted || !this.ctx) return;
+      try {
+        const start = this.ctx.currentTime + (at || 0);
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.1, start + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.03);
+      } catch { /* 播放失败静默降级 */ }
+    },
+    play(kind) {
+      if (this.muted) return;
+      this.unlock();
+      if (!this.ctx) return;
+      switch (kind) {
+        case 'hover': this.tone(920, 0.05, 'sine', 0, 0.05); break;
+        case 'tap': this.tone(680, 0.08, 'triangle', 0, 0.1); break;
+        case 'enter': this.tone(523, 0.09, 'triangle', 0, 0.1); this.tone(784, 0.14, 'triangle', 0.07, 0.1); break;
+        case 'open': this.tone(587, 0.1, 'sine', 0, 0.1); this.tone(880, 0.16, 'sine', 0.08, 0.09); break;
+        case 'ok': this.tone(659, 0.1, 'triangle', 0, 0.1); this.tone(880, 0.1, 'triangle', 0.09, 0.1); this.tone(1047, 0.18, 'triangle', 0.18, 0.1); break;
+        case 'bad': this.tone(233, 0.16, 'sawtooth', 0, 0.09); this.tone(175, 0.22, 'sawtooth', 0.09, 0.09); break;
+      }
+    },
+  };
+
+  function syncSoundBtn() {
+    if (!el.soundBtn) return;
+    const label = sound.muted ? t().soundOff : t().soundOn;
+    el.soundBtn.classList.toggle('is-muted', sound.muted);
+    el.soundBtn.setAttribute('aria-pressed', String(!sound.muted));
+    el.soundBtn.setAttribute('aria-label', label);
+    el.soundBtn.title = label;
+  }
+  if (el.soundBtn) {
+    el.soundBtn.addEventListener('click', () => {
+      sound.muted = !sound.muted;
+      local.set(SOUND_STORE, sound.muted ? '1' : '');
+      if (!sound.muted) { sound.unlock(); sound.play('tap'); }
+      syncSoundBtn();
+    });
+  }
+  addEventListener('pointerdown', () => sound.unlock(), { once: true, passive: true });
+  addEventListener('keydown', () => sound.unlock(), { once: true });
+
+  /* 语音提示：用系统内置语音，能力缺失时静默降级；仅在用户手势后调用 */
+  function speak(text) {
+    if (sound.muted || !text || !('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return;
+    try {
+      const utter = new window.SpeechSynthesisUtterance(text);
+      utter.lang = state.lang === 'zh' ? 'zh-CN' : 'en-US';
+      utter.rate = 1;
+      utter.pitch = 1.12;
+      utter.volume = 0.9;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    } catch { /* 无语音能力时静默 */ }
+  }
+
+  /* ---------- 紫犀鹿引导员 mascot ---------- */
+  const MASCOT_STORE = 'kidslab.mascot.tipped';
+  let mascotTimer = 0;
+  let mascotIndex = 0;
+  function showMascotTip(text, ms) {
+    if (!el.mascotBubble || !text) return;
+    el.mascotBubble.textContent = text;
+    el.mascotBubble.hidden = false;
+    clearTimeout(mascotTimer);
+    mascotTimer = setTimeout(() => { el.mascotBubble.hidden = true; }, ms || 6500);
+  }
+  if (el.mascotBtn) {
+    el.mascotBtn.addEventListener('click', () => {
+      sound.play('tap');
+      const tips = t().mascotTips || [];
+      const tip = tips.length ? tips[mascotIndex % tips.length] : t().mascotHello;
+      mascotIndex += 1;
+      showMascotTip(tip, 6500);
+      speak(tip);
+    });
+  }
+  setTimeout(() => {
+    if (local.get(MASCOT_STORE)) return;
+    showMascotTip(t().mascotHello, 8000);
+    local.set(MASCOT_STORE, '1');
+  }, 1500);
+
+  /* ---------- 家长中心（算术题童锁 + 设置面板） ---------- */
+  let gateAnswer = 0;
+  function newGateQuestion() {
+    const a = 12 + Math.floor(Math.random() * 8);  /* 12–19 */
+    const b = 11 + Math.floor(Math.random() * 9);  /* 11–19 */
+    gateAnswer = a * b;
+    if (el.gateQuestion) el.gateQuestion.textContent = `${a} × ${b} = ?`;
+  }
+  async function clearSiteCaches() {
+    if (!('caches' in window)) return 0;
+    try {
+      const keys = await caches.keys();
+      let n = 0;
+      for (const key of keys) {
+        if (key.startsWith('kidslab')) { await caches.delete(key); n += 1; }
+      }
+      return n;
+    } catch { return 0; }
+  }
+  function renderGatePanel() {
+    const version = document.documentElement.dataset.appVersion || 'dev';
+    const read = (id) => {
+      const node = document.getElementById(id);
+      const text = node ? node.textContent.trim() : '';
+      return text && text !== '...' ? text : '—';
+    };
+    el.gatePanel.innerHTML = `
+      <div class="gate__head"><b>${esc(t().parentCenter)}</b><span>${esc(t().gateVer)} ${esc(version)}</span></div>
+      <div class="gate__row">
+        <div><b>${esc(t().gateStats)}</b><small>${esc(t().gateStatsNote)}</small></div>
+        <span class="gate__val">${esc(read('visit-pv'))} / ${esc(read('visit-uv'))}</span>
+      </div>
+      <div class="gate__row">
+        <div><b>${esc(t().gateCache)}</b><small>${esc(t().gateCacheNote)}</small></div>
+        <button class="gate__btn" type="button" id="gateClear">${esc(t().gateClear)}</button>
+      </div>
+      <p class="gate__note">${esc(t().gateNote)}</p>`;
+    el.gatePanel.querySelector('#gateClear').addEventListener('click', async (event) => {
+      const btn = event.currentTarget;
+      btn.disabled = true;
+      const n = await clearSiteCaches();
+      btn.disabled = false;
+      sound.play('ok');
+      refreshOfflineBadges();
+      el.gatePanel.querySelector('.gate__note').textContent = n > 0 ? t().gateCleared(n) : t().gateNoCache;
+    });
+  }
+  function openGate() {
+    if (!el.gate) return;
+    closeDrawer();
+    newGateQuestion();
+    el.gateInput.value = '';
+    el.gateHint.textContent = '';
+    el.gateHint.classList.remove('is-bad');
+    el.gateLock.hidden = false;
+    el.gatePanel.hidden = true;
+    el.gate.hidden = false;
+    sound.play('open');
+    requestAnimationFrame(() => el.gateInput.focus());
+  }
+  function closeGate() {
+    if (el.gate) el.gate.hidden = true;
+  }
+  if (el.parentBtn) el.parentBtn.addEventListener('click', openGate);
+  if (el.gateClose) el.gateClose.addEventListener('click', closeGate);
+  if (el.gate) el.gate.addEventListener('click', (event) => { if (event.target === el.gate) closeGate(); });
+  if (el.gateForm) {
+    el.gateForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = Number.parseInt(el.gateInput.value.replace(/[^\d]/g, ''), 10);
+      if (value === gateAnswer) {
+        el.gateHint.textContent = '';
+        el.gateHint.classList.remove('is-bad');
+        el.gateLock.hidden = true;
+        el.gatePanel.hidden = false;
+        renderGatePanel();
+        sound.play('ok');
+      } else {
+        el.gateHint.textContent = t().gateBad;
+        el.gateHint.classList.add('is-bad');
+        el.gateInput.value = '';
+        newGateQuestion();
+        el.gateInput.focus();
+        sound.play('bad');
+      }
+    });
+  }
 
   /* ---------- PWA：Service Worker + 「可离线」角标 ---------- */
   const offlineIds = new Set();
