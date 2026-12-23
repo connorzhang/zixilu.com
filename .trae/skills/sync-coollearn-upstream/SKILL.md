@@ -29,7 +29,7 @@ git merge upstream/main --no-edit
 - **`index.html`**：
   - 必须保留 `<title>` 为：`自习路 ZiXiLu · 紫犀鹿陪你探索知识的每一步`
   - 必须保留 `<meta name="description">` 中的“自习路”、“紫犀鹿”定制文案。
-  - 必须保留页脚 (`<footer class="foot">`) 中的 Vercount 统计代码模块，但**不需要保留** `Based on CoolLearn` 的署名链接（已隐藏）。
+  - 必须保留页脚 (`<footer class="foot">`) 的访问统计 DOM（`#visit-pv` / `#visit-uv`），但**不得**引入或保留第三方统计（如 Vercount 的 `cn.vercount.one/js`）：PV/UV 一律由自建接收端 `cl-api.rry.net` 提供，脚本 `scripts/visits.js` 由构建内联注入。也**不需要保留** `Based on CoolLearn` 的署名链接（已隐藏）。
 - **`assets/js/app.js`**：
   - 必须保留 `zh` 语言包中的 `siteName: '自习路'` 和 `siteSub: '探索知识的每一步'` 以及 `docTitle`。
 - **`src/welcome/main.js` & `src/welcome/course.json`**：

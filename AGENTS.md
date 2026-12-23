@@ -1,6 +1,6 @@
-# AGENTS.md — KidsLab
+# AGENTS.md — 自习路 ZiXiLu
 
-给编码代理的仓库合同。本项目是纯静态的 K12 互动课件平台，无后端、无框架运行时，由 GitHub Pages 与 Cloudflare Pages 双渠道托管。
+给编码代理的仓库合同。本项目是纯静态的 K12 互动课件平台，前端无框架运行时；线上由 A6 宝塔 nginx 托管（`https://zixilu.com`），页脚访问计数与课件埋点由自建 Rust 接收端 `server/analytics` 提供（对外 `https://cl-api.rry.net`）。仓库 `origin` 是 `connorzhang/zixilu.com`；`upstream`（`talkincode/kidslab`）只用于同步课件内容，**上游的 GitHub Pages / Cloudflare 发布管道与本项目无关**。
 
 文件名必须是 `AGENTS.md`（不是 `AGENT.md`）。改课件前先读本文件和 `docs/courseware-plan/status.md`。
 
@@ -8,15 +8,15 @@
 
 ```bash
 npm ci            # 安装依赖(esbuild、three)
-npm run build     # 构建:校验 course.json + 压缩 js/css → courseware/ + 生成 index.json
+npm run build     # 构建:校验 course.json + 压缩 js/css → courseware/ + index.json，并注入埋点与页脚计数
 npm run test:unit # 知识断言格式与覆盖门禁
-npm run preview   # 本地预览 http://localhost:8080
+npm run preview   # 预览服务器 http://localhost:8080
 npm run test:e2e  # Playwright smoke:主站交互 + 全课件桌面/手机加载验收
 npm run vendor    # 更新 three.js 到 src/welcome/vendor/
 npm run icons     # logo.svg 变更后重新生成 PWA 图标(assets/icons/)
 ```
 
-没有 lint;改动后必须运行 `npm run build` 与 `npm run test:e2e` 并确保通过(退出码 0)。`npm run test:e2e` 是提交前必须在本地跑过的强制自检项,不在 GitHub Actions 中运行(见下方「部署」)。课件改动提交前,还必须逐项过一遍下方「提交前自检清单」。
+没有 lint。**构建、打包与测试一律走远程编译通道（`remote-ai-build` 技能，构建机 `my.16861.com:22153`），禁止在本机 / WSL 编译、打包或起无头浏览器**：远端按序跑 `npm ci` → `npm run build` → `npm run test:e2e` 并确保退出码 0，产物 `deploy.zip` 回捞本地后部署（见下方「部署」）。课件改动提交前,还必须逐项过一遍下方「提交前自检清单」。
 
 ## 目录结构与所有权
 
@@ -37,11 +37,12 @@ scripts/icons.mjs   # PWA 图标生成:logo.svg 变更后运行 npm run icons �
 scripts/serve.mjs   # 预览服务器
 scripts/sdk/core.js # 平台 SDK:偏好、声明式 i18n、analytics 兼容入口
 scripts/track.js    # 埋点脚本源码,构建时内联注入课件(见 docs/analytics.md)
+scripts/visits.js   # 页脚 PV/UV 计数脚本源码,构建时内联注入主站 index.html(见 docs/analytics.md)
 scripts/report.mjs  # 行为分析终端报表: npm run report
 tests/e2e/          # Playwright smoke:主站筛选与全部清单课件 + PWA/离线验收
 playwright.config.js # 桌面 1280×800 + 手机 375×667 两档配置
 server/analytics/   # 自建 Rust 埋点接收与统计服务(axum + rusqlite,部署在 A6 宝塔 Go 项目)
-.github/workflows/deploy.yml  # push main → 自动构建发布 GitHub Pages + Cloudflare Pages
+.github/workflows/deploy.yml  # ⚠️ 上游 talkincode 的发布管道,与本项目无关,不要依赖它发布
 ```
 
 **关键规则:改课件只改 `src/`,然后 `npm run build` 重新生成 `courseware/`,两者一起提交。改主站 assets 或 scripts/sw.js 后同样要重新 build(index.html 指纹与 sw.js 会更新),产物一起提交。**
@@ -234,7 +235,16 @@ server/analytics/   # 自建 Rust 埋点接收与统计服务(axum + rusqlite,�
 
 ## 部署
 
-push 到 `main` 自动触发 workflow:`npm ci` → `npm run test:unit` → `npm run build`(快速门禁,仅校验构建是否通过)→ 按仓库变量重新生成发布产物 → 组装同一份 `_site`(index.html + manifest.webmanifest + sw.js + assets + courseware)→ 分别发布 GitHub Pages 与 Cloudflare Pages。`npm run test:e2e`(Playwright 桌面+手机 smoke)不再在 GitHub Actions 中运行,改为提交前必须在本地跑过的强制自检项,不阻塞/参与发布流程;详见上方「常用命令」与「提交前自检清单」。Cloudflare Pages 项目名固定为 `kidslab-app`（`kidslab` 已被他人占用），自定义入口为 `https://kidslab.talkincode.net/`；首次启用需在 Cloudflare 创建 Pages 项目，Production branch 设为 `main`，配置 `CLOUDFLARE_PAGES_API_TOKEN`（需 Account → Cloudflare Pages → Edit；不要复用仅有 Worker 权限的 analytics token；多账号时同时配置 `CLOUDFLARE_ACCOUNT_ID`），在 Pages 项目 Custom domains 绑定 `kidslab.talkincode.net`，并确认 DNS 记录 `kidslab CNAME kidslab-app.pages.dev` 已生效。国内可达性必须依据多地区/多运营商实测记录更新 README，实测通过前不得承诺“国内稳定访问”。无需手动操作。
+线上是 A6 宝塔 nginx 站点 `https://zixilu.com`（站点根 `/www/wwwroot/zixilu.com`），**不是** GitHub Pages / Cloudflare。发布流程：
+
+1. **远程构建**：走 `remote-ai-build`（构建机 `my.16861.com:22153`）。远端 `npm ci` → `npm run build`（注入 `cl-api.rry.net` 埋点与页脚计数）→ `npm run test:unit` → `npm run test:e2e`（Playwright 桌面+手机 smoke，禁止在本机跑）。
+2. **打包回捞**：远端把发布物（`index.html` + `manifest.webmanifest` + `sw.js` + `assets/` + `courseware/`）打成 `deploy.zip`，回捞本地并核对 sha256。
+3. **上传部署**：用 `.env` 里的 A6 凭据（`A6_SSH_HOST`/`A6_SSH_PORT`/`A6_SSH_USER`/`A6_SSH_PASSWORD`，或宝塔 API `BTA6_PANEL_URL`/`BTA6_API_KEY`）上传 `deploy.zip` 并解压覆盖 `/www/wwwroot/zixilu.com`（`bt_deploy*.py` 为参考实现）。
+4. **线上复验**：确认首页标题与页脚读自建计数，课件注入的是 `cl-api.rry.net` 而非任何第三方端点。
+
+埋点接收端 `server/analytics` 单独发布：远程 `cargo build --release` → 回捞二进制 → 覆盖 `/www/wwwroot/go/kidslab_analytics/kidslab_analytics`（`chmod 755`，`www:www`）→ 面板重启 Go 项目 `kidslab_analytics`。详见 `docs/analytics.md`。
+
+推送 `origin`（`connorzhang/zixilu.com`）的 `main` 只做代码托管，**不触发自动发布**；`.github/workflows/deploy.yml` 是上游管道，已停用、不参与本项目发布。
 
 ## 修复即发布（强制）
 
@@ -245,7 +255,7 @@ push 到 `main` 自动触发 workflow:`npm ci` → `npm run test:unit` → `npm 
 1. **递增版本号**。语义化：缺陷修复升 PATCH，新增能力升 MINOR，破坏契约升 MAJOR。只改文档、记忆、看板时不升版本，也不为此发一版二进制。
 2. **远程编译**。走该项目已有的远程编译通道（`remote-ai-build`）。能在 Linux 上编过的产物，禁止在本机编译后拿去交付。
 3. **拉回产物**。按白名单把正式产物拉回本地，核对体积和校验值。
-4. **部署到线上**。本仓库推到 `main` 后由现有 workflow 发布到 GitHub Pages 与 Cloudflare Pages。没有线上环境时，在提交说明里写明「无线上目标」，不得假装已经部署。
+4. **部署到线上**。按上方「部署」流程发布到 A6 宝塔站点 `https://zixilu.com`（埋点接收端发布到 `cl-api.rry.net`）。没有线上环境时，在提交说明里写明「无线上目标」，不得假装已经部署。
 5. **提交并推送详情**。同一次交付里提交并推送到本仓库远端。标题带新版本号，正文写清改了什么、版本、产物校验、线上验证结果。
 
 用户当次明确说不要部署时，以当次指示为准。

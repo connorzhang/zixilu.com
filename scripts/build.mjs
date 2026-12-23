@@ -113,9 +113,21 @@ async function loadTracker() {
   return code.replaceAll('__ANALYTICS_ENDPOINT__', () => endpoint);
 }
 
+/* 主站首页页脚 PV/UV：同样从 analytics endpoint 注入自建计数脚本 */
+async function loadVisits() {
+  const endpoint = process.env.KIDSLAB_ANALYTICS_ENDPOINT ||
+    JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8')).kidslab?.analyticsEndpoint || '';
+  if (!endpoint) return '';
+  const src = await readFile(path.join(ROOT, 'scripts', 'visits.js'), 'utf8');
+  const { code } = await transform(src, { loader: 'js', minify: true, charset: 'utf8' });
+  return code.replaceAll('__VISITS_ENDPOINT__', () => endpoint);
+}
+
 /* 注入到每个课件页 <head>：favicon + 「返回星图」悬浮按钮（仅从星图进入时显示） */
 const FAVICON_TAG = '<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">';
 const SDK_SOURCE_TAG_RE = /<script\b(?=[^>]*\bdata-kidslab-sdk\b)[^>]*><\/script>\s*/gi;
+/* 主站首页已注入的页脚计数脚本（幂等替换用） */
+const VISITS_TAG_RE = /<script\b(?=[^>]*\bdata-zixilu-visits\b)[^>]*><\/script>\n?/gi;
 const STARMAP_BACK_TAG = `<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\\u8fd4\\u56de\\u661f\\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>`;
 
 function injectHead(html, tags) {
@@ -123,6 +135,14 @@ function injectHead(html, tags) {
   if (html.includes('</head>')) return html.replace('</head>', () => `${block}\n</head>`);
   if (html.includes('</body>')) return html.replace('</body>', () => `${block}\n</body>`);
   return html + block;
+}
+
+/* 幂等注入主站首页页脚计数脚本：先清掉旧块再插到 </body> 前 */
+function injectVisits(html, code) {
+  const stripped = html.replace(VISITS_TAG_RE, '');
+  if (!code) return stripped;
+  const tag = `<script data-zixilu-visits>${code}</script>\n`;
+  return stripped.includes('</body>') ? stripped.replace('</body>', () => `${tag}</body>`) : stripped + tag;
 }
 
 async function buildCourse(id, sdk, tracker) {
@@ -294,6 +314,10 @@ async function main() {
   console.log(tracker
     ? `\x1b[32m✓\x1b[0m analytics 埋点已启用（${(tracker.length / 1024).toFixed(1)} KB 内联注入）`
     : '\x1b[33m∅ analytics 未配置 endpoint，跳过埋点注入\x1b[0m');
+  const visits = await loadVisits();
+  console.log(visits
+    ? `\x1b[32m✓\x1b[0m 页脚 PV/UV 计数已启用（${(visits.length / 1024).toFixed(1)} KB 内联注入）`
+    : '\x1b[33m∅ analytics 未配置 endpoint，跳过页脚计数注入\x1b[0m');
 
   for (const c of courses) {
     const { total, saved } = await buildCourse(c.id, sdk, tracker);
@@ -315,7 +339,7 @@ async function main() {
   await writeFile(path.join(OUT, 'index.json'), JSON.stringify(manifest, null, 2) + '\n');
   ok(`courseware/index.json  共 ${courses.length} 个课件`);
 
-  const assetVersions = await bustAssets();
+  const assetVersions = await bustAssets(visits);
   await emitServiceWorker(assetVersions);
 }
 
@@ -324,7 +348,7 @@ async function main() {
  * CDN/浏览器可能缓存旧 CSS/JS 数小时，改版后 HTML 与资源版本撕裂会导致布局错乱；
  * 内容指纹保证引用变则必然拉新文件。幂等：重复构建产出一致。
  */
-async function bustAssets() {
+async function bustAssets(visits = '') {
   const page = path.join(ROOT, 'index.html');
   let html = await readFile(page, 'utf8');
   const before = html;
@@ -335,6 +359,7 @@ async function bustAssets() {
     html = html.replaceAll(new RegExp(`${asset.replaceAll('/', '\\/')}(\\?v=[0-9a-f]+)?`, 'g'), () => `${asset}?v=${v}`);
     if (!html.includes(`${asset}?v=${v}`)) fail(`index.html 未找到对 ${asset} 的引用，cache-busting 失效`);
   }
+  html = injectVisits(html, visits);
   if (html !== before) await writeFile(page, html);
   ok('index.html 资源引用已注入内容指纹（cache-busting）');
   return versions;

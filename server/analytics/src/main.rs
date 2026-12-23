@@ -2,6 +2,8 @@
 //!
 //! 前端协议兼容 `scripts/track.js`：`POST text/plain`，body `{v,c,d,s,l,p,e:[...]}`，
 //! 事件逐条写入 SQLite；`GET /api/report?days=N` 输出 `scripts/report.mjs` 的六张报表。
+//! 页脚访问计数：`POST /api/visit`（body `{"isNewUv":bool}`）累加并返回 `{site_pv,site_uv}`，
+//! `GET /api/visits` 只读返回同一计数值。
 //!
 //! 隐私：不落 IP、不落 UA、不落坐标；国家码只在反代显式提供 `cf-ipcountry`
 //! （或 `x-country-code`）时才记录，否则为空。
@@ -59,6 +61,13 @@ CREATE TABLE IF NOT EXISTS events (
 CREATE INDEX IF NOT EXISTS idx_events_ts ON events(ts);
 CREATE INDEX IF NOT EXISTS idx_events_name ON events(name);
 CREATE INDEX IF NOT EXISTS idx_events_course_session ON events(course, session);
+CREATE TABLE IF NOT EXISTS visit_counts (
+  id      INTEGER PRIMARY KEY CHECK (id = 1),
+  site_pv INTEGER NOT NULL DEFAULT 0,
+  site_uv INTEGER NOT NULL DEFAULT 0
+);
+-- 首页计数器种子：承接迁移前第三方（Vercount）的现值，后续在此之上累加；仅首次初始化写入。
+INSERT OR IGNORE INTO visit_counts (id, site_pv, site_uv) VALUES (1, 1419, 1270);
 ";
 
 struct AppState {
@@ -236,6 +245,93 @@ fn ingest(st: &AppState, headers: &HeaderMap, body: &Bytes) -> Response {
 }
 
 #[derive(Deserialize)]
+struct VisitBody {
+    #[serde(default, rename = "isNewUv")]
+    is_new_uv: bool,
+}
+
+/// 读取站点累计计数（唯一行 id=1）。
+fn read_visits(conn: &Connection) -> rusqlite::Result<Value> {
+    let (pv, uv): (i64, i64) = conn.query_row(
+        "SELECT site_pv, site_uv FROM visit_counts WHERE id = 1",
+        [],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    Ok(json!({ "site_pv": pv, "site_uv": uv }))
+}
+
+/// `POST /api/visit` 记一次访问（PV+1；`isNewUv` 为真时 UV+1），返回累计值；
+/// `OPTIONS` 预检；`GET /api/visits` 只读同样的累计值（不计数）。
+async fn visit(
+    State(st): State<Arc<AppState>>,
+    method: Method,
+    headers: HeaderMap,
+    body: Bytes,
+) -> Response {
+    let mut resp = match method {
+        Method::OPTIONS => StatusCode::NO_CONTENT.into_response(),
+        Method::POST => record_visit(&st, &headers, &body),
+        _ => (StatusCode::METHOD_NOT_ALLOWED, "method not allowed").into_response(),
+    };
+    apply_cors(&mut resp, &st.allowed_origins, origin_of(&headers).as_deref());
+    resp
+}
+
+fn record_visit(st: &AppState, headers: &HeaderMap, body: &Bytes) -> Response {
+    if !st.allowed_origins.is_empty() {
+        let origin = headers.get("origin").and_then(|v| v.to_str().ok()).unwrap_or("");
+        if !st.allowed_origins.iter().any(|a| a == origin) {
+            return (StatusCode::FORBIDDEN, "forbidden").into_response();
+        }
+    }
+    if body.len() > MAX_BODY {
+        return (StatusCode::PAYLOAD_TOO_LARGE, "too large").into_response();
+    }
+    let is_new_uv = if body.is_empty() {
+        false
+    } else {
+        serde_json::from_slice::<VisitBody>(body)
+            .map(|b| b.is_new_uv)
+            .unwrap_or(false)
+    };
+
+    let conn = match st.db.lock() {
+        Ok(c) => c,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    let sql = if is_new_uv {
+        "UPDATE visit_counts SET site_pv = site_pv + 1, site_uv = site_uv + 1 WHERE id = 1"
+    } else {
+        "UPDATE visit_counts SET site_pv = site_pv + 1 WHERE id = 1"
+    };
+    if conn.execute(sql, []).is_err() {
+        return (StatusCode::INTERNAL_SERVER_ERROR, "db error").into_response();
+    }
+    match read_visits(&conn) {
+        Ok(v) => (StatusCode::OK, Json(v)).into_response(),
+        Err(_) => (StatusCode::INTERNAL_SERVER_ERROR, "db error").into_response(),
+    }
+}
+
+/// `GET /api/visits` —— 只读站点累计 PV/UV。
+async fn visits_read(State(st): State<Arc<AppState>>, headers: HeaderMap) -> Response {
+    let conn = match st.db.lock() {
+        Ok(c) => c,
+        Err(poisoned) => poisoned.into_inner(),
+    };
+    let mut resp = match read_visits(&conn) {
+        Ok(v) => (StatusCode::OK, Json(v)).into_response(),
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            format!("db error: {e}"),
+        )
+            .into_response(),
+    };
+    apply_cors(&mut resp, &st.allowed_origins, origin_of(&headers).as_deref());
+    resp
+}
+
+#[derive(Deserialize)]
 struct ReportQuery {
     days: Option<i64>,
 }
@@ -407,6 +503,8 @@ async fn main() {
     let app = Router::new()
         .route("/", any(root))
         .route("/api/report", get(report))
+        .route("/api/visit", any(visit))
+        .route("/api/visits", get(visits_read))
         .with_state(state);
 
     let listener = tokio::net::TcpListener::bind(&bind)

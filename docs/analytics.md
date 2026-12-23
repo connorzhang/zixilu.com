@@ -37,9 +37,18 @@ window.cool?.track('score', {value: 3}); // 可带数值；{stage: 'x'} 可覆�
 
 防刷设计：同名动作连发在客户端合并成一行（`k`=次数，`streak`=最长连击），孩子连点 50 次 = 1 行 `k=50`；自定义事件每会话 ≤500 条。
 
+## 页脚访问计数（PV/UV）
+
+主站首页页脚显示站点累计 PV / UV，**由自建接收端提供**（不依赖任何第三方计数）：
+
+- 脚本 `scripts/visits.js`：构建时经 `scripts/build.mjs` 压缩内联注入主站 `index.html`（与埋点同一 endpoint）。
+- `POST /api/visit`：body `{"isNewUv":bool}`，PV 恒 +1，`isNewUv` 为真时 UV +1，返回 `{site_pv,site_uv}` 写回页脚 `#visit-pv` / `#visit-uv`。是否新访客由浏览器 `localStorage: zixilu.visits` 判定。
+- `GET /api/visits`：只读返回 `{site_pv,site_uv}`，计数失败时前端退化为只读展示（不重复计数）。
+- 计数落在 `visit_counts` 单行表；`init_db` 仅在首次建表时写入种子 `site_pv=1419 / site_uv=1270`（承接迁移前第三方现值，之后的访问在此之上累加）。
+
 ## 数据表
 
-单表 `events`，一行一个事件：
+事件单表 `events`，一行一个事件（另有 `visit_counts` 单行计数器，见上）：
 
 | 列 | 含义 | | 列 | 含义 |
 |---|---|---|---|---|
