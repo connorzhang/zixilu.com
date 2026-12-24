@@ -317,7 +317,7 @@ Agent 每次完成计划项后必须同步更新：
 | 一级功能 | 风险级别 | Happy Path E2E | 失败路径 | 权限角色覆盖 | 失败恢复/回滚 | 证据（测试路径/用例） |
 | --- | --- | --- | --- | --- | --- | --- |
 | 主站浏览与筛选 | 中 | 部分：学段切换 + 搜索/分类 | 缺口：非法筛选组合 | 不适用：纯静态无角色 | 不适用：只读 UI | `tests/e2e/smoke.spec.js`（搜索/分类）；`tests/e2e/stage-strategy.spec.js`（小学问候、初高中实验室问候、三课仍在货架、不标建设中） |
-| 主站首页体验（学科卷轴 / 音效 / 引导员 / 家长中心） | 中 | 已覆盖：学科卷轴筛选与侧栏分类联动、顶栏静音开关切换、家长中心算数童锁解锁 | 已覆盖：家长中心错误答案不解锁面板并给出提示 | 不适用：纯静态无角色 | 已覆盖：静音偏好写入 `localStorage` 且重载后保持；错误答案可原地重试 | `tests/e2e/smoke.spec.js`（subject rail / sound button / parent centre gate 三例） |
+| 主站首页体验（探索小路 / 音效 / 引导员 / 家长中心） | 中 | 已覆盖：探索小路站点打卡与学科 chips 筛选（收窄/复位）、底部「开始今天的探索」直达首个未玩课件、顶栏静音开关切换、家长中心算数童锁解锁 | 已覆盖：家长中心错误答案不解锁面板并给出提示 | 不适用：纯静态无角色 | 已覆盖：静音偏好写入 `localStorage` 且重载后保持；错误答案可原地重试 | `tests/e2e/smoke.spec.js`（subject filter chips / start button / sound button / parent centre gate） |
 | 课件构建与 manifest 生成 | 中 | 部分：`npm run build` | 部分：`scripts/build.mjs` 校验非法 `course.json` | 不适用：本地构建无角色 | 部分：构建失败不应写入错误 manifest，需补回归验证 | `scripts/build.mjs`、`.github/workflows/deploy.yml` |
 | PWA 壳与课件离线缓存 | 高 | 已覆盖：manifest 合法性 + SW 激活预缓存 + cache-on-visit 角标 | 已覆盖：杀死服务器后离线回放已玩课件与主站壳 | 不适用：纯静态无角色 | 已覆盖：断网时 SW 缓存兜底，联网 network-first 自动恢复最新内容 | `tests/e2e/pwa.spec.js` |
 | 电工鼠开放电路实验室 | 高 | 已覆盖：桌面与触屏完成端口接线、合闸点亮、实时电流读数和触屏放置 | 已覆盖：制造短路并显示故障 | 不适用：纯静态无角色 | 已覆盖：撤销短路恢复通路；保存后清空并加载恢复作品 | `tests/e2e/electric-mouse.spec.js`；`tests/unit/electric-lab.test.mjs` |
