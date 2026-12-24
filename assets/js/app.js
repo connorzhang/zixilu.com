@@ -12,7 +12,6 @@
     accent: 'kidslab.accent',
     level: 'kidslab.level',
     grade: 'kidslab.grade',
-    collapsed: 'kidslab.sidebar',
   };
   const PROGRESS_PREFIX = 'kidslab.progress.';
   const local = {
@@ -85,8 +84,6 @@
     { id: 'tangerine', sw: '#ff8a00' },
   ];
 
-  const CHIP_INK = { logic: '#4a3200' }; // 浅色底用深字
-
   /* ---------- 文案 ---------- */
   const I18N = {
     zh: {
@@ -97,15 +94,10 @@
       secGrade: '年级',
       secCats: '分类',
       searchPh: '搜索课件：分数、单摆、编程……',
-      heroTitle: {
-        primary: '嗨，小小探索家！',
-        junior: '来实验室，拧旋钮看变化',
-        senior: '调参数，让规律自己长出来',
-      },
       tipTheme: '切换深浅主题',
       tipStarmap: '知识星图 · 换个方式探索',
       tipLang: 'Switch to English',
-      tipCollapse: '收起 / 展开侧栏',
+      startLabel: '开始今天的探索',
       emptyTitle: '没有找到匹配的课件',
       emptyDesc: '换个关键词，或者去别的分类逛逛吧～',
       emptyReset: '清除筛选',
@@ -167,15 +159,10 @@
       secGrade: 'Grade',
       secCats: 'Subjects',
       searchPh: 'Search: fractions, pendulum, coding…',
-      heroTitle: {
-        primary: 'Hey, little explorer!',
-        junior: 'Open a lab. Twist a knob.',
-        senior: 'Tune the dials. Watch the law appear.',
-      },
       tipTheme: 'Toggle light / dark theme',
       tipStarmap: 'Knowledge star map · explore differently',
       tipLang: '切换到中文',
-      tipCollapse: 'Collapse / expand sidebar',
+      startLabel: 'Start today’s adventure',
       emptyTitle: 'No courseware found',
       emptyDesc: 'Try another keyword, or explore other subjects~',
       emptyReset: 'Clear filters',
@@ -252,15 +239,17 @@
 
   const t = () => I18N[state.lang];
   const $ = (s) => document.querySelector(s);
+  let startTarget = null;
 
   const el = {
-    app: $('#app'), sidebar: $('#sidebar'), backdrop: $('#backdrop'),
-    levelSeg: $('#levelSeg'), catList: $('#catList'), accentRow: $('#accentRow'),
+    app: $('#app'),
+    levelSeg: $('#levelSeg'), catList: $('#catList'),
     gradeSec: $('#gradeSec'), gradeList: $('#gradeList'),
     grid: $('#grid'), empty: $('#emptyBox'), search: $('#searchInput'),
-    heroTitle: $('#heroTitle'), crumb: $('#crumb'), countText: $('#countText'),
+    crumb: $('#crumb'), countText: $('#countText'),
     courseTotal: $('#courseTotal'), clearProgress: $('#clearProgressBtn'),
-    catRail: $('#catRail'), soundBtn: $('#soundBtn'), parentBtn: $('#parentBtn'),
+    startBtn: $('#startBtn'), startLabel: $('#startLabel'),
+    soundBtn: $('#soundBtn'), parentBtn: $('#parentBtn'),
     mascot: $('#mascot'), mascotBtn: $('#mascotBtn'), mascotBubble: $('#mascotBubble'),
     gate: $('#gate'), gateClose: $('#gateClose'), gateLock: $('#gateLock'),
     gatePanel: $('#gatePanel'), gateForm: $('#gateForm'), gateInput: $('#gateInput'),
@@ -280,8 +269,6 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach((n) => { n.placeholder = t()[n.dataset.i18nPlaceholder] ?? ''; });
     document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t()[n.dataset.i18nAria] ?? n.getAttribute('aria-label') ?? ''); });
     $('#langBtn').textContent = t().langBtn;
-    const hero = t().heroTitle[state.level] || t().heroTitle.primary;
-    el.heroTitle.innerHTML = `${hero}<span class="hero__wave">👋</span>`;
     syncSoundBtn();
   }
 
@@ -394,36 +381,14 @@
       b.innerHTML = '<span class="grade__name"></span><span class="grade__count"></span>';
       b.querySelector('.grade__name').textContent = opt.label;
       b.querySelector('.grade__count').textContent = opt.count;
-      b.addEventListener('click', () => { state.grade = opt.id; closeDrawer(); update(); });
+      b.addEventListener('click', () => { state.grade = opt.id; update(); });
       el.gradeList.appendChild(b);
     }
   }
 
   function renderCats() {
+    el.catList.setAttribute('aria-label', t().railAria);
     el.catList.innerHTML = '';
-    const visible = state.level === 'primary' ? CATS.filter((c) => PRIMARY_CATS.has(c.id)) : CATS;
-    for (const cat of visible) {
-      const n = state.courses.filter((c) => !c.pinned && inLevel(c) && inGrade(c) && matchesCat(c, cat.id)).length;
-      const li = document.createElement('li');
-      if (cat.special) li.className = 'cat-list__special';
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.cat = cat.id;
-      b.style.setProperty('--cat-c', cat.color);
-      b.classList.toggle('is-active', state.cat === cat.id);
-      b.innerHTML = `<span class="cat__dot">${cat.icon}</span><span class="cat__name"></span><span class="cat__count">${n}</span>`;
-      b.querySelector('.cat__name').textContent = t().cats[cat.id];
-      b.addEventListener('click', () => { state.cat = cat.id; closeDrawer(); update(); });
-      li.appendChild(b);
-      el.catList.appendChild(li);
-    }
-  }
-
-  /* 首屏学科卷轴：横向滑动选学科，与侧栏分类保持同一份 state.cat */
-  function renderCatRail() {
-    if (!el.catRail) return;
-    el.catRail.setAttribute('aria-label', t().railAria);
-    el.catRail.innerHTML = '';
     const visible = state.level === 'primary' ? CATS.filter((c) => PRIMARY_CATS.has(c.id)) : CATS;
     for (const cat of visible) {
       const n = state.courses.filter((c) => !c.pinned && inLevel(c) && inGrade(c) && matchesCat(c, cat.id)).length;
@@ -433,28 +398,10 @@
       b.style.setProperty('--cat-c', cat.color);
       b.classList.toggle('is-active', state.cat === cat.id);
       b.setAttribute('aria-pressed', String(state.cat === cat.id));
-      b.innerHTML = `<span class="rail__ico" aria-hidden="true">${cat.icon}</span><span class="rail__name"></span><span class="rail__count">${n}</span>`;
-      b.querySelector('.rail__name').textContent = t().cats[cat.id];
-      b.addEventListener('click', () => {
-        sound.play('tap');
-        state.cat = cat.id;
-        closeDrawer();
-        update();
-      });
-      el.catRail.appendChild(b);
-    }
-  }
-
-  function renderAccents() {
-    el.accentRow.innerHTML = '';
-    for (const a of ACCENTS) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.style.setProperty('--sw', a.sw);
-      b.title = a.id;
-      b.classList.toggle('is-active', state.accent === a.id);
-      b.addEventListener('click', () => { state.accent = a.id; update(); });
-      el.accentRow.appendChild(b);
+      b.innerHTML = `<span class="cat__dot" aria-hidden="true">${cat.icon}</span><span class="cat__name"></span><span class="cat__count">${n}</span>`;
+      b.querySelector('.cat__name').textContent = t().cats[cat.id];
+      b.addEventListener('click', () => { sound.play('tap'); state.cat = cat.id; update(); });
+      el.catList.appendChild(b);
     }
   }
 
@@ -531,58 +478,49 @@
     return courseProgressMeta(id)?.status || '';
   }
 
-  function card(c, i) {
+  /* 探索小路站点：圆台 + 名牌，左右交替站到小路两侧 */
+  function stop(c, i) {
     const a = document.createElement('a');
-    a.className = 'card';
+    a.className = 'stop';
     a.href = c.path;
     a.style.setProperty('--i', i);
     a.style.setProperty('--cat-c', c.pinned ? 'var(--c-featured)' : catColor(c.category));
 
-    const cover = document.createElement('div');
-    cover.className = 'card__cover';
-    cover.innerHTML = `<span class="card__emoji">${c.icon || '📘'}</span>`;
-    if (c.pinned) cover.insertAdjacentHTML('beforeend', `<span class="card__pin">⭐ ${t().pinned}</span>`);
-    if (c.badge === 'new') cover.insertAdjacentHTML('beforeend', `<span class="card__new">✨</span>`);
+    const disc = document.createElement('div');
+    disc.className = 'stop__disc';
+    disc.setAttribute('aria-hidden', 'true');
+    disc.textContent = c.icon || '📘';
+    const spark = c.pinned ? '⭐' : (c.badge === 'new' ? '✨' : '');
+    if (spark) disc.insertAdjacentHTML('beforeend', `<span class="stop__spark">${spark}</span>`);
+
+    const info = document.createElement('div');
+    info.className = 'stop__info';
+    const name = document.createElement('span');
+    name.className = 'stop__name';
+    name.textContent = c.title[state.lang];
+    info.appendChild(name);
+
     const progress = courseProgress(c.id);
     if (progress) {
       a.dataset.progress = progress;
-      const status = document.createElement('span');
-      status.className = `card__progress card__progress--${progress}`;
-      status.textContent = t()[progress];
-      cover.appendChild(status);
+      a.classList.add('is-done');
+      const state_ = document.createElement('span');
+      state_.className = 'stop__state';
+      state_.textContent = t()[progress];
+      info.appendChild(state_);
     }
     if (offlineIds.has(c.id)) {
       const off = document.createElement('span');
-      off.className = 'card__offline';
+      off.className = 'stop__offline';
       off.textContent = `📥 ${t().offline}`;
       off.title = state.lang === 'zh' ? '玩过的课件已缓存，断网也能玩' : 'Cached on this device — playable offline';
-      cover.appendChild(off);
+      info.appendChild(off);
     }
 
-    const body = document.createElement('div');
-    body.className = 'card__body';
-    const h = document.createElement('h3');
-    h.className = 'card__title';
-    h.textContent = c.title[state.lang];
-    const p = document.createElement('p');
-    p.className = 'card__desc';
-    p.textContent = c.description[state.lang];
-    body.append(h, p);
+    /* 奇数列（索引 0、2…）名字在左、圆台靠小路；偶数列圆台靠小路、名字在右 */
+    if (i % 2 === 0) a.append(info, disc);
+    else a.append(disc, info);
 
-    const meta = document.createElement('div');
-    meta.className = 'card__meta';
-    const chip = document.createElement('span');
-    chip.className = 'chip chip--cat';
-    chip.textContent = t().cats[c.category] || c.category;
-    if (CHIP_INK[c.category]) chip.style.color = CHIP_INK[c.category];
-    const lvs = document.createElement('span');
-    lvs.className = 'card__levels';
-    for (const lv of LEVELS) {
-      if (c.levels.includes(lv)) lvs.insertAdjacentHTML('beforeend', `<span class="lv" title="${t().levels[lv]}">${t().lvShort[lv]}</span>`);
-    }
-    meta.append(chip, lvs);
-
-    a.append(cover, body, meta);
     if (canHover) a.addEventListener('pointerenter', () => sound.play('hover'));
     a.addEventListener('click', () => sound.play('enter'));
     return a;
@@ -590,13 +528,26 @@
 
   function renderGrid() {
     const list = filtered();
+    const nowIndex = list.findIndex((c) => !courseProgress(c.id));
     el.grid.innerHTML = '';
-    list.forEach((c, i) => el.grid.appendChild(card(c, i)));
+    list.forEach((c, i) => {
+      const node = stop(c, i);
+      if (i === nowIndex) node.classList.add('is-now');
+      el.grid.appendChild(node);
+    });
     el.empty.hidden = list.length > 0;
     el.countText.textContent = t().count(list.length);
     el.crumb.innerHTML = `<b>${t().levels[state.level]}</b>${state.grade !== 'all' ? ` · ${t().grades[state.grade]}` : ''} · ${t().cats[state.cat]}${state.q ? ` · “${esc(state.q)}”` : ''}`;
     el.courseTotal.textContent = t().total(state.courses.length);
     el.clearProgress.hidden = !local.keys().some((key) => key.startsWith(PROGRESS_PREFIX));
+    syncStart(list, nowIndex);
+  }
+
+  /* 底部大按钮：跳到当前站点（第一个没玩过的课件），都玩过了就回到第一个 */
+  function syncStart(list, nowIndex) {
+    startTarget = (nowIndex >= 0 ? list[nowIndex] : list[0]) || null;
+    if (el.startLabel) el.startLabel.textContent = t().startLabel;
+    if (el.startBtn) el.startBtn.setAttribute('aria-label', t().startLabel);
   }
 
   const esc = (s) => s.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -606,36 +557,9 @@
     renderLevels();
     renderGrades();
     renderCats();
-    renderCatRail();
-    renderAccents();
     renderGrid();
     persist();
   }
-
-  /* ---------- 侧栏收拢 / 移动抽屉 ---------- */
-  const isMobile = () => matchMedia('(max-width: 860px)').matches;
-
-  function closeDrawer() {
-    if (!isMobile()) return;
-    el.app.classList.remove('menu-open');
-    el.backdrop.hidden = true;
-  }
-
-  $('#collapseBtn').addEventListener('click', () => {
-    const on = el.app.classList.toggle('is-collapsed');
-    local.set(LS.collapsed, on ? '1' : '');
-  });
-  $('#menuBtn').addEventListener('click', () => {
-    el.app.classList.add('menu-open');
-    el.backdrop.hidden = false;
-  });
-  el.backdrop.addEventListener('click', closeDrawer);
-  addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    if (el.gate && !el.gate.hidden) { closeGate(); return; }
-    closeDrawer();
-  });
-  if (local.get(LS.collapsed) === '1') el.app.classList.add('is-collapsed');
 
   /* ---------- 顶栏交互 ---------- */
   $('#themeBtn').addEventListener('click', () => {
@@ -663,7 +587,10 @@
       .filter((key) => key.startsWith(PROGRESS_PREFIX))
       .forEach((key) => local.remove(key));
     renderGrid();
-    closeDrawer();
+  });
+  if (el.startBtn) el.startBtn.addEventListener('click', () => {
+    sound.play('enter');
+    if (startTarget) location.href = startTarget.path;
   });
 
   let debounce = 0;
@@ -672,6 +599,7 @@
     debounce = setTimeout(() => { state.q = el.search.value; update(); }, 120);
   });
   addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && el.gate && !el.gate.hidden) { closeGate(); return; }
     if (e.key === '/' && !/^(input|textarea)$/i.test(document.activeElement?.tagName || '')) {
       e.preventDefault();
       el.search.focus();
@@ -834,7 +762,6 @@
   }
   function openGate() {
     if (!el.gate) return;
-    closeDrawer();
     newGateQuestion();
     el.gateInput.value = '';
     el.gateHint.textContent = '';

@@ -139,7 +139,7 @@ test.describe('课件离线（cache-on-visit + 离线回放）', () => {
 
     /* 3. 回主站：卡片出现「可离线」角标 */
     await page.goto(`${origin}/`);
-    const badge = page.locator(`.card[href="${course.path}"] .card__offline`);
+    const badge = page.locator(`.stop[href="${course.path}"] .stop__offline`);
     await expect(badge).toBeVisible();
 
     /* 4. 杀死服务器 = 真实断网 */
@@ -165,6 +165,6 @@ test.describe('课件离线（cache-on-visit + 离线回放）', () => {
 
     /* 6. 断网打开主站壳也可用（预缓存兜底） */
     await page.goto(`${origin}/`);
-    await expect(page.locator('#grid .card').first()).toBeVisible();
+    await expect(page.locator('#grid .stop').first()).toBeVisible();
   });
 });

@@ -94,9 +94,9 @@ test.describe('main site', () => {
   test('search and category filters update the visible courseware', async ({ page }) => {
     const failures = observeFailures(page);
     await page.goto('/');
-    await expect(page.locator('#grid .card').first()).toBeVisible();
+    await expect(page.locator('#grid .stop').first()).toBeVisible();
 
-    const cards = page.locator('#grid .card');
+    const cards = page.locator('#grid .stop');
     const initialCount = await cards.count();
     expect(initialCount).toBeGreaterThan(1);
 
@@ -108,15 +108,8 @@ test.describe('main site', () => {
 
     await page.locator('#searchInput').fill('');
     await expect.poll(() => cards.count()).toBe(initialCount);
-    const mobileMenu = await page.locator('#menuBtn').isVisible();
-    if (mobileMenu) await page.locator('#menuBtn').click();
     await page.locator('#catList button[data-cat="math"]').click();
     await expect.poll(() => cards.count()).toBeLessThan(initialCount);
-    if (mobileMenu) {
-      await expect.poll(() =>
-        page.locator('#sidebar').evaluate((sidebar) =>
-          Math.round(sidebar.getBoundingClientRect().right))).toBeLessThanOrEqual(0);
-    }
     await expectHealthyPage(page, failures);
   });
 
@@ -142,14 +135,9 @@ test.describe('main site', () => {
     }, { olderId: older.id, newerId: newer.id });
 
     await page.goto('/');
-    const cards = page.locator('#grid .card');
+    const cards = page.locator('#grid .stop');
     await expect(cards.first()).toBeVisible();
 
-    const openMenuIfNeeded = async () => {
-      if (await page.locator('#menuBtn').isVisible()) await page.locator('#menuBtn').click();
-    };
-
-    await openMenuIfNeeded();
     await expect(page.locator('#catList button[data-cat="recent"] .cat__name')).toHaveText('最近探索的');
     await expect(page.locator('#catList button[data-cat="newest"] .cat__name')).toHaveText('最新创建的');
     await expect(page.locator('#catList button[data-cat="recent"] .cat__count')).toHaveText('2');
@@ -159,7 +147,6 @@ test.describe('main site', () => {
     await expect(cards.nth(1)).toHaveAttribute('href', newer.path);
     await expect(cards.nth(2)).toHaveAttribute('href', older.path);
 
-    await openMenuIfNeeded();
     await page.locator('#catList button[data-cat="newest"]').click();
     await expect.poll(async () => {
       const hrefs = await cards.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
@@ -176,7 +163,6 @@ test.describe('main site', () => {
     expect(visibleNewest).toEqual(expectedNewest);
 
     await page.locator('#langBtn').click();
-    await openMenuIfNeeded();
     await expect(page.locator('#catList button[data-cat="recent"] .cat__name')).toHaveText('Recently explored');
     await expect(page.locator('#catList button[data-cat="newest"] .cat__name')).toHaveText('Newly created');
   });
@@ -241,53 +227,62 @@ test.describe('main site', () => {
     }, { playedId: playedCourse.id, completedId: completedCourse.id });
     await page.goto('/');
 
-    const playedCard = page.locator(`a.card[href="${playedCourse.path}"]`);
-    const completedCard = page.locator(`a.card[href="${completedCourse.path}"]`);
+    const playedCard = page.locator(`a.stop[href="${playedCourse.path}"]`);
+    const completedCard = page.locator(`a.stop[href="${completedCourse.path}"]`);
     await expect(playedCard).toHaveAttribute('data-progress', 'played');
-    await expect(playedCard.locator('.card__progress')).toHaveText('玩过');
+    await expect(playedCard.locator('.stop__state')).toHaveText('玩过');
     await expect(completedCard).toHaveAttribute('data-progress', 'completed');
-    await expect(completedCard.locator('.card__progress')).toHaveText('已完成');
+    await expect(completedCard.locator('.stop__state')).toHaveText('已完成');
 
     await page.locator('#langBtn').click();
-    await expect(playedCard.locator('.card__progress')).toHaveText('Played');
-    await expect(completedCard.locator('.card__progress')).toHaveText('Completed');
+    await expect(playedCard.locator('.stop__state')).toHaveText('Played');
+    await expect(completedCard.locator('.stop__state')).toHaveText('Completed');
 
     let confirmation = '';
     page.once('dialog', (dialog) => {
       confirmation = dialog.message();
       dialog.accept();
     });
-    if (await page.locator('#menuBtn').isVisible()) await page.locator('#menuBtn').click();
     await page.getByRole('button', { name: 'Clear local progress' }).click();
     expect(confirmation).toBe('Clear all local course progress? Language and theme settings will stay unchanged.');
-    await expect(page.locator('.card__progress')).toHaveCount(0);
+    await expect(page.locator('.stop__state')).toHaveCount(0);
     await expect(page.locator('#clearProgressBtn')).toBeHidden();
     expect(await page.evaluate(() => localStorage.getItem('kidslab.lang'))).toBe('en');
     expect(await page.evaluate(() =>
       Object.keys(localStorage).filter((key) => key.startsWith('kidslab.progress.')))).toEqual([]);
   });
 
-  test('subject rail filters courseware and mirrors the sidebar category', async ({ page }) => {
+  test('subject filter chips narrow the trail and reset back to all', async ({ page }) => {
     const failures = observeFailures(page);
     await page.goto('/');
-    await expect(page.locator('#grid .card').first()).toBeVisible();
+    await expect(page.locator('#grid .stop').first()).toBeVisible();
 
-    const cards = page.locator('#grid .card');
+    const cards = page.locator('#grid .stop');
     const initialCount = await cards.count();
-    const railMath = page.locator('#catRail button[data-cat="math"]');
-    await expect(railMath).toBeVisible();
-    await railMath.click();
-    await expect(railMath).toHaveAttribute('aria-pressed', 'true');
+    const mathChip = page.locator('#catList button[data-cat="math"]');
+    await expect(mathChip).toBeVisible();
+    await mathChip.click();
+    await expect(mathChip).toHaveAttribute('aria-pressed', 'true');
     await expect.poll(() => cards.count()).toBeLessThan(initialCount);
 
-    await page.locator('#catRail button[data-cat="all"]').click();
+    await page.locator('#catList button[data-cat="all"]').click();
     await expect.poll(() => cards.count()).toBe(initialCount);
     await expectHealthyPage(page, failures);
   });
 
+  test('start button opens a course on the trail', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#grid .stop').first()).toBeVisible();
+    const navigation = page.waitForRequest((request) =>
+      request.resourceType() === 'document' && /\/courseware\/[^/]+\/index\.html$/.test(request.url()));
+    await page.locator('#startBtn').click();
+    const request = await navigation;
+    expect(request.url()).toMatch(/\/courseware\/[^/]+\/index\.html$/);
+  });
+
   test('top bar sound button toggles mute state and persists it', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#grid .card').first()).toBeVisible();
+    await expect(page.locator('#grid .stop').first()).toBeVisible();
     const soundBtn = page.locator('#soundBtn');
     await expect(soundBtn).toHaveAttribute('aria-pressed', 'true');
     await soundBtn.click();
@@ -302,9 +297,8 @@ test.describe('main site', () => {
   test('parent centre gate unlocks only with the correct arithmetic answer', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('kidslab.lang', 'zh'));
     await page.goto('/');
-    await expect(page.locator('#grid .card').first()).toBeVisible();
+    await expect(page.locator('#grid .stop').first()).toBeVisible();
 
-    if (await page.locator('#menuBtn').isVisible()) await page.locator('#menuBtn').click();
     await page.locator('#parentBtn').click();
 
     const gate = page.locator('#gate');
@@ -344,8 +338,7 @@ test.describe('main site', () => {
     });
     await page.goto('/');
 
-    await expect(page.locator('#grid .card').first()).toBeVisible();
-    if (await page.locator('#menuBtn').isVisible()) await page.locator('#menuBtn').click();
+    await expect(page.locator('#grid .stop').first()).toBeVisible();
     page.once('dialog', (dialog) => dialog.accept());
     await page.locator('#clearProgressBtn').click();
     await expectHealthyPage(page, failures);

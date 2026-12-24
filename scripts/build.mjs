@@ -126,8 +126,9 @@ async function loadVisits() {
 /* 注入到每个课件页 <head>：favicon + 「返回星图」悬浮按钮（仅从星图进入时显示） */
 const FAVICON_TAG = '<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">';
 const SDK_SOURCE_TAG_RE = /<script\b(?=[^>]*\bdata-kidslab-sdk\b)[^>]*><\/script>\s*/gi;
-/* 主站首页已注入的页脚计数脚本（幂等替换用） */
-const VISITS_TAG_RE = /<script\b(?=[^>]*\bdata-zixilu-visits\b)[^>]*><\/script>\n?/gi;
+/* 主站首页已注入的页脚计数脚本（幂等替换用）
+   注入的是带内容的内联脚本，正则必须吃掉标签之间的代码，否则每次构建都会再追加一份 */
+const VISITS_TAG_RE = /<script\b(?=[^>]*\bdata-zixilu-visits\b)[^>]*>[\s\S]*?<\/script>\s*/gi;
 const STARMAP_BACK_TAG = `<script>(function(){try{var s=JSON.parse(sessionStorage.getItem('kidslab.starmap')||'null');if(!s||!s.open)return;var zh=(document.documentElement.lang||'zh').indexOf('zh')===0;var a=document.createElement('a');a.href='../../index.html#starmap';a.className='kidslab-starmap-back';a.title=zh?'\\u8fd4\\u56de\\u661f\\u56fe':'Back to Star Map';a.setAttribute('aria-label',a.title);a.textContent='\\u2726';a.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;border-radius:50%;color:#7ce7ff;background:rgba(16,18,48,.82);border:1px solid rgba(124,231,255,.45);box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none;backdrop-filter:blur(6px)';function add(){document.body.appendChild(a)}if(document.body)add();else document.addEventListener('DOMContentLoaded',add)}catch(e){}})()</script>`;
 
 function injectHead(html, tags) {
