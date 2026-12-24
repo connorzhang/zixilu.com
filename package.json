@@ -1,6 +1,6 @@
 {
   "name": "kidslab",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "KidsLab — K12 互动课件学习平台 / Interactive courseware platform for K12 students",
   "type": "module",

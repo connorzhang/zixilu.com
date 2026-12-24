@@ -478,7 +478,7 @@
     return courseProgressMeta(id)?.status || '';
   }
 
-  /* 探索小路站点：圆台 + 名牌，左右交替站到小路两侧 */
+  /* 探索小路站点：圆台 + 名牌，沿蜿蜒小路的三条车道散布 */
   function stop(c, i) {
     const a = document.createElement('a');
     a.className = 'stop';
@@ -517,24 +517,73 @@
       info.appendChild(off);
     }
 
-    /* 奇数列（索引 0、2…）名字在左、圆台靠小路；偶数列圆台靠小路、名字在右 */
-    if (i % 2 === 0) a.append(info, disc);
-    else a.append(disc, info);
+    /* 圆台在上、名牌在下，圆台始终落在小路曲线上 */
+    a.append(disc, info);
 
     if (canHover) a.addEventListener('pointerenter', () => sound.play('hover'));
     a.addEventListener('click', () => sound.play('enter'));
     return a;
   }
 
+  /* 弯曲小路：用 SVG 平滑曲线连接各站点圆台中心。
+     位置直接从 CSS 自定义属性推算（不受入场动画/悬停位移影响），随视口自适应。 */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function drawRoad() {
+    const stops = Array.from(el.grid.querySelectorAll('.stop'));
+    const width = el.grid.clientWidth;
+    const height = el.grid.clientHeight;
+    if (!stops.length || !width || !height) return;
+
+    const pts = stops.map((node) => {
+      const cs = getComputedStyle(node);
+      const lane = parseFloat(cs.getPropertyValue('--lane')) || 50;
+      const rowH = parseFloat(cs.getPropertyValue('--row-h')) || 152;
+      const padTop = parseFloat(cs.getPropertyValue('--pad-top')) || 48;
+      const idx = parseFloat(cs.getPropertyValue('--i')) || 0;
+      return { x: (lane / 100) * width, y: padTop + (idx + 0.5) * rowH };
+    });
+
+    let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[i + 2] || p2;
+      const c1x = p1.x + (p2.x - p0.x) / 6;
+      const c1y = p1.y + (p2.y - p0.y) / 6;
+      const c2x = p2.x - (p3.x - p1.x) / 6;
+      const c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+
+    let svg = el.grid.querySelector('.trail__road');
+    if (!svg) {
+      svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'trail__road');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = '<path class="trail__road-fill"></path><path class="trail__road-line"></path>';
+      el.grid.appendChild(svg);
+    }
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    svg.querySelector('.trail__road-fill').setAttribute('d', d);
+    svg.querySelector('.trail__road-line').setAttribute('d', d);
+  }
+
   function renderGrid() {
     const list = filtered();
     const nowIndex = list.findIndex((c) => !courseProgress(c.id));
     el.grid.innerHTML = '';
+    el.grid.style.setProperty('--n', list.length);
     list.forEach((c, i) => {
       const node = stop(c, i);
       if (i === nowIndex) node.classList.add('is-now');
       el.grid.appendChild(node);
     });
+    drawRoad();
     el.empty.hidden = list.length > 0;
     el.countText.textContent = t().count(list.length);
     el.crumb.innerHTML = `<b>${t().levels[state.level]}</b>${state.grade !== 'all' ? ` · ${t().grades[state.grade]}` : ''} · ${t().cats[state.cat]}${state.q ? ` · “${esc(state.q)}”` : ''}`;
@@ -604,6 +653,13 @@
       e.preventDefault();
       el.search.focus();
     }
+  });
+
+  /* 视口变化：弯道曲线按新宽度重画 */
+  let roadResizeRAF = 0;
+  addEventListener('resize', () => {
+    cancelAnimationFrame(roadResizeRAF);
+    roadResizeRAF = requestAnimationFrame(drawRoad);
   });
 
   /* ---------- 音效 / 语音反馈（本地合成，无第三方资源；手势后才有声） ---------- */
